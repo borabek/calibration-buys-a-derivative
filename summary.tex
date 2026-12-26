@@ -46,7 +46,7 @@ The jump kernel $\operatorname{sgn}(s-s')$ of the AUROC becomes $|s-s'|$, which 
 
 \section{How it is checked}
 \begin{itemize}
-\item \textbf{Formal proofs.} $336$ named statements are verified in Lean~4 with Mathlib, among them the bound $1/(3k^2)$, the reversals, the laws for errors and other kernels and the law for forecasts of several outcomes. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only and stand in a separate note.
+\item \textbf{Formal proofs.} $340$ named statements are verified in Lean~4 with Mathlib, among them the bound $1/(3k^2)$, the reversals, the laws for errors and other kernels and the law for forecasts of several outcomes. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only and stand in a separate note.
 \item \textbf{Data.} Ten studies compare models on public data on income, stroke, health, loans, road casualties and hospital deaths. Predictions and code were locked by checksums before each test. $99$ of $123$ predictions held, and the failures are reported. A model that is ahead in every group can fall behind on a mixture, by up to $0.028$ in AUROC.
 \end{itemize}
 

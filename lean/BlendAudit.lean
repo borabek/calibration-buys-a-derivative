@@ -145,6 +145,7 @@ import BlendAudit.LevelGame
 import BlendAudit.TwoOrders
 import BlendAudit.DescentRound
 import BlendAudit.UnrelatedOrders
+import BlendAudit.PairsCircle
 import BlendAudit.SpreadNumber
 import BlendAudit.SixthLower
 import BlendAudit.ErrorLaw

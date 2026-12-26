@@ -12,7 +12,7 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 |---|---|
 | **Result** | If both scores are calibrated in every group, a hidden win in AUROC is at most 1/(3*k*²), for every *k* and any number of groups. Without calibration it is of order 1/*k*. Both orders are attained |
 | **Reason** | For a calibrated score the AUROC is a quadratic functional of the distribution function. The jump kernel sgn(*s* − *s*′) is replaced by \|*s* − *s*′\|, which is one derivative smoother, and hiding a win becomes a quantisation problem |
-| **Formal proofs** | 336 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
+| **Formal proofs** | 340 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
 | **Data** | Ten studies on income, stroke, health, loans, roads and hospitals, with plans locked before each test. 99 of 123 predictions held. The failures are reported in the papers |
 | **Open** | The best constant for large *k*: between 1/6 and slightly below 1/3, conjectured to be 1/6 |
 
@@ -24,7 +24,7 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 |---|---|
 | [`summary.pdf`](summary.pdf) | One page |
 | [`main.pdf`](main.pdf) | The main paper: the law, its proof, the reversals, which calibration buys the gain, and the evidence |
-| [`paper.pdf`](paper.pdf) | Full account: 33 pages of results, and an appendix with the longer proofs and the studies |
+| [`paper.pdf`](paper.pdf) | Full account: 34 pages of results, and an appendix with the longer proofs and the studies |
 | [`shifts.pdf`](shifts.pdf) | Small shifts of a population: a law, a certificate, and a locked test on loans and roads |
 | [`certificates.pdf`](certificates.pdf) | Certificates for the populations behind a survey |
 | [`note.pdf`](note.pdf) | Four pages for readers outside the field: why pairs settle F1 but not the AUROC |

@@ -142,7 +142,7 @@ AUROC, any scores & comparisons of two people & order $\frac1k$, never zero\\
 
 \begin{enumerate}
 \item For F1, precision and balanced accuracy check all pairs of groups. For one pair the difference is a function of a single weight, so this is quick. It settles all blends of these groups.
-\item For the AUROC the same check of pairs leaves a possible win of up to $\frac1{12}$ for calibrated scores, so by itself it proves little. In data from the 50 US states and the District of Columbia pairs did come within $0.0006$ of the best blend in every comparison that we made. The worst case is real, but it was not met there.
+\item For the AUROC the same check of pairs leaves a possible win of up to $\frac1{15}$ for calibrated scores, so by itself it proves little. In data from the 50 US states and the District of Columbia pairs did come within $0.0006$ of the best blend in every comparison that we made. The worst case is real, but it was not met there.
 \item With the data at hand there is a better way than counting groups. A program can look for the best blend and return a proof that no other blend is much better. The project has such a program, and a second, much shorter one that tests the proof in whole numbers.
 \end{enumerate}
 

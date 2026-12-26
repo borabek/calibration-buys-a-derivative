@@ -335,7 +335,46 @@ With the total weight these are $k$ linear equations, so the polytope of blends 
 Choose $v$ with $\operatorname{Var}(F_v-F_w)\le Q^\circ_k$. The second inequality is (a). If some prevalences are $0$ or $1$ a maximiser need not exist, and the formal proof described below gives the bound $D+\frac1{3k^2}$ directly.
 \end{proof}
 
-The gain over Theorem~\ref{thm:hidden} is the free constant. It costs no group: the constant is the difference of the prevalences, and for $D\ge0$ the terms with this difference have the right sign. So if B wins on no single group, it wins by at most $\frac16$ on any blend. If it wins on no pair, the bound is $\frac1{12}$, and with ten groups it is $\frac1{300}$ in place of $\frac1{243}$. For $D<0$ this argument does not apply. The bound $D+\frac1{3k^2}$ is verified in Lean, at all prevalences and for every $k\ge1$ (\texttt{hidden\_win\_circle}). The formal proof puts the free constant into the convex function of Theorem~\ref{thm:hidden} and does not need a maximiser. The lower bound in (a) and the value of $Q^\circ_1$ are on paper.
+The gain over Theorem~\ref{thm:hidden} is the free constant. It costs no group: the constant is the difference of the prevalences, and for $D\ge0$ the terms with this difference have the right sign. So if B wins on no single group, it wins by at most $\frac16$ on any blend. If it wins on no pair, the bound is $\frac1{12}$, which Theorem~\ref{thm:pairs} improves to $\frac1{15}$, and with ten groups it is $\frac1{300}$ in place of $\frac1{243}$. For $D<0$ this argument does not apply. The bound $D+\frac1{3k^2}$ is verified in Lean, at all prevalences and for every $k\ge1$ (\texttt{hidden\_win\_circle}). The formal proof puts the free constant into the convex function of Theorem~\ref{thm:hidden} and does not need a maximiser. The lower bound in (a) and the value of $Q^\circ_1$ are on paper.
+
+\paragraph{Pairs.} For $k=2$ the bound $\frac1{6k^2}=\frac1{24}$ is also what two independent draws from $w$ give. Two draws that avoid each other do better, for every family.
+
+\begin{theorem}[Two groups]\label{thm:pairs}
+$Q^\circ_2\le\frac1{24}-\frac1{12\pi^2}<\frac1{30}$. So if both scores are calibrated, all prevalences lie strictly between $0$ and $1$, and $\Delta\le D$ on every blend of at most two groups with $D\ge0$, then on every blend
+\[
+\Delta\ \le\ D+\frac1{12}-\frac1{6\pi^2}\ <\ D+\frac1{15} .
+\]
+\end{theorem}
+\begin{proof}
+For a law $\beta$ on $[0,1]$ let $\hat\beta=\int e^{-2\pi\mathrm is}\dd\beta(s)$. For a function $f$ put
+\[
+R(f)=\operatorname{Var}f-2\,\Big|\int_0^1f(s)e^{-2\pi\mathrm is}\dd s\Big|^2 .
+\]
+This is a quadratic form, and $R\ge0$ by Bessel's inequality for the functions $1$, $\sqrt2\cos2\pi s$ and $\sqrt2\sin2\pi s$. We use $R$ and $\operatorname{Var}$ for the bilinear forms too. Integration by parts gives $\int(F_g-F_h)e^{-2\pi\mathrm is}\dd s=\frac{\hat\beta_g-\hat\beta_h}{2\pi\mathrm i}$, and $\int(F_g-s)e^{-2\pi\mathrm is}\dd s=\frac{\hat\beta_g}{2\pi\mathrm i}$.
+
+\emph{The draws.} Let $z_g=\hat\beta_g$, $\omega=\sum_gw_gz_g$, $u_g=z_g-\omega$, $t=\abs\omega$ and $X_g=F_g-F_w$. Then $\abs{z_g}\le1$, so $\abs{u_g}\le1+t$. Draw the pair $(g,h)$ with probability
+\[
+w_gw_h\Big(1-\frac{\Re(u_g\bar u_h)}{(1+t)^2}\Big)\ \ge\ 0 .
+\]
+As $\sum_gw_gu_g=0$, each of the two groups has the law $w$. The blend of equal parts has $\E\operatorname{Var}\big(\frac12(F_g+F_h)-F_w\big)=\frac12(V+C)$ with $V=\sum_gw_g\operatorname{Var}X_g$ and $C=\E\operatorname{Var}(X_g,X_h)$.
+
+\emph{The two terms.} Let $p=\sum_gw_g\abs{u_g}^2=\sum_gw_g\abs{z_g}^2-t^2\le1-t^2$. For a point $\delta_a$ we have $\operatorname{Var}(F-s)=\frac1{12}$ and $\abs{\hat\delta_a}=1$, so $R(F-s)=\frac1{12}-\frac1{2\pi^2}$. As $R$ is convex, $R(F_g-s)$ is at most this for every group. The mean of $R(X_g)$ is the mean of $R(F_g-s)$ minus $R(F_w-s)\ge0$. Hence
+\[
+V\ \le\ \frac1{12}-\frac1{2\pi^2}+\frac p{2\pi^2}.
+\]
+For independent $g,h$ with law $w$ the mean of $\operatorname{Var}(X_g,X_h)$ is zero, so with $\operatorname{Var}(X_g,X_h)=R(X_g,X_h)+\frac1{2\pi^2}\Re(u_g\bar u_h)$
+\[
+C=-\frac1{(1+t)^2}\sum_{g,h}w_gw_h\Re(u_g\bar u_h)\Big(R(X_g,X_h)+\frac1{2\pi^2}\Re(u_g\bar u_h)\Big).
+\]
+The part with $R$ is $R(\sum_gw_g\Re u_g\,X_g)+R(\sum_gw_g\Im u_g\,X_g)\ge0$. The mean of $\Re(u_g\bar u_h)^2$ is the sum of the squares of the entries of the $2\times2$ matrix of second moments of $u$. Its trace is $p$, so this is at least $\frac{p^2}2$. Hence $C\le-\frac{p^2}{4\pi^2(1+t)^2}$.
+
+\emph{Together.} The number $2p-\frac{p^2}{(1+t)^2}$ increases in $p$ up to $(1+t)^2$, and $p\le1-t^2\le(1+t)^2$. So it is at most $2(1-t^2)-(1-t)^2=\frac43-\frac13(1-3t)^2\le\frac43$, and
+\[
+V+C\ \le\ \frac1{12}-\frac1{2\pi^2}+\frac1{4\pi^2}\cdot\frac43=\frac1{12}-\frac1{6\pi^2}.
+\]
+Some pair is at least as good as the mean. The second claim is the first inequality of Theorem~\ref{thm:circle}(c).
+\end{proof}
+So a win that no pair shows is at most $0.0665$ in place of $\frac1{12}\approx0.0833$. The conjecture below says $\frac1{24}\approx0.0417$. For a family of points with $t=\frac13$ the mean over the draws is $99\%$ of the bound, so this way of drawing gives hardly a better number. In a search over two million families the best pair stayed below $\frac1{48}$ (\texttt{two\_groups.py}). The way does not extend to large $k$ as it stands: the first Fourier coefficient is one direction, and $k$ draws need about $k$ of them. The theorem is verified in Lean (\texttt{circle\_two}, \texttt{hidden\_win\_pairs}).
 
 \begin{theorem}[Groups in cyclic order]\label{thm:cyclic}
 Let the groups be listed as $1,\dots,N$, and let there be numbers $z_g$ such that $F_g+z_g$ decreases along the list at every place and $F_1+z_1\le F_N+z_N+1$.
@@ -1216,7 +1255,7 @@ Since $w$ is not known, one takes the largest spread over all blends. In the sur
 So blending adds at most a product of two differences between groups: how much the laws of B vary, and how much the difference between the models varies. If all laws lie within a factor $\theta$ of the common part, single margins vary in the order $\theta$ and the gain from blending in the order $\theta^2$. This suggests that pairs are enough if the groups differ little, and that they fail more often if the groups differ more. In a study that was locked before the test, the same people of the survey of 2024 were divided in five ways, and this is what was found (Appendix~\ref{sec:groupings}).
 
 \begin{problem}[Sharp constants]
-Do $\lim_kk^2\cS_k$ and $\lim_kk^2\cS^*_k$ exist, and are they $\frac16$ and $\frac1{12}$? Theorem~\ref{thm:const} gives these numbers as lower bounds and $\frac13$ as an upper bound, and Theorem~\ref{thm:second} shows that $\frac13$ is not attained in the limit. Theorem~\ref{thm:ordered} gives the upper bound $\frac16$ for ordered groups with any overlaps. Theorem~\ref{thm:classes} gives the constant $\frac16$ for finite families that split into few lists, compared with $k$, also if the masses change from list to list or a value passes a place many times. Theorem~\ref{thm:twoorders} covers groups that follow two unrelated lists at low and at high scores, and Theorem~\ref{thm:manyorders} any number of unrelated lists if the mass is spread over many places. Open are the other families that need a number of lists of the order of $k$, for example groups with three equal masses that follow three unrelated lists. By Proposition~\ref{prop:levels} levels that are fixed in advance cannot bring the upper bound below $\frac13$. A second cut can, but the proof gives very little. Is $\lim_k12k^2Q_k=1$ for the $Q_k$ of Proposition~\ref{prop:game}? This would settle the first constant. The stronger claim $Q_k=V_k$ is false for $k=3$ (Proposition~\ref{prop:mixed}). For wins of B over a bound $D\ge0$ the question has a cleaner form, Conjecture~\ref{conj:circle}, which is proved for $k=1$ and for groups in cyclic order and has no known exception. By Proposition~\ref{prop:unbiased} it asks for a random blend of $k$ groups with mean $w$ whose mean squared distance is at most $\frac1{12k^2}$. They resemble quantisation constants in the sense of Zador \cite{graf}.
+Do $\lim_kk^2\cS_k$ and $\lim_kk^2\cS^*_k$ exist, and are they $\frac16$ and $\frac1{12}$? Theorem~\ref{thm:const} gives these numbers as lower bounds and $\frac13$ as an upper bound, and Theorem~\ref{thm:second} shows that $\frac13$ is not attained in the limit. Theorem~\ref{thm:ordered} gives the upper bound $\frac16$ for ordered groups with any overlaps. Theorem~\ref{thm:classes} gives the constant $\frac16$ for finite families that split into few lists, compared with $k$, also if the masses change from list to list or a value passes a place many times. Theorem~\ref{thm:twoorders} covers groups that follow two unrelated lists at low and at high scores, and Theorem~\ref{thm:manyorders} any number of unrelated lists if the mass is spread over many places. Open are the other families that need a number of lists of the order of $k$, for example groups with three equal masses that follow three unrelated lists. By Proposition~\ref{prop:levels} levels that are fixed in advance cannot bring the upper bound below $\frac13$. A second cut can, but the proof gives very little. Is $\lim_k12k^2Q_k=1$ for the $Q_k$ of Proposition~\ref{prop:game}? This would settle the first constant. The stronger claim $Q_k=V_k$ is false for $k=3$ (Proposition~\ref{prop:mixed}). For wins of B over a bound $D\ge0$ the question has a cleaner form, Conjecture~\ref{conj:circle}, which is proved for $k=1$ and for groups in cyclic order and has no known exception. For $k=2$ Theorem~\ref{thm:pairs} brings the constant $2$ in front of it down to $1.6$. By Proposition~\ref{prop:unbiased} it asks for a random blend of $k$ groups with mean $w$ whose mean squared distance is at most $\frac1{12k^2}$. They resemble quantisation constants in the sense of Zador \cite{graf}.
 \end{problem}
 \begin{problem}[Why pairs suffice]
 In all 224 comparisons of states in 2018 the best blend was matched by two groups to within $2\times10^{-4}$. By Corollary~\ref{cor:clique} two groups are enough if a certain graph has no triangle. For real score laws the graph has many triangles, so this is not the reason. The spread of the single margins is not the reason either, although it makes winning triples rare in the sample (Appendix~\ref{sec:states}). Independent interactions between the groups would give a similar picture. Theorems~\ref{thm:single} and~\ref{thm:directions} give a reason that would be enough: few directions compared with the logarithm of the number of groups. Theorem~\ref{thm:unequal} removes the assumption that all directions are equally strong. On the data Proposition~\ref{prop:private} settles most comparisons, but not why its condition holds so often. Proposition~\ref{prop:spread} and the study in Appendix~\ref{sec:groupings} point to one property, a small spread of the score laws between the groups. Theorem~\ref{thm:spread} turns this property into a number of groups, but its constants are too large to give the number two on data. Which further property of the states makes two groups enough? In the random model, does the share of the best win that a pair reaches fall as $\lambda$ grows?
@@ -2577,6 +2616,7 @@ Lemma~\ref{lem:signs} & \texttt{balanced\_signs}, \texttt{signs\_for\_laws} & si
 Theorem~\ref{thm:circle} & \texttt{circle\_lower}, \texttt{circle\_one}, \texttt{circle\_reduction}, \texttt{hidden\_win\_circle} & complete, with the lower bound in (a) for $n$ points in the form $(1-\frac{k^2}{n^2})\frac1{12k^2}$\\
 Theorem~\ref{thm:twoorders} & \texttt{exists\_coupling}, \texttt{two\_orders}, \texttt{two\_orders\_conjecture}, \texttt{two\_orders\_win} & complete\\
 Theorem~\ref{thm:manyorders} & \texttt{cheap\_direction}, \texttt{unrelated\_orders}, \texttt{unrelated\_orders\_conjecture}, \texttt{unrelated\_orders\_win} & complete, the limit $4.5$ after it is not included\\
+Theorem~\ref{thm:pairs} & \texttt{two\_draws}, \texttt{circle\_two}, \texttt{hidden\_win\_pairs}, \texttt{hidden\_win\_pairs\_fifteenth} & complete\\
 Proposition~\ref{prop:game} & \texttt{level\_game\_lower}, \texttt{level\_game\_upper}, \texttt{level\_game\_one}, \texttt{finite\_minimax}, \texttt{game\_from\_points} & complete, with $V_k\le Q_k+\eta$ for every $\eta>0$\\
 Proposition~\ref{prop:levels} & \texttt{levels\_lower}, \texttt{one\_level} & complete\\
 Theorem~\ref{thm:cyclic} & \texttt{circle\_quantise}, \texttt{likelihood\_order\_law}, \texttt{circle\_order\_rate} & (a), (b) and (c), at all prevalences\\
@@ -2708,6 +2748,7 @@ Proposition~\ref{prop:blind} & all matched blends for $k=2,3,4$ and for $60$ ran
 Theorem~\ref{thm:classes} & $40\,000$ random roundings at four sizes, 24 random families with 1 to 4 lists, and 40 lists on 2, 3 and 5 arcs (\texttt{ordered\_classes.py}) & mean distance within the bound; number of groups as stated\\
 Theorem~\ref{thm:twoorders} & 120 families with 5 to 8 groups, $k\le4$, exact, every result of the random choice (\texttt{two\_orders.py}) & never above the bound, up to $100\%$ of it; no bias\\
 Theorem~\ref{thm:manyorders} & the proof as a program on 200 families with 2 to 12 zones and 60 to 259 groups, $29\le k\le49$ (\texttt{many\_orders.py}) & every inequality of the proof holds; the distance found is at most $2\%$ of the bound\\
+Theorem~\ref{thm:pairs} & random families and hill climbing with up to 11 groups and 13 places, and points (\texttt{two\_groups.py}) & mean over the draws never above the bound, up to $99\%$ of it\\
 Bound \eqref{eq:spreadnumber} & 4, 8 and 16 groups, exact (\texttt{spread\_number.py}) & the best pair loses $\frac23$, $\frac67$ and $\frac{14}{15}$ of the bound\\
 Theorem~\ref{thm:cyclic} & 300 families in order (\texttt{circle\_shift.py}) & mean over the shift at most $\frac1{12k^2}$; at most $k$ groups used\\
 Proposition~\ref{prop:mixed} & all $120$ choices of three groups in exact fractions, and an exact bound for $V_3$ & $1.64116$ against at most $1.64013$\\

@@ -289,6 +289,10 @@ import BlendAudit
 #print axioms BlendAudit.unrelated_orders
 #print axioms BlendAudit.unrelated_orders_conjecture
 #print axioms BlendAudit.unrelated_orders_win
+#print axioms BlendAudit.two_draws
+#print axioms BlendAudit.circle_two
+#print axioms BlendAudit.hidden_win_pairs
+#print axioms BlendAudit.hidden_win_pairs_fifteenth
 #print axioms BlendAudit.spread_number
 #print axioms BlendAudit.visits_concordance
 #print axioms BlendAudit.loss_twice_distance

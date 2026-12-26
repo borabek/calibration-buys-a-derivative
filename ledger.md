@@ -24,6 +24,7 @@
 | paper.tex | `$k^2U_k=0.250$, $0.222$, $0.206$, $0.191$, $0.182$` | levels.txt | `checks/levels.py` |
 | paper.tex | `$37$ of the $42$ predictions held. \emph{Five failed}, and by the locked rule the claim that reversals between hospitals occur in new years  ...` | ny_hosp_verdict.txt | `study/ny_hosp_verdict.py` |
 | main.tex | `37 of 42 held; the claim of reversals between hospitals in new years dropped by the locked rule` | ny_hosp_verdict.txt | `study/ny_hosp_verdict.py` |
+| main.tex | `pairs lose more than $10^{-3}$ in 2 of 336 comparisons` | stroke_hospitals.json | `study/stroke_hospitals.py` |
 | main.tex | `hospitals, for the state & $94$ & $4$ & $0$ & $2$ of $56$ & $24$` | ny_hosp.txt, ny_hosp_rehearsal.txt | `study/ny_hosp.py` |
 | main.tex | `hospitals, in each hospital & $94$ & $17$ & $2$ & $12$ of $56$ & $24$` | ny_hosp.txt, ny_hosp_rehearsal.txt | `study/ny_hosp.py` |
 | main.tex | `service areas, for the state & $8$ & $0$ & $0$ & $0$ of $56$ & $26$` | ny_hosp.txt, ny_hosp_rehearsal.txt | `study/ny_hosp.py` |
@@ -68,7 +69,6 @@
 | paper.tex | tab:slopes | output of the script | `checks/one_derivative_lower.py` |
 | paper.tex | tab:mixed | output of the script | `checks/mixed_groups.py`, `lean/BlendAudit/MixedGroups.lean` |
 | paper.tex | tab:groupings | groupings_rehearsal_2022.json, groupings_2024.json | `study/groupings_2024.py` |
-| paper.tex | numbers of groups from the spread (`eq:spreadnumber`): 3, 450, thousands | spread_number.txt | `checks/spread_number.py 2024` |
 | paper.tex | tab:dim | output of the script | `checks/dimension_law.py` |
 | paper.tex | tab:engine | output of the script | `checks/engine.py`, `checks/conic_benchmark.py` |
 | paper.tex | tab:formal | lean_axioms.txt | `lean/Axioms.lean` |
