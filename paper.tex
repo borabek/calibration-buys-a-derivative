@@ -59,8 +59,7 @@ Average precision, calibrated, ties broken at random & order $k^{-2}$ & Theorem~
 Average precision, calibrated, ties flagged together & order $k^{-1}$ & Theorem~\ref{thm:ties}\\
 Discounted gain, calibrated & order $k^{-2}$ & Theorem~\ref{thm:univ}\\
 \midrule
-Vector concordance in dimension $d$, power $1<q<2$ & order $k^{-(1+(q-1)/d)}$ & Theorem~\ref{thm:dim}\\
-The same, calibrated & order $k^{-(1+q/d)}$ & Theorem~\ref{thm:dim}\\
+Vector concordance in dimension $d$, power $0<q<2$, calibrated & order $k^{-(1+q/d)}$ & Theorem~\ref{thm:dim}\\
 Squared norm of order $-\sigma$, $\sigma>\frac d2$, calibrated & order $k^{-2\sigma/d}$ & Theorem~\ref{thm:kernel}\\
 \midrule
 Precision, F1, balanced accuracy & $0$ from $k=2$ & Theorem~\ref{thm:number}\\
@@ -95,14 +94,14 @@ Expected loss, accuracy, sensitivity, net benefit & $0$ from $k=1$ & Theorem~\re
 \item \textbf{Which calibration (Theorem~\ref{thm:continuous}).} The measure of calibration in the law is the expected calibration error, which jumps under small changes of the score. Continuous measures, the distance to calibration and the smooth calibration error, cannot replace it: at any positive value they leave the AUROC audit at the order $k^{-1}$ of scores without calibration. For multicalibration this means that Lipschitz test functions are not enough.
 \item \textbf{Reversals that no sparse audit can see (Theorems~\ref{thm:reversal} and~\ref{thm:revgen}).} Two calibrated scores for which B wins exactly when more than $k$ groups are effectively in the blend, and reversals of the full order for the laws above.
 \item \textbf{Ties and other rank metrics (Theorems~\ref{thm:univ} and~\ref{thm:ties}).} Average precision and discounted gain are not quadratic, yet they obey the same law. For average precision the usual rule for tied scores destroys the gain, so rounding a calibrated score has a price.
-\item \textbf{Dimension and general kernels (Theorems~\ref{thm:dim} and~\ref{thm:kernel}).} For forecasts of several outcomes a derivative is worth $1/d$ in the exponent. For calibrated scores and any squared norm of Sobolev order $-\sigma$ the order is $k^{-2\sigma/d}$, so only the decay of the Fourier transform matters. A calibration error $\eps$ adds $\eps\,k^{-(2\sigma-1)/d}$. No power singularity is needed for this (Theorem~\ref{thm:kernelerror}). Both rates approach the $1/k$ of approximate Carath\'eodory theorems as $d$ grows.
+\item \textbf{Dimension and general kernels (Theorems~\ref{thm:dim} and~\ref{thm:kernel}).} For forecasts of several outcomes a derivative is worth $1/d$ in the exponent. For calibrated scores and any squared norm of Sobolev order $-\sigma$ the order is $k^{-2\sigma/d}$, so only the decay of the Fourier transform matters. The rate approaches the $1/k$ of approximate Carath\'eodory theorems as $d$ grows.
 \item \textbf{Follow-up (Theorem~\ref{thm:visits}).} For risk scores that are updated at $J$ visits, with events that can recur and rates in a fixed range, the hidden win of the pooled concordance is of order $\min(J/k^2,1/k)$. If only some people are seen at each visit, $J$ is replaced by an effective number of visits, and this is exact for all shares. Rare events do no harm if their odds are comparable in all groups (Theorem~\ref{cor:shares}). If the rates differ without any limit, exactly one factor $\log(2+J)$ is lost (Theorem~\ref{thm:rates}). If an event ends the follow-up, the order stays $k^{-2}$.
 \item \textbf{Exact audit numbers (Theorems~\ref{thm:number} and~\ref{thm:levels}).} Metrics built from finitely many averages have a finite audit number, after which nothing is hidden. For risk scores with finitely many values we find the number for the AUROC.
 \item \textbf{Samples and computation (Theorems~\ref{thm:samples} and~\ref{thm:hard}).} Auditing all blends needs no more samples, up to constants, than auditing the groups one by one. Exact auditing stays coNP-hard under perfect calibration. A conic certificate solves problems with $400$ groups to within $10^{-3}$.
 \item \textbf{Real data (Appendix~\ref{sec:states}).} Comparisons fixed on the survey of 2018 reverse in later years. Three reversals are between scores that are calibrated in every group. Five are on whole populations, with one score calibrated for the country only. Proposition~\ref{prop:informative} says when no reversal is possible. In further studies, on hospitals of a stroke trial, on a health survey and on all hospitals of New York State, pairs of groups again lost little. In New York, with predictions locked before the later years were opened, the reversals between hospitals of the rehearsal mostly did not return, and the claim that they occur in new years was dropped by the locked rule (Appendix~\ref{sec:other}).
-\item \textbf{Typical data (Theorems~\ref{thm:single} to~\ref{thm:limit}).} If the score laws vary at random in $m$ directions, the number of groups that matters is governed by $m/\log n$. For fixed $m$ a single group already has almost all of the best win when the number of groups $n$ is large. If $m/\log n$ converges, so does the number of groups that is needed, and the limit solves a finite problem. For given data a simple criterion shows in most comparisons that no blend beats the best pair by more than a very small amount (Proposition~\ref{prop:private}).
+\item \textbf{Typical data (Theorems~\ref{thm:single} and~\ref{thm:directions}).} If the score laws vary at random in $m$ directions, the number of groups that matters is governed by $m/\log n$. For fixed $m$ a single group already has almost all of the best win when the number of groups $n$ is large. For given data a simple criterion shows in most comparisons that no blend beats the best pair by more than a very small amount (Proposition~\ref{prop:private}).
 \end{enumerate}
-Most results on the AUROC, average precision and discounted gain are verified in Lean 4 for scores with finitely many values. Appendix~\ref{sec:formal} says exactly which. Certificates that hold for the populations behind a survey, and not only for the sample, are the subject of a companion paper \cite{survey}. Sections~\ref{sec:quant} to~\ref{sec:limits} state the results, with the short proofs. The appendix has the longer proofs, the laws for other metrics, for vectors and for follow-up, the studies on real data, and the lists of formal statements and numerical checks.
+Every theorem, proposition and corollary of this paper has a counterpart that is verified in Lean 4, for scores with finitely many values. Appendix~\ref{sec:formal} says for each how far it goes. Three results that are proved on paper only are left to a separate note \cite{further}. Certificates that hold for the populations behind a survey, and not only for the sample, are the subject of a companion paper \cite{survey}. Sections~\ref{sec:quant} to~\ref{sec:limits} state the results, with the short proofs. The appendix has the longer proofs, the laws for other metrics, for vectors and for follow-up, the studies on real data, and the lists of formal statements and numerical checks.
 
 \section{Setting and the calibration identity}
 
@@ -267,42 +266,7 @@ and the last term is $O(\tau\theta+\tau\alpha)=o(k^{-2})$. If $\tau M\ge\frac1{1
 Let $k\to\infty$ and then $\epsilon\to0$. In both cases $\Delta(w)-\Delta(v)\ge\frac{1-o(1)}{6k^2}$, uniformly in $v$. Finally, equal blends of many equally spaced groups have $b\to b_w$ in $L^2$, so finitely many groups suffice.
 \end{proof}
 
-In the families behind these lower bounds B has one inner value per group. For smooth families the constants cannot be improved, even with several inner values per group that pass through the same places in opposite directions, as long as the masses at these values are the same in all groups (Proposition~\ref{prop:oneatom}).
-
-\begin{proposition}[Smooth families]\label{prop:oneatom}
-Let the groups be the points $t\in(0,1)$. In group $t$ let B put masses $q_1(t),\dots,q_L(t)\ge0$ on the values $x_1(t),\dots,x_L(t)$ and the rest on $\{0,1\}$, and let A be any calibrated score whose law depends continuously on $t$. Suppose that a density $w>0$ maximises $\Delta$ and that $p_w=\frac12$, that $w$, $q_j$ and the prevalence are continuous and piecewise continuously differentiable on $[0,1]$, that the $x_j$ are piecewise continuously differentiable and piecewise monotone, that no two of them agree at infinitely many $t$, that $H=\sum_jq_j^2\abs{x_j'}$ is bounded below by a positive constant. Put
-\[
-I=\int_0^1(w^2H)^{1/3}\dd t,\qquad J=\int_0^1\ \sum_{(j,t):\,x_j(t)=s}q_j(t)^2\ \dd s .
-\]
-Then
-\[
-\limsup_{k\to\infty}k^2\Big(\Delta(w)-\max_{\abs{\supp v}\le k}\Delta(v)\Big)\ \le\ \frac{I^3}6\ \le\ \frac J6 .
-\]
-\begin{enumerate}[label=(\alph*)]
-\item We have $J\le1$ if almost every $s$ is an inner value $x_j(t)$ for at most one pair $(j,t)$, and also if every $q_j$ is constant and every $x_j$ is monotone. In the second case the inner values may overlap in any way and move in opposite directions.
-\item If all prevalences are $\frac12$, then $J\le\frac12$ in both cases, so the limit is at most $\frac1{12}$. This value is attained by the last family in the proof of Theorem~\ref{thm:const}(b), which has one inner value per group.
-\end{enumerate}
-\end{proposition}
-The condition $p_w=\frac12$ is a normalisation. By Lemma~\ref{lem:tilt} every other case reduces to it, with the masses and values after the tilt.
-\begin{proof}
-\emph{The blends.} Let $\phi=(w^2H)^{1/3}/I$. Cut $(0,1)$ into finitely many pieces on which all masses, also those at $0$ and $1$, and all $x_j$ are continuously differentiable and all $x_j$ are monotone. Cut the pieces further, so that there are $N$ blocks of $\phi$-mass at most $\delta$ each. Cut each block into cells of $\phi$-mass $\frac1{k-2N}$ by a lattice with a random shift, uniform and independent for different blocks. The cells at the two ends of a block may be shorter. There are at most $k$ cells. Take the group at the $\phi$-median $t_i$ of each cell with the $w$-mass of the cell as its weight. This is a blend $v$ of at most $k$ groups with $p_v\to p_w$.
-
-\emph{The error at a place $s$.} A cell has length $O(\frac1k)$, and its $\phi$-median differs from its $w$-mean by $o(\frac1k)$. So $\int_{\text{cell}}w(t)\big(q_j(t_i)-q_j(t)\big)\dd t=o(k^{-2})$ on every cell, and all cells together contribute $o(\frac1k)$ to $F_v-F_w$, uniformly in $s$ and in the shifts. The same holds for the masses at $0$. What remains comes from the cells that $s$ cuts. If $s=x_j(t)$, the cell of $t$ contributes $\pm\frac{wq_j}\phi(t)\,\frac{\sigma_j(t)}k+o(\frac1k)$, where $\sigma_j(t)\in[-\frac12,\frac12]$ is the place of $t$ in its cell, measured in $\phi$-mass. Cells at the ends of blocks matter for a set of $s$ of measure $O(\frac Nk)$ only.
-
-\emph{Overlaps.} Outside that set each $\sigma_j(t)$ is uniform over the random shift, with mean $0$ and variance $\frac1{12}$. If $s=x_j(t)=x_l(t')$ and $t,t'$ lie in different blocks, the two numbers are independent and their product has mean $0$. Let $R_\delta$ be the set of $s$ for which two different pairs $(j,t)$, $(l,t')$ have $t$ and $t'$ in one block. As $\delta\to0$ its measure tends to $0$. Otherwise a set of positive measure would lie in infinitely many $R_\delta$, and each of its points would be the limit of pairs with $t-t'\to0$. In the limit it would be a value at which two inner values of one group agree, or at which some $x_j$ turns or is constant, up to the values at the ends of the pieces. These are finitely many. Therefore, first for $k\to\infty$ and then for $\delta\to0$,
-\[
-k^2\,\E\nrm{F_v-F_w}^2\ \to\ \frac1{12}\sum_j\int_0^1\Big(\frac{wq_j}\phi\Big)^2\abs{x_j'}\dd t=\frac1{12}\int_0^1\frac{w^2H}{\phi^2}\dd t=\frac{I^3}{12} ,
-\]
-and some shifts do at least as well as the mean.
-
-\emph{The loss.} Theorem~\ref{thm:quant} applies to this $v$: the linear term of $Q$ at $w$ is the mean over $v$ of a continuous function of the group, which is never positive and has mean zero under $w$, so it vanishes everywhere. So \eqref{eq:allrates} holds, and the loss is at most $2\nrm{F_v-F_w}^2\le\frac{I^3+o(1)}{6k^2}$. H\"older's inequality gives $I^3\le\big(\int w\big)^2\int H=\int H$, and $\int H=J$ by the change of variables $s=x_j(t)$.
-
-(a) In the first case the sum in $J$ has at most one term, and it is at most $1$. In the second case it has at most one term for each $j$, up to finitely many $s$, and $\sum_jq_j^2\le1$.
-
-(b) Let $M=\max(s,1-s)$. The mean score in every group is $\frac12$, so a mass $q$ at $s$ satisfies $q\le\frac1{2M}$. In the first case $J\le\frac14\int_0^1M^{-2}\dd s=\frac12$. In the second case let $r_j$ be the length of the range of $x_j$. On this range $M$ is somewhere at least $\frac{1+r_j}2$, so $q_j(1+r_j)\le1$ and $q_j^2r_j\le\min\big(q_j^2,q_j(1-q_j)\big)\le\frac{q_j}2$. Now $J\le\sum_jq_j^2r_j\le\frac12\sum_jq_j\le\frac12$.
-\end{proof}
-
-\noindent In general $J$ can be larger than $1$. If every group is nearly a single point and the points sweep over $[0,1]$ twice, then $J$ is close to $2$. In this example many groups are almost equal, and better blends exist. Theorem~\ref{thm:classes} finds them if the family splits into few lists. The remaining question is about families that do not.
+In the families behind these lower bounds B has one inner value per group. A note on further results \cite{further} shows on paper that for smooth families the constants cannot be improved, under conditions on overlaps.
 
 \paragraph{A game for every $k$.} Let $Q_k$ be the supremum of $\min_v\nrm{F_v-F_w}^2$ over all finite families of laws on $[0,1]$ and all blends $w$, where $v$ runs through the blends of $k$ groups. By \eqref{eq:allrates} the loss is at most $2Q_k$ in every calibrated problem with prevalences strictly between $0$ and $1$. So the constant is a question about laws on $[0,1]$ alone: outcomes, prevalences and score A no longer appear in it. Let $V_k$ be the value of this game: one side picks a law for a number $u\in[0,1]$, the other picks levels $\ell_1,\dots,\ell_{k-1}\in[0,1]$, and the payoff is the squared distance from $u$ to the set $\{0,\ell_1,\dots,\ell_{k-1},1\}$.
 
@@ -663,7 +627,7 @@ because $w_c^2\frac{D_c}S\le\alpha_c^3$ by the inequality between the geometric 
 \end{proof}
 The theorem is verified in Lean, all three parts (\texttt{several\_lists}, \texttt{flat\_lists}, \texttt{several\_lists\_law}, \texttt{flat\_lists\_law}). The formal proof does not use independence. It adds the lists one after the other and chooses each rounding so that the mixed term with the lists before it does no harm.
 
-If $R=o(k)$ and every $D_c\le\frac1R$, then (b) gives $\nrm{F_v-F_w}^2\le\frac{1+o(1)}{12k^2}$ with $k$ groups. For calibrated scores and $p_w=\frac12$, a win on $w$ is then larger by at most $\frac{1+o(1)}{6k^2}$ than on the blends of $k$ groups, by (c). This is the conjectured constant. An example shows what this covers. Cut $[0,1]$ into $R$ equal arcs. In list $c$ let every group have the mass $q_{c,i}$ at one point of arc $i$, and let these points run evenly over their arcs along the list, each in either direction. Then $T_c=q_{c,i}$ on arc $i$ and $D_c=\frac1R\sum_iq_{c,i}^2\le\frac1R$, up to an error that vanishes as the steps get fine. The mean law of a list has constant density on each arc, so (b) holds with this $R$ for any number of lists, with arbitrary overlaps, masses that change from list to list, and values that pass a place many times. Proposition~\ref{prop:oneatom} left out such families. What remains open are families that do not split into few lists: the number of lists that is needed grows as fast as $k$, or the numbers $D_c$ are too large. A family that contradicts the constant $\frac16$ must be of this kind. The script \texttt{ordered\_classes.py} tests the rounding, the count of groups and both bounds.
+If $R=o(k)$ and every $D_c\le\frac1R$, then (b) gives $\nrm{F_v-F_w}^2\le\frac{1+o(1)}{12k^2}$ with $k$ groups. For calibrated scores and $p_w=\frac12$, a win on $w$ is then larger by at most $\frac{1+o(1)}{6k^2}$ than on the blends of $k$ groups, by (c). This is the conjectured constant. An example shows what this covers. Cut $[0,1]$ into $R$ equal arcs. In list $c$ let every group have the mass $q_{c,i}$ at one point of arc $i$, and let these points run evenly over their arcs along the list, each in either direction. Then $T_c=q_{c,i}$ on arc $i$ and $D_c=\frac1R\sum_iq_{c,i}^2\le\frac1R$, up to an error that vanishes as the steps get fine. The mean law of a list has constant density on each arc, so (b) holds with this $R$ for any number of lists, with arbitrary overlaps, masses that change from list to list, and values that pass a place many times. What remains open are families that do not split into few lists: the number of lists that is needed grows as fast as $k$, or the numbers $D_c$ are too large. A family that contradicts the constant $\frac16$ must be of this kind. The script \texttt{ordered\_classes.py} tests the rounding, the count of groups and both bounds.
 
 \paragraph{Two unrelated orders.} The groups may also follow one list at low scores and quite another list at high scores. Then a choice of $k$ groups that is good on one side could be bad on the other. This does not happen.
 
@@ -830,7 +794,7 @@ C\sum_{j\ge0}\frac{\sqrt{\log(2^{j+2}k)}}{2^jk}\ \le\ C'\,\frac{\sqrt{\log k}}k 
 Square this. The limit $T\to\infty$ exists along a subsequence, because there are finitely many $k$-grid blends.
 \end{proof}
 
-If B has one inner value in each group, as in Proposition~\ref{prop:oneatom}, no logarithm appears under the assumptions made there: take the groups at the quantiles $\frac{2i+1}{2k}$ of $w$ with equal weights. Since the masses at the inner values have bounded variation, the error is of order $\frac1k$. With three inner values on each side of $\frac12$ it cannot be avoided.
+If B has one inner value in each group, and this value and the masses change smoothly along the groups, no logarithm appears: take the groups at the quantiles $\frac{2i+1}{2k}$ of $w$ with equal weights. Since the masses at the inner values have bounded variation, the error is of order $\frac1k$. With three inner values on each side of $\frac12$ it cannot be avoided.
 
 \section{The law for ranking metrics}
 
@@ -865,7 +829,7 @@ By Lemma~\ref{lem:id} with $\gamma=0$, $\AUC=\frac12+\E\abs{S-S'}$ for two indep
 The same is true for every law in this paper.
 
 \begin{theorem}[Reversal form]\label{thm:revgen}
-Let $\mathcal R_\gamma(k,\eps,\rho)$ denote the supremum of $\max_w\Delta(w)$ over all problems admitted in $\cS_\gamma(k,\eps,\rho)$ in which $\Delta(v)\le0$ for every blend $v$ of at most $k$ groups. Then $c_\gamma R\le\mathcal R_\gamma(k,\eps,\rho)\le\cS_\gamma(k,\eps,\rho)$ with $R$ as in Theorem~\ref{thm:main}. The same holds for $\cS_{d,q}(k,\eps)$ and the rate of Theorem~\ref{thm:dim}.
+Let $\mathcal R_\gamma(k,\eps,\rho)$ denote the supremum of $\max_w\Delta(w)$ over all problems admitted in $\cS_\gamma(k,\eps,\rho)$ in which $\Delta(v)\le0$ for every blend $v$ of at most $k$ groups. Then $c_\gamma R\le\mathcal R_\gamma(k,\eps,\rho)\le\cS_\gamma(k,\eps,\rho)$ with $R$ as in Theorem~\ref{thm:main}.
 \end{theorem}
 
 The proof is in Appendix~\ref{sec:revproof}. The idea is to replace score A by a calibrated score that has the same law in every group and ties with B on the best sparse blend.
@@ -1072,7 +1036,7 @@ A single group already needs $\log K$ in (b), because it is not known which one 
 
 \textbf{Energy distances and quantisation.} The quantity $-I(\beta-\beta')$ is a power-kernel energy distance. Approximating a law by $N$ free points in this distance was studied in \cite{fh,mak}. Sharp rates for power kernels appear in \cite{sharp}. For equal weights and laws that are Ahlfors regular of dimension $\beta$ they give a squared error of order $N^{-(1+q/\beta)}$. At $\beta=d$ this is the exponent of our calibrated term. Our upper bound contains the case of free weights, where every group is a point, and needs no regularity of the law. The audit problem asks for more. Approximants must be blends of the given groups, they must preserve prevalence, and they must work on average for an indefinite objective. The terms in $\eps$ and $\rho$, and the one-derivative gap between them, have no counterpart there.
 
-\textbf{Quadrature and adaptive partitions.} For calibrated scores, $-I_q$ is the squared worst-case error of a quadrature rule in a homogeneous Sobolev space of order $(d+q)/2$, and $k^{-(1+q/d)}$ is the classical rate for that smoothness. Lemma~\ref{lem:adapt} is an adaptive partition in the style of Birman and Solomyak \cite{bs}. What we add is the reduction of the audit to this problem, the error and prevalence terms, and lower bounds that match them. For an arbitrary fixed law, Kesseb\"ohmer and Wiegmann \cite{kw} find the upper order of the widths of Sobolev embeddings, which depends on the law. We use a constant that is the same for every law, and it may well be known in that literature.
+\textbf{Quadrature and adaptive partitions.} For calibrated scores, $-I_q$ is the squared worst-case error of a quadrature rule in a homogeneous Sobolev space of order $(d+q)/2$, and $k^{-(1+q/d)}$ is the classical rate for that smoothness. What we add is the reduction of the audit to this problem, the error and prevalence terms in one dimension, and lower bounds that match them. The proof of Theorem~\ref{thm:approx} uses an adaptive partition in the style of Birman and Solomyak \cite{bs}. For an arbitrary fixed law, Kesseb\"ohmer and Wiegmann \cite{kw} find the upper order of the widths of Sobolev embeddings, which depends on the law. We use a constant that is the same for every law, and it may well be known in that literature.
 
 \textbf{Inequality of composite populations.} For a calibrated score $S$, $\E\abs{S-S'}$ is twice the mean times the Gini coefficient of the score. Zagier \cite{zag} bounds the Gini coefficient of a composite population by the sizes, means and coefficients of its parts. Functionals that are quadratic in the mixture weights also appear in decision theory \cite{ces}. We found no result in either field on how many parts a mixture needs.
 
@@ -1086,7 +1050,7 @@ A single group already needs $\log K$ in (b), because it is not known which one 
 
 \section{Limitations and open problems}\label{sec:limits}
 
-Apart from the statements in Appendix~\ref{sec:formal}, the proofs have not been checked independently. Except for the calibrated AUROC, the constants in the laws are not optimised. In dimension $d\ge2$ we do not treat the endpoint $q=1$, where our argument loses a logarithm, nor the dependence on rare outcomes. The conic certificate is evaluated in floating-point arithmetic, except where it is exported to the exact checker. The significant reversals come from one country, a few survey years and one kind of outcome. Those on loans, roads and in the hospitals of New York are statements about the recorded people, without a test. The stroke trial and the health survey test only how much pairs lose. Their standard errors ignore the randomness of training and calibration. The reversals tested on the survey were found by a search on earlier years, and two studies used the 2019 file. The reversals between states depend on the income line. Outside the top part of Table~\ref{tab:pop} one score uses the group and the other does not. No analysis was entered in a public registry. Our literature search found no earlier version of these laws, but priority has not been confirmed.
+Apart from the statements in Appendix~\ref{sec:formal}, the proofs have not been checked independently. Except for the calibrated AUROC, the constants in the laws are not optimised. In dimension $d\ge2$ we do not treat the dependence on rare outcomes. The effect of a calibration error is treated there only in the note \cite{further}, on paper and for $1<q<2$. The conic certificate is evaluated in floating-point arithmetic, except where it is exported to the exact checker. The significant reversals come from one country, a few survey years and one kind of outcome. Those on loans, roads and in the hospitals of New York are statements about the recorded people, without a test. The stroke trial and the health survey test only how much pairs lose. Their standard errors ignore the randomness of training and calibration. The reversals tested on the survey were found by a search on earlier years, and two studies used the 2019 file. The reversals between states depend on the income line. Outside the top part of Table~\ref{tab:pop} one score uses the group and the other does not. No analysis was entered in a public registry. Our literature search found no earlier version of these laws, but priority has not been confirmed.
 
 \paragraph{How many groups matter in a random model?} In a Hilbert space let $a_g=a_0+\alpha_g$ and $b_g=b_0+\beta_g$ for $g=1,\dots,n$. The coordinates of $\alpha_g$ and $\beta_g$ in $m$ directions are independent centred Gaussian variables with variances $r/m$ and $1/m$. So $r$ is the variation of A between groups, divided by that of B. By \eqref{eq:centred} the win of B at prevalence $\frac12$ is $\Delta(v)=2(\nrm{a_v}^2-\nrm{b_v}^2)$.
 
@@ -1135,54 +1099,14 @@ Let $a_0=b_0=0$, $0<r<1$ and $n\ge3$.
 \emph{Draws.} Let $w$ be a best blend. Take $k$ independent groups with law $w$ and let $v$ be the blend that weights each by its share of the draws. Then $\E\nrm{a_v}^2\ge\nrm{a_w}^2$ and $\E\nrm{b_v}^2\le\nrm{b_w}^2+\frac1k\max_g\nrm{b_g}^2$. So some $v$ loses at most $\frac1k\max_g\nrm{b_g}^2$. Except with probability $\frac1n$ this maximum is at most $(1+2/\sqrt\lambda)^2\le\frac{5(1+\lambda)}\lambda$. If $k\ge\frac{10(1+\lambda)}{r\eta}$, the loss is at most $\eta\frac r{2\lambda}$, which is at most the share $\eta$ of the best win.
 \end{proof}
 
-The number of groups has a limit, and the limit is the solution of a finite problem. For positive definite $k\times k$ matrices $A,B$ and a nonempty set $T$ of indices put
-\[
-J_T(A,B)=\operatorname{tr}A_T-\log\det A_T+\operatorname{tr}B_T-\log\det B_T-2\abs T\ \ge0 ,
-\]
-where $A_T$ is the block of $A$ on $T$. Let $W_k(\lambda)$ be the maximum of $v^\top(rA-B)v$ over blends $v$ and pairs with $J_T(A,B)\le\frac{2\abs T}\lambda$ for all $T$, and $W_\infty=\sup_kW_k$.
-
-\begin{theorem}[Limit of the best win]\label{thm:limit}
-Let $a_0=b_0=0$, $r>0$, and let $n\to\infty$ with $m/\log n\to\lambda\in(0,\infty)$. All limits are in probability.
-\begin{enumerate}[label=(\alph*)]
-\item For every $k$ the best win of the blends of at most $k$ groups tends to $W_k(\lambda)$, and the best win of all blends tends to $W_\infty(\lambda)$.
-\item Let $\eta\in(0,1)$, and let $k_\eta$ be the least $k$ with $W_k\ge(1-\eta)W_\infty$. If $W_k\ne(1-\eta)W_\infty$ for all $k$, the least number of groups that reaches the share $1-\eta$ of the best win tends to $k_\eta(\lambda)$.
-\item $W_1(\lambda)=\max\{ra-b:\ a-1-\log a+b-1-\log b\le\frac2\lambda\}$. For $r<1$ and all $j$ we have $W_j(\lambda)\ge\frac1jW_1(\frac\lambda j)$. If $j=\frac{(1-r)^2}{2r}\lambda$ is an integer, this is $\frac{2r}{(1-r)\lambda}$.
-\item For every $\eta$ there is $\lambda_\eta(r)>0$ such that $k_\eta(\lambda)=1$ for all $\lambda<\lambda_\eta$.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-The function $J_T$ is convex, and it is $0$ at the identity matrices. So the admissible pairs form a compact convex set on which the determinants are bounded below, and the pairs with strict inequalities for all $T$ are dense in it.
-
-(a) \emph{Densities.} For $k$ given groups let $rA$ and $B$ be the Gram matrices of the $a_g$ and of the $b_g$. Then $mA$ and $mB$ are independent Wishart matrices, and the density of $(A,B)$ is $e^{-\frac m2J(A,B)+o(m)}$, uniformly on compact sets of positive definite pairs, where $J$ belongs to the full set. \emph{Upper bound.} With probability tending to $1$ all $\nrm{a_g}^2$ and $\nrm{b_g}^2$ are bounded. Fix $T$ and $\zeta>0$. The probability that given groups have $J_T\ge\frac{2\abs T}\lambda+\zeta$ and bounded entries is at most $e^{-\frac m2(\frac{2\abs T}\lambda+\zeta)+o(m)}=n^{-\abs T-\frac{\zeta\lambda}2+o(1)}$. (Near singular matrices the exact density gives a smaller value still.) There are at most $n^{\abs T}$ choices, so no such groups exist with high probability. Let $\zeta\to0$ and use compactness. \emph{Lower bound.} Let $(A,B)$ satisfy all inequalities strictly, let $U$ be a small ball around it, and let $X$ be the number of ordered $k$-tuples of distinct groups with matrices in $U$. Then $\E X\ge n^ke^{-\frac m2(J(A,B)+\zeta)}\to\infty$. Take two tuples that share $t\ge1$ groups, which have the places $T$ in the second one. Given the first tuple, the second lies in $U$ with probability at most $e^{-\frac m2(J-J_T)(A,B)+\zeta m}$, by the density of the matrix given its block on $T$. The number of such pairs is at most $C_kn^{2k-t}$. So their share in $\E X^2/(\E X)^2$ is at most $C_kn^{-t}e^{\frac m2J_T(A,B)+3\zeta m}$. This tends to $0$ if $\zeta$ is small, because $\frac\lambda2J_T(A,B)<t$. Disjoint tuples are independent. By Chebyshev's inequality $X>0$ with high probability. As $U$ can be arbitrarily small, this gives $W_k$. \emph{All blends.} By the step ``Draws'' in the proof of Theorem~\ref{thm:directions} the best win exceeds the one for $k$ groups by at most $\frac1k\max_g\nrm{b_g}^2$, which is bounded by $\frac Ck$ with high probability. Let $k\to\infty$.
-
-(b) By (a) the shares of the best win for $1,\dots,k_\eta$ groups converge, and none of the limits is $1-\eta$. Here $W_\infty>0$ by Theorem~\ref{thm:directions}(b) for $r<1$, and by $W_1>0$ for $r\ge1$.
-
-(c) The first claim is the definition. For the second let $v$ have $j$ equal parts, let $P$ be the projection to $v$, and take $A=1+(a-1)P$, $B=1-(1-b)P$ with the best $a\ge1\ge b$ for $W_1(\frac\lambda j)$. Then $v^\top(rA-B)v=\frac1j(ra-b)$. A block on $T$ has the eigenvalues $1+(a-1)\frac{\abs T}j$ and $1-(1-b)\frac{\abs T}j$, and otherwise $1$. The function $f(x)=x-1-\log x$ is convex with $f(1)=0$, so $J_T\le\frac{\abs T}j(f(a)+f(b))\le\frac{\abs T}j\cdot\frac{2j}\lambda$. For the last claim take $a=\frac1r$ and $b=r$. Then $f(a)+f(b)=\frac{(1-r)^2}r=\frac{2j}\lambda$ and $ra-b=1-r$. It is the maximum, since the gradient $(r,-1)$ is $\frac r{1-r}$ times that of $f(a)+f(b)$.
-
-(d) Let $a_*>1$ solve $f(a_*)=\frac2\lambda$. All $\nrm{a_g}^2$ are at most $ra_*+o(1)$ with high probability, so $W_\infty\le ra_*$. The pair $(a_*,1)$ gives $W_1\ge ra_*-1$. As $\lambda\to0$, $a_*\to\infty$ and the quotient tends to $1$.
-\end{proof}
-
-A local solver gives the following values of $\lambda W_k$ for $r=\frac14$ (\texttt{blend\_limit.py}).
-\begin{center}\small
-\begin{tabular}{lccccc}
-\toprule
-$\lambda$ & $k=1$ & $2$ & $3$ & $4$ & $5$\\
-\midrule
-$1$ & $0.665$ & $0.718$ & $0.729$ & $0.733$ & $0.736$\\
-$2$ & $0.575$ & $0.738$ & $0.776$ & $0.792$ & $0.800$\\
-$3$ & $0.389$ & $0.702$ & $0.778$ & $0.809$ & $0.825$\\
-$4$ & $0.138$ & $0.631$ & $0.753$ & $0.804$ & $0.831$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The solver is local, so these are lower bounds for $W_k$ up to rounding. For $r=\frac14$ the pair reaches $95\%$, $91\%$ and $83\%$ of the value for eight groups at $\lambda=1.5$, $2$ and $3$. So for nine tenths of the best win pairs seem to be enough up to a $\lambda$ close to $2$. For $r=\frac12$ they still reach $91\%$ of the value for eight groups at $\lambda=8$. The best blends are not equal: one group has most of the weight. Convergence is slow. For $\log n=10$ the typical best single win is $63\%$ to $78\%$ of its limit, for $\log n=100$ it is $95\%$ to $97\%$. The shares settle earlier. In simulations with $r=\frac14$ the fewest groups that we found to reach $90\%$ of the best win were $2$, $2$, $4$, $6$ and $10.5$ to $12$ for $\lambda=1,2,4,8,16$, almost the same for $100$, $400$ and $1600$ groups (\texttt{directions\_law.py}).
+If $m/\log n$ converges, one expects the least number of groups for a given share of the best win to converge too. The note \cite{further} proves this on paper and describes the limit by a finite problem. For $r=\frac14$ it suggests that pairs reach nine tenths of the best win up to a $\lambda$ close to $2$. In simulations with $r=\frac14$ the fewest groups that we found to reach $90\%$ of the best win were $2$, $2$, $4$, $6$ and $10.5$ to $12$ for $\lambda=1,2,4,8,16$, almost the same for $100$, $400$ and $1600$ groups (\texttt{directions\_law.py}).
 
 \begin{corollary}[Scores that vary alike]\label{cor:alike}
 Let $a_0=b_0=0$. Let the pairs of coordinates of $(a_g,b_g)$ be independent over groups and over the $m$ directions, normal with variances $\frac rm$ and $\frac1m$ and correlation $c\in(-1,1)$. Put
 \[
 \ell_\pm=\tfrac12\Big(\sqrt{(1-r)^2+4r(1-c^2)}\pm(r-1)\Big),\qquad r'=\frac{\ell_+}{\ell_-} .
 \]
-Then there are independent normal vectors $x_g$ and $y_g$ with variances $\frac{r'}m$ and $\frac1m$ in every direction, such that $\nrm{a_v}^2-\nrm{b_v}^2=\ell_-\big(\nrm{x_v}^2-\nrm{y_v}^2\big)$ on every blend $v$. So Theorems~\ref{thm:directions} and~\ref{thm:limit} hold with $r'$ in place of $r$, and with all wins multiplied by $\ell_-$. Moreover $r'<1$ if and only if $r<1$, and
+Then there are independent normal vectors $x_g$ and $y_g$ with variances $\frac{r'}m$ and $\frac1m$ in every direction, such that $\nrm{a_v}^2-\nrm{b_v}^2=\ell_-\big(\nrm{x_v}^2-\nrm{y_v}^2\big)$ on every blend $v$. So Theorem~\ref{thm:directions} holds with $r'$ in place of $r$, and with all wins multiplied by $\ell_-$. Moreover $r'<1$ if and only if $r<1$, and
 \[
 \frac{(1-r')^2}{r'}=\frac{(1-r)^2}{r\,(1-c^2)} .
 \]
@@ -1191,7 +1115,7 @@ Then there are independent normal vectors $x_g$ and $y_g$ with variances $\frac{
 Let $\Sigma$ be the covariance matrix of $\sqrt m$ times one pair of coordinates and $D=\operatorname{diag}(1,-1)$. Write the pair as $\Sigma^{1/2}z$ with a normal vector $z$ whose two coordinates are independent with variance $\frac1m$. An orthogonal matrix diagonalises $\Sigma^{1/2}D\Sigma^{1/2}$, and it turns $z$ into a vector of the same law. The eigenvalues are those of $\Sigma D$, which has trace $r-1$ and determinant $-r(1-c^2)$. They are $\ell_+$ and $-\ell_-$. All maps are linear and the same for all groups, so the formula holds on every blend. Finally $\ell_--\ell_+=1-r$ and $\ell_+\ell_-=r(1-c^2)$.
 \end{proof}
 
-So correlation does not change the picture. In Theorem~\ref{thm:limit}(c) the number of equal parts is now $\frac{(1-r')^2}{2r'}\lambda=\frac{(1-r)^2}{2r(1-c^2)}\lambda$. Correlation raises it by the factor $\frac1{1-c^2}$. It stays small if both scores vary by almost the same amount.
+So correlation does not change the picture. The bound in Theorem~\ref{thm:directions}(a) becomes $\frac{(1-r')^2}{256}\lambda$. In a construction with equal parts \cite{further} the number of parts is $\frac{(1-r')^2}{2r'}\lambda=\frac{(1-r)^2}{2r(1-c^2)}\lambda$, so correlation raises it by the factor $\frac1{1-c^2}$. It stays small if both scores vary by almost the same amount.
 
 \emph{The states.} In the comparisons of 2018 the form behind the win has a median of $2.4$ to $9.1$ effective directions in its negative part, depending on the income line and the calibration. This is $(\sum e_i)^2/\sum e_i^2$ for the negative eigenvalues $-e_i$. With $\log51=3.9$ the median of $\lambda$ is between $0.6$ and $2.3$. The laws of the two scores change from state to state almost in the same way: the cosine between their centred quadratic forms has a median of $0.95$ to $1.00$, against at most $0.22$ after a random relabelling of the states of one score. So Theorem~\ref{thm:single} cannot be applied to the two scores as they are. It applies to the positive and the negative part of the form of their difference, without the statement on the mean, and then bounds the loss of one state by $0.000$ to $0.015$ in the median, while the true median loss is $0.000$.
 
@@ -1264,10 +1188,10 @@ Since $w$ is not known, one takes the largest spread over all blends. In the sur
 So blending adds at most a product of two differences between groups: how much the laws of B vary, and how much the difference between the models varies. If all laws lie within a factor $\theta$ of the common part, single margins vary in the order $\theta$ and the gain from blending in the order $\theta^2$. This suggests that pairs are enough if the groups differ little, and that they fail more often if the groups differ more. In a study that was locked before the test, the same people of the survey of 2024 were divided in five ways, and this is what was found (Appendix~\ref{sec:groupings}).
 
 \begin{problem}[Sharp constants]
-Do $\lim_kk^2\cS_k$ and $\lim_kk^2\cS^*_k$ exist, and are they $\frac16$ and $\frac1{12}$? Theorem~\ref{thm:const} gives these numbers as lower bounds and $\frac13$ as an upper bound, and Theorem~\ref{thm:second} shows that $\frac13$ is not attained in the limit. Proposition~\ref{prop:oneatom} shows that they are upper bounds too for smooth families whose inner values do not overlap, and for those with constant masses and monotone inner values, whatever the overlaps and directions. Moreover Theorem~\ref{thm:ordered} gives the upper bound $\frac16$ for ordered groups with any overlaps. Theorem~\ref{thm:classes} gives the constant $\frac16$ for finite families that split into few lists, compared with $k$, also if the masses change from list to list or a value passes a place many times. Theorem~\ref{thm:twoorders} covers groups that follow two unrelated lists at low and at high scores. Open are the other families that need a number of lists of the order of $k$. By Proposition~\ref{prop:levels} levels that are fixed in advance cannot bring the upper bound below $\frac13$. A second cut can, but the proof gives very little. Is $\lim_k12k^2Q_k=1$ for the $Q_k$ of Proposition~\ref{prop:game}? This would settle the first constant. The stronger claim $Q_k=V_k$ is false for $k=3$ (Proposition~\ref{prop:mixed}). For wins of B over a bound $D\ge0$ the question has a cleaner form, Conjecture~\ref{conj:circle}, which is proved for $k=1$ and for groups in cyclic order and has no known exception. By Proposition~\ref{prop:unbiased} it asks for a random blend of $k$ groups with mean $w$ whose mean squared distance is at most $\frac1{12k^2}$. They resemble quantisation constants in the sense of Zador \cite{graf}.
+Do $\lim_kk^2\cS_k$ and $\lim_kk^2\cS^*_k$ exist, and are they $\frac16$ and $\frac1{12}$? Theorem~\ref{thm:const} gives these numbers as lower bounds and $\frac13$ as an upper bound, and Theorem~\ref{thm:second} shows that $\frac13$ is not attained in the limit. Theorem~\ref{thm:ordered} gives the upper bound $\frac16$ for ordered groups with any overlaps. Theorem~\ref{thm:classes} gives the constant $\frac16$ for finite families that split into few lists, compared with $k$, also if the masses change from list to list or a value passes a place many times. Theorem~\ref{thm:twoorders} covers groups that follow two unrelated lists at low and at high scores. Open are the other families that need a number of lists of the order of $k$. By Proposition~\ref{prop:levels} levels that are fixed in advance cannot bring the upper bound below $\frac13$. A second cut can, but the proof gives very little. Is $\lim_k12k^2Q_k=1$ for the $Q_k$ of Proposition~\ref{prop:game}? This would settle the first constant. The stronger claim $Q_k=V_k$ is false for $k=3$ (Proposition~\ref{prop:mixed}). For wins of B over a bound $D\ge0$ the question has a cleaner form, Conjecture~\ref{conj:circle}, which is proved for $k=1$ and for groups in cyclic order and has no known exception. By Proposition~\ref{prop:unbiased} it asks for a random blend of $k$ groups with mean $w$ whose mean squared distance is at most $\frac1{12k^2}$. They resemble quantisation constants in the sense of Zador \cite{graf}.
 \end{problem}
 \begin{problem}[Why pairs suffice]
-In all 224 comparisons of states in 2018 the best blend was matched by two groups to within $2\times10^{-4}$. By Corollary~\ref{cor:clique} two groups are enough if a certain graph has no triangle. For real score laws the graph has many triangles, so this is not the reason. The spread of the single margins is not the reason either, although it makes winning triples rare in the sample (Appendix~\ref{sec:states}). Independent interactions between the groups would give a similar picture. Theorems~\ref{thm:single} and~\ref{thm:directions} give a reason that would be enough: few directions compared with the logarithm of the number of groups. Theorem~\ref{thm:unequal} removes the assumption that all directions are equally strong. On the data Proposition~\ref{prop:private} settles most comparisons, but not why its condition holds so often. Proposition~\ref{prop:spread} and the study in Appendix~\ref{sec:groupings} point to one property, a small spread of the score laws between the groups. Theorem~\ref{thm:spread} turns this property into a number of groups, but its constants are too large to give the number two on data. Which further property of the states makes two groups enough? In the model Theorem~\ref{thm:limit} gives the limit. Is the share of the best win that a pair reaches decreasing in $\lambda$, and what is $\lim_{\lambda\to\infty}\lambda W_\infty(\lambda)$?
+In all 224 comparisons of states in 2018 the best blend was matched by two groups to within $2\times10^{-4}$. By Corollary~\ref{cor:clique} two groups are enough if a certain graph has no triangle. For real score laws the graph has many triangles, so this is not the reason. The spread of the single margins is not the reason either, although it makes winning triples rare in the sample (Appendix~\ref{sec:states}). Independent interactions between the groups would give a similar picture. Theorems~\ref{thm:single} and~\ref{thm:directions} give a reason that would be enough: few directions compared with the logarithm of the number of groups. Theorem~\ref{thm:unequal} removes the assumption that all directions are equally strong. On the data Proposition~\ref{prop:private} settles most comparisons, but not why its condition holds so often. Proposition~\ref{prop:spread} and the study in Appendix~\ref{sec:groupings} point to one property, a small spread of the score laws between the groups. Theorem~\ref{thm:spread} turns this property into a number of groups, but its constants are too large to give the number two on data. Which further property of the states makes two groups enough? In the random model, does the share of the best win that a pair reaches fall as $\lambda$ grows?
 \end{problem}
 \begin{problem}[The endpoint]
 At $\gamma=1$ the concordance is a difference of conditional means. How do the constants in Theorem~\ref{thm:main} behave as $\gamma\to1$?
@@ -1561,12 +1485,6 @@ C_\gamma(B;i)\ge2(1-q_i)^2I(\omega)-4\nrm{e_i}_{TV}\ge\tfrac12I(\omega)-4\tau\ge
 since $I(\omega)\ge\frac14$ and $\tau\le\frac1{32}$. So $C^*\in[0,1]$. For $\theta\in[0,1]$ let A take the values $0,\frac12,1$ with probabilities $\frac\theta2,1-\theta,\frac\theta2$ in every group, calibrated, and independent of B given $Y$. By Lemma~\ref{lem:id}, $C_\gamma(A;w)=2\theta(1-\theta)2^{-\gamma}+\theta^2$ for every blend. This runs continuously from $0$ to $1$, so some $\theta$ gives $C_\gamma(A;\cdot)=C^*$. Now $\Delta\le0$ on every blend of $k$ groups, and $\max\Delta$ equals the old sparsity gap.
 
 \emph{Other prevalences.} Thinning multiplies $p(1-p)C_\gamma$ of both scores by the same factor $(2P)^{1+\gamma}$ and keeps A calibrated. All prevalences stay equal, so the sign of $\Delta$ on every blend is unchanged. Small $k$ follow because $\mathcal R_\gamma$ does not increase with $k$.
-
-\emph{Vector forecasts.} Here A and B share the law of a vector $Y$, so A needs a coupling. In the family of Appendix~\ref{sec:dim} let $Y=0$ when $B=0$ and $Y=\mathbf 1$ when $B=\mathbf 1$. When $B=c$ let $Y$ be $0$ or $\mathbf 1$ with probability $\frac12$ each. On the hats let $Y$ equal its prescribed conditional mean. Then $Y=0$ and $Y=\mathbf 1$ each have probability at least $\frac12(1-q_i)$ in group $i$. For $\theta\le1-\max_iq_i$ put $A=0$ on an event of probability $\frac\theta2$ inside $\{Y=0\}$, $A=\mathbf 1$ on an event of probability $\frac\theta2$ inside $\{Y=\mathbf 1\}$, and $A=c$ otherwise. Since $\E Y=c=\frac12\mathbf 1$, also $\E[Y\mid A=c]=c$. So A is calibrated with the same law in every group, and by \eqref{eq:vecid}
-\[
-T_q(A;w)=d^{q/2}g(\theta),\qquad g(\theta)=2^{1-q}\theta(1-\theta)+\tfrac12\theta^2 .
-\]
-For $q\in(0,2)$ the function $g$ increases on $[0,\frac23]$, and $I_q(\omega)=d^{q/2}g(\frac12)$. The best sparse value of $T_q(B)$ is at most $\max F=I_q(\omega)+O(c_0)$. It is at least $0$, by the bound for one group as above. For small $c_0$ it lies in $[0,d^{q/2}g(\frac35)]$ and $\max_iq_i\le\frac25$, so some $\theta\le\frac35$ matches it.
 \end{proof}
 
 \section{Vector forecasts}\label{sec:dim}
@@ -1575,85 +1493,26 @@ Now let the outcome be a vector $Y\in[0,1]^d$, such as $d$ diagnoses, and let th
 \[
 T_q(S;w)=\E_w\big\langle Y-Y',\,\Phi(S-S')\big\rangle .
 \]
-It rewards forecasts that move in the direction in which the outcomes of two people differ. For $d=1$ it equals $2p_w(1-p_w)\,C_{q-1}$. The calibration error in a group is $\E\big[\abs{\E[Y\mid S,g]-S}\,\big|\,g\big]$. Let $\cS_{d,q}(k,\eps)$ be the largest sparsity gap of $\Delta=T_q(B)-T_q(A)$ over all problems with calibration error at most $\eps$ in every group.
+It rewards forecasts that move in the direction in which the outcomes of two people differ. For $d=1$ it equals $2p_w(1-p_w)\,C_{q-1}$. The forecast is calibrated in a group if $\E[Y\mid S]=S$ there. If it is calibrated in every group, averaging the outcomes first gives
+\begin{equation}\label{eq:vecid}
+T_q(S;w)=\E_w\abs{S-S'}^q ,
+\end{equation}
+because $\langle z,\Phi(z)\rangle=\abs z^q$. For $q<1$ the integrand of $T_q$ is not bounded, and we take \eqref{eq:vecid} as the limit over the pairs with $\abs{S-S'}>\eta$ as $\eta\downarrow0$. Let $\cS_{d,q}(k)$ be the largest sparsity gap of $\Delta=T_q(B)-T_q(A)$ over all problems with forecasts that are calibrated in every group.
 
 \begin{theorem}[Dimension law]\label{thm:dim}
-Let $d\ge1$ and $1<q<2$. Up to constants that depend only on $d$ and $q$, for all $k\ge2$ and $\eps\in[0,1]$,
+Let $d\ge1$ and $0<q<2$. Up to constants that depend only on $d$ and $q$, for all $k\ge1$,
 \[
-\cS_{d,q}(k,\eps)\;\asymp\;k^{-(1+q/d)}+\eps\,k^{-(1+(q-1)/d)} .
+\cS_{d,q}(k)\;\asymp\;k^{-(1+q/d)} .
 \]
-For $\eps=0$ this holds for every $q\in(0,2)$.
+The lower bound is attained by reversals: there are groups in which both forecasts are calibrated for one and the same outcome $Y\in[0,1]^d$, such that B wins on no blend of at most $k$ groups and wins by at least $c_{d,q}\,k^{-(1+q/d)}$ on some blend.
 \end{theorem}
-
-For $q\ge1$ the integrand of $T_q$ is bounded. For $0<q<1$ it is not, and we use $T_q$ only for perfectly calibrated scores, as the limit of $\E_w[\langle Y-Y',\Phi(S-S')\rangle;\abs{S-S'}>\eta]$ as $\eta\downarrow0$. For each $\eta$ the integrand is bounded, and averaging the outcomes first gives $\E_w[\abs{S-S'}^q;\abs{S-S'}>\eta]$. So the limit exists and equals $\E_w\abs{S-S'}^q$.
-
-Calibration improves the exponent by $1/d$. As $d$ grows, both exponents tend to $1$, the rate that holds in any Hilbert space.
-
-Write $I_q(\nu)=\iint\abs{x-y}^q\nu(\mathrm dx)\nu(\mathrm dy)$, and let $e_w(\mathrm ds)=\sum_gw_g(\E[Y\mid s,g]-s)\beta_g(\mathrm ds)$, a vector measure. As in Lemma~\ref{lem:id}, antisymmetry gives
-\begin{equation}\label{eq:vecid}
-T_q(S;w)=I_q(\beta_w)+2\int\langle\Phi*\beta_w,\mathrm de_w\rangle .
-\end{equation}
-For $\nu$ of total mass zero and $0<q<2$ we have $-I_q(\nu)=c_{d,q}\int\abs\xi^{-(d+q)}\abs{\hat\nu}^2\dd\xi\ge0$ with $c_{d,q}>0$.
-
-\subsection{Upper bound}
-
-Dyadic cubes are half open, and after a harmless rescaling all scores lie in $[0,1)^d$. Write $\ell_R$ for the side of a cube $R$. Constants $C$ depend on $d$, $q$, $\alpha$ only.
-
-\begin{lemma}[Adaptive cells]\label{lem:adapt}
-Let $\mu$ be a probability law on $[0,1)^d$, $\alpha>0$ and $m\ge1$. There is a partition into at most $Cm$ dyadic cubes $R$ with $\ell_R\le m^{-1/d}$ and $\mu(R)\,\ell_R^\alpha\le\tau:=m^{-(1+\alpha/d)}$.
-\end{lemma}
 \begin{proof}
-Start from the largest dyadic grid with side $\ell_0\le m^{-1/d}$, which has at most $2^dm$ cubes. Split any cube with $\mu(R)\ell_R^\alpha>\tau$ into $2^d$ children, and repeat. The process stops because $\mu(R)\le1$. A split cube of side $2^{-i}\ell_0$ has mass above $\tau(2^{-i}\ell_0)^{-\alpha}$, so there are at most $2^{-i\alpha}\ell_0^\alpha/\tau\le2^{-i\alpha}m$ of them. Sum over $i$.
+\emph{The kernel.} Put $\kappa(\xi)=\abs\xi^{-(d+q)}$ and $K(z)=\int(1-\cos\langle\xi,z\rangle)\,\kappa(\xi)\dd\xi$. The integral is finite because $0<q<2$. It does not change if $z$ is reflected, and $K(tz)=t^qK(z)$ for $t>0$ by the substitution $\xi\mapsto\xi/t$. So $K(z)=c\abs z^q$ with $c>0$. The density satisfies \eqref{eq:kappa} with $2\sigma=d+q$. So Theorem~\ref{thm:kernel} applies to $c\,T_q$, and $2\sigma/d=1+q/d$. Its upper bound holds for any two families of laws on the cube.
+
+\emph{One outcome for both.} Theorem~\ref{thm:kernel} gives laws for A and for B on the cube, all with the mean $\mathbf m=(\frac12,\dots,\frac12)$, such that B wins on no blend of $k$ groups and by the stated order on some blend. Shrink all values towards $\mathbf m$ by the factor $\frac12$. This multiplies all wins by $2^{-q}$. In every group draw $S_A$ and $S_B$ independently and put $Y=S_A+S_B-\mathbf m$. Then $Y\in[0,1]^d$, and $\E[Y\mid S_B]=S_B+\E S_A-\mathbf m=S_B$, and in the same way for A.
 \end{proof}
 
-Fix the integer $s=d+2$. We say that $\beta_V$ matches $\beta_w$ on a partition if they agree on all moments of degree at most $s$ on each cube. Put $\nu=\beta_V-\beta_w$ and $M_R=\beta_w(R)$.
-
-\begin{lemma}\label{lem:far}
-Let $h$ be smooth away from $0$ and homogeneous of degree $a\in[0,2)$. For matching laws and every $x\in[0,1)^d$,
-$\ \abs{\int_Rh(x-y)\nu(\mathrm dy)}\le C\,M_R\,\ell_R^{a}\min\{1,(\ell_R/\mathrm{dist}(x,R))^{s+1-a}\}.$
-\end{lemma}
-\begin{proof}
-If $\mathrm{dist}(x,R)\le\ell_R$ then $\abs h\le C\ell_R^a$ on $x-R$. Otherwise subtract the Taylor polynomial of degree $s$ at the centre of $R$, whose error is at most $C\ell_R^{s+1}\mathrm{dist}(x,R)^{a-s-1}$.
-\end{proof}
-
-\begin{proposition}\label{prop:adapt}
-\emph{(a)} If the laws match on the cells of Lemma~\ref{lem:adapt} with $\alpha=q$, then $\abs{I_q(\nu)}\le C\,m^{-(1+q/d)}$. \emph{(b)} If $q>1$ and they match on the cells with $\alpha=\frac{q-1}2$, then $\sup_x\abs{(\Phi*\nu)(x)}\le C\,m^{-(1+(q-1)/d)}$.
-\end{proposition}
-\begin{proof}
-(a) Split $I_q(\nu)$ into pairs of cells and let $R'$ be the smaller of the two, with $\ell_R=2^i\ell_{R'}$. By Lemma~\ref{lem:far} the pair contributes at most $CM_R\cdot M_{R'}\ell_{R'}^q\min\{1,(\ell_{R'}/\mathrm{dist}(R,R'))^{s+1-q}\}$. Here $M_R\ell_{R'}^q=2^{-iq}M_R\ell_R^q\le2^{-iq}\tau$. For fixed $R'$ and $i$ the minimum sums to at most $C$ over disjoint cubes $R$ of side $2^i\ell_{R'}$, since $s+1-q>d$. Summing over $i$ and then over $R'$, whose masses add to $1$, gives $C\tau$.
-
-(b) Each cell contributes at most $CM_R\ell_R^{q-1}\min\{1,(\ell_R/\mathrm{dist}(x,R))^{s+2-q}\}$, and $M_R\ell_R^{q-1}\le\tau\ell_R^{\alpha}$. For cells of one size the minimum sums to at most $C$. The sizes are $2^{-i}\ell_0$, so the total is at most $C\tau\sum_i(2^{-i}\ell_0)^{\alpha}\le C\tau m^{-\alpha/d}=Cm^{-(1+2\alpha/d)}$.
-\end{proof}
-
-\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:dim}]
-Let $w$ maximise $\Delta$. Apply Lemma~\ref{lem:sparse} to the total weight and to all moments of degree at most $s$ on both partitions of Proposition~\ref{prop:adapt}, for A and for B. The random blend $V$ has $\E V=w$ and at most $Cm$ groups. As in Appendix~\ref{sec:conclude}, the energy of A changes in our favour on average, the energy of B costs at most $\E\abs{I_q(\nu)}$, and each error term costs at most $2\,\E\abs{\int\langle\Phi*\nu,\mathrm d(e_V-e_w)\rangle}\le4\eps\sup\abs{\Phi*\nu}$.
-\end{proof}
-
-Proposition~\ref{prop:adapt}(a) has a consequence outside auditing. If every group is a single point, blends are arbitrary laws with finite support. So \emph{every} probability law on the cube is within squared energy distance $Cm^{-(1+q/d)}$ of a weighted law on $m$ points, with no regularity assumed. To pass from finite support to a general law $\mu$, move its mass inside small cubes to their centres. The resulting laws $\mu_n$ have finite support and converge weakly to $\mu$, so $-I_q(\mu_n-\mu)\to0$ because $\abs{x-y}^q$ is continuous and bounded. The triangle inequality for $(-I_q)^{1/2}$ does the rest.
-
-\subsection{Lower bound}
-
-Let $c$ be the centre of the cube and $\omega=\frac14\delta_0+\frac12\delta_c+\frac14\delta_{\mathbf 1}$, where $\mathbf 1=(1,\dots,1)$. Put $u(x)=\int\abs{x-y}^q\omega(\mathrm dy)$. Then $I_q(\omega)-u(c)=d^{q/2}/8>0$, so there is a small cube $Q$ near $c$, disjoint from its mirror image $2c-Q$ and from $c$, on which $I_q(\omega)-u$ is bounded below by a positive constant. Place $n=2k$ points $x_i$ in $Q$ at mutual distance at least $a\ge c_dk^{-1/d}$, and let $\bar x_i=2c-x_i$, $h=\theta a$ with a small constant $\theta$.
-
-Let $\zeta$ be a smooth even bump, positive inside its support, and let $\tilde b$ and $b$ be the densities obtained by scaling $\zeta*\zeta$ to supports of radius $h$ and $4h$. Their Fourier transforms are nonnegative, and $h\abs{\nabla\tilde b}\le Cb$. Put $\pi_i=\frac12[b(\cdot-x_i)+b(\cdot-\bar x_i)]$ and define $\tilde\pi_i$ in the same way from $\tilde b$. In group $i$, B has law $(1-q_i)\omega+q_i\pi_i$ and error measure $e_i=\tau q_ih\nabla\tilde\pi_i$ with $\tau=c\,\eps$. This is a valid problem with calibration error at most $\eps$. Score A is constant.
-
-With $m_i=w_iq_i$, equation \eqref{eq:vecid} makes $T_q(B)=F(m)$ a quadratic. As in Appendix~\ref{sec:lower}, let $m^*=(c_0/k)\mathbf 1$ and choose $q_i\in(0,1]$ so that $m^*$ comes from a blend and the linear term at $m^*$ vanishes on blends. This is possible because $-\partial_iF(m^*)=2(I_q(\omega)-\int u\dd\pi_i)+O(c_0)+O(h)$ lies between positive constants. With $\delta=m-m^*$, $\nu=\sum_i\delta_i(\pi_i-\omega)$ and $e=\tau h\sum_i\delta_i\nabla\tilde\pi_i$,
-\[
-F(m^*)-F(m)=E-2\int\langle\Phi*\nu,\mathrm de\rangle,\qquad E=-I_q(\nu)\ge0 .
-\]
-
-\emph{The rough term.} Integrate by parts. Since $\operatorname{div}\Phi=(d+q-2)\abs z^{q-2}$ has a positive Fourier transform proportional to $\abs\xi^{2-d-q}$, the part of $\nu$ without $\omega$ contributes
-\[
-c\,\tau h\int\abs\xi^{2-d-q}\,\hat b\,\hat{\tilde b}\,\abs\Lambda^2\dd\xi,\qquad \Lambda(\xi)=\tfrac12\sum_i\delta_i\big(e^{-i\xi\cdot x_i}+e^{-i\xi\cdot\bar x_i}\big).
-\]
-Choose a smooth compactly supported $\eta$ with $\int\abs{\nabla\eta}^2<\int\eta^2$. Then $\psi(\xi)=(1-\abs\xi^2)\abs{\hat\eta(\xi)}^2$ is at most a constant times the indicator of the unit ball, has positive integral, and has a compactly supported transform. If $\theta$ is small the points are too far apart to interact under $\psi(h\xi)$, so $\int_{\abs\xi\le1/h}\abs\Lambda^2\ge c\,h^{-d}\sum\delta_i^2$. On this ball $\hat b\hat{\tilde b}\ge c$ after shrinking the ball by a constant, and $\abs\xi^{2-d-q}\ge h^{d+q-2}$. The contribution is at least $c\,\tau h^{q-1}\sum_i\delta_i^2$.
-
-\emph{The background.} The part with $\omega$ equals $-2\tau h\,(\sum\delta_i)\sum_i\delta_i\int g\dd\tilde\pi_i$, where $g=\operatorname{div}(\Phi*\omega)$ is smooth near $Q$ and its mirror image. The average of a smooth $f$ over an even bump of radius of order $h$ at $x$ is $\sum_{j<d/2}h^{2j}D_jf(x)+O(h^d)$, where $D_0=1$ and $D_j$ is a differential operator with constant coefficients. The operators for $b$ and for $\tilde b$ differ, but each series can be inverted up to order $h^d$. So there is a smooth $g^*$, bounded with its derivatives independently of $h$, with $\int g^*\dd\pi_i=\int g\dd\tilde\pi_i+O(h^d)$. Testing $\nu$ against fixed smooth functions that vanish near the atoms of $\omega$ gives $\abs{\sum\delta_i}\le CE^{1/2}$ and $\abs{\sum\delta_i\int g^*\dd\pi_i}\le CE^{1/2}$. So the background is at most $C\tau h\,E^{1/2}\big(E^{1/2}+h^dk^{1/2}(\sum\delta_i^2)^{1/2}\big)\le\frac12E+C\tau^2h^{2+2d}k\sum\delta_i^2$ for large $k$. Since $h^dk\le C$, the last term is of order $\tau h^{2+d}\sum\delta_i^2$, which is negligible against $\tau h^{q-1}\sum\delta_i^2$. Hence
-\[
-F(m^*)-F(m)\ge\tfrac12E+c\,\tau h^{q-1}\sum_i\delta_i^2 .
-\]
-
-\emph{Sparse blends.} A blend of $k$ groups has $\delta_i=-c_0/k$ on a set $N$ of at least $k$ indices. The second term is then at least $c\,\eps\,k^{-(q-1)/d}k^{-1}$. For the first, let $\Psi$ be a sum of disjoint bumps of width of order $a$ around $x_i,\bar x_i$ for $i\in N$. Then $\int\Psi\dd\nu=-c_0\abs N/k$. For every integer $j\ge0$ the bumps have disjoint supports, so $\int\abs\xi^{2j}\abs{\hat\Psi}^2\le C_j\abs N\,a^{d-2j}$. H\"older's inequality between two integers $j$ around $\frac{d+q}2$ gives $\int\abs\xi^{d+q}\abs{\hat\Psi}^2\le C\abs N\,a^{-q}$, and Cauchy--Schwarz gives $E\ge c(\abs N/k)^2/(\abs N a^{-q})\ge c\,k^{-1}k^{-q/d}$. For $\eps=0$ only this term is needed, and it holds for all $q\in(0,2)$. Small $k$ follow by monotonicity. \hfill$\qed$
+As $d$ grows the exponent tends to $1$, the rate that holds in any Hilbert space. With a calibration error $\eps$ the scalar law has a second term with an exponent smaller by one. For vectors and $1<q<2$ the corresponding term is $\eps\,k^{-(1+(q-1)/d)}$, so calibration improves the exponent by $\frac1d$. A proof on paper, also for general kernels, is in the note \cite{further}. We do not use it here.
 
 \subsection{General kernels}\label{sec:kernels}
 
@@ -1714,41 +1573,7 @@ Let $K(x,y)=\langle\phi(x),\phi(y)\rangle$ for a map $\phi$ into a Hilbert space
 If two blends have the same means of all $c_j$, their vectors $b_v$ and $b_w$ differ by at most $2\delta$. The function $\nrm{a_v}^2-2\langle b_v,b_w\rangle+\nrm{b_w}^2$ is convex in $v$. So some blend $v$ of $n$ groups with the same means as $w$ has a value at least as large as $w$, and there it equals $\nrm{a_v}^2-\nrm{b_v}^2+\nrm{b_v-b_w}^2$. For the second claim take the indicators of $k$ equal intervals and the values of $\phi$ at their midpoints, so $\delta=\frac L{2k}$.
 \end{proof}
 
-\paragraph{Calibration error.} Let $q>1$ and $2\sigma=d+q$, and let $K$ satisfy \eqref{eq:kappa}. Suppose that $T_K$ is formed like $T_q$ with a gradient field $\Phi=\nabla G$ that belongs to $K$, that is $\langle z,\Phi(z)\rangle=K(z)$, $G(0)=0$. Every field $\Phi(z)=\varphi(\abs z)z$ is of this kind. Let $K$ be smooth away from $0$. Fix an integer $s>d+q$ and suppose that there are polynomial maps $P_\ell$ of degree at most $s$ with
-\begin{equation}\label{eq:phi}
-\abs{\partial^{s+1}\Phi(z)}\le C\abs z^{q-2-s},\qquad\abs{\Phi(z)-P_\ell(z)}\le C\ell^{q-1}\ \text{ for }\abs z\le3\sqrt d\,\ell,\qquad 0<\ell\le1,\ 0<\abs z\le2\sqrt d .
-\end{equation}
-No power singularity is needed. The kernels $\abs z^q$ and $1-e^{-\abs z^q}$ for $1<q<2$ belong here, and one minus the Mat\'ern kernel of smoothness $\frac q2$ for every $q>1$. If $q$ is an even integer, the last one has a logarithm at $0$ and no power singularity. Let $\cS_K(k,\eps)$ be the sparsity gap for calibration error at most $\eps$.
-
-\begin{theorem}[Kernel law with calibration error]\label{thm:kernelerror}
-Up to constants that depend on $K$, $d$, $q$ and the constants in \eqref{eq:kappa} and \eqref{eq:phi}, for all $k\ge2$ and $\eps\in[0,1]$,
-\[
-\cS_K(k,\eps)\asymp k^{-2\sigma/d}+\eps\,k^{-(2\sigma-1)/d}.
-\]
-\end{theorem}
-\begin{proof}
-As in \eqref{eq:vecid}, $T_K=I_K(\beta_w)+2\int\langle\Phi*\beta_w,\mathrm de_w\rangle$.
-
-\emph{The symbol of $G$.} Since $\frac{\mathrm d}{\mathrm dt}G(tz)=K(tz)/t$, we have $G(z)=\int_0^1K(tz)\frac{\mathrm dt}t$. Insert the integral for $K$ and substitute $\xi=\frac\zeta t$:
-\begin{equation}\label{eq:symbol}
-G(z)=\int\big(1-\cos\langle\zeta,z\rangle\big)\,\kappa_G(\zeta)\dd\zeta,\qquad\kappa_G(\zeta)=\abs\zeta^{-d}\int_{\abs\zeta}^\infty r^{d-1}\kappa\Big(r\frac\zeta{\abs\zeta}\Big)\dd r .
-\end{equation}
-So $\kappa_G\ge0$, and \eqref{eq:kappa} gives $c\,(1+\abs\zeta)^{-2\sigma}\le\kappa_G(\zeta)\le C\abs\zeta^{-2\sigma}$, because $2\sigma>d$. The error field needs no assumption on signs: they come from the energy.
-
-\emph{Upper bound.} The energy is treated in Theorem~\ref{thm:kernel}. For the error term match all moments of degree at most $s$ on the cells of Lemma~\ref{lem:adapt} with $\alpha=\frac{q-1}2$. Let $R$ be a cell with side $\ell$. If $\mathrm{dist}(x,R)\le\ell$, subtract $P_\ell(x-\cdot)$, which integrates to zero against $\nu$ on $R$. Otherwise subtract a Taylor polynomial of degree $s$. By \eqref{eq:phi} the cell contributes at most $CM_R\ell^{q-1}\min\{1,(\ell/\mathrm{dist}(x,R))^{s+2-q}\}$ to $(\Phi*\nu)(x)$. As $s+2-q>d$, the proof of Proposition~\ref{prop:adapt}\,(b) gives $\sup\abs{\Phi*\nu}\le Ck^{-(1+(q-1)/d)}$, and the end of the proof of Theorem~\ref{thm:dim} applies.
-
-\emph{Lower bound.} Use the family of Theorem~\ref{thm:dim} with this $\Phi$. The transform of $\operatorname{div}\Phi=\nabla^2G$ is a positive multiple of $\abs\zeta^2\kappa_G(\zeta)\ge0$ by \eqref{eq:symbol}. So the rough term is
-\[
-c\,\tau h\int\abs\zeta^2\kappa_G\,\hat b\,\hat{\tilde b}\,\abs\Lambda^2\dd\zeta\ \ge\ 0 ,
-\]
-without any correction at low frequencies. For $1\le\abs\zeta\le\frac ch$ the factor $\abs\zeta^2\kappa_G$ is at least $ch^{d+q-2}$. The ball $\abs\zeta\le1$ carries at most $C(\sum_i\abs{\delta_i})^2\le Ck\sum_i\delta_i^2\le C\theta^dh^{-d}\sum_i\delta_i^2$ of $\int\abs\Lambda^2$, where $h=\theta a$ and $k\le Ca^{-d}$. For small $\theta$ this is at most half of the bound $c\,h^{-d}\sum_i\delta_i^2$ for the whole ball $\abs\zeta\le\frac ch$, whose constant does not depend on $\theta$. So the rough term is at least $c\,\tau h^{q-1}\sum_i\delta_i^2$ as before. The estimate of the background tests $\nu$ against smooth functions and uses the smoothness of $G$ away from $0$ only. Here $\int\abs{\hat f}^2/\kappa<\infty$ for smooth $f$ with compact support. Carry the expansion of the bumps to an error $O(h^D)$ with $2D>d+q$ in place of $O(h^d)$. Then the remainder $C\tau^2h^{2+2D}k\sum_i\delta_i^2$ is negligible for every $q$. So with $E=-I_K(\nu)$
-\[
-F(m^*)-F(m)\ge\tfrac14E+c\,\tau h^{q-1}\sum_i\delta_i^2 ,
-\]
-and the count for sparse blends is that of Theorem~\ref{thm:dim}. For the function $\Psi$ there, \eqref{eq:kappa} gives $\int\abs{\hat\Psi}^2/\kappa\le C\int(1+\abs\xi^{2\sigma})\abs{\hat\Psi}^2\le C\abs N\,a^{-q}$, so $E\ge c\,k^{-2\sigma/d}$ by the Cauchy--Schwarz inequality. For small $k$ use monotonicity.
-\end{proof}
-
-Both theorems speak about quadratic comparisons. Average precision is outside them. In one dimension full enumeration of all blends for $k\le7$ agrees with the predicted orders $2$, $2$, $\frac32$, $\frac52$ and $4$ for five kernels without calibration error, and for four of them so do larger $k$. For the extra term four kernels were tested, with exponents within $0.07$ of the law at $k=7$ (Table~\ref{tab:checks}).
+The theorem speaks about quadratic comparisons. Average precision is outside it. In one dimension full enumeration of all blends for $k\le7$ agrees with the predicted orders $2$, $2$, $\frac32$, $\frac52$ and $4$ for five kernels without calibration error, and for four of them so do larger $k$.
 
 \section{Universality: rank metrics beyond quadratic ones}\label{sec:univ}
 
@@ -1779,7 +1604,7 @@ Average precision is thus half the prevalence plus a multiple of the \emph{mean 
 \subsection{The law}
 
 \begin{theorem}[Universality]\label{thm:univ}
-Fix $\rho$, let all prevalences lie in $[\rho,1-\rho]$, and let both scores be calibrated in every group. Constants depend only on $\rho$.
+Fix $\rho\in(0,\frac14]$, let all prevalences lie in $[\rho,1-\rho]$, and let both scores be calibrated in every group. Constants depend only on $\rho$ and on the discount.
 \begin{enumerate}[label=(\alph*)]
 \item Let the metric be a function $\Phi(A_\beta)$ of the gain curve that satisfies $\abs{\Phi(A)-\Phi(A')}\le L\sup\abs{A-A'}$ at equal prevalence. Then $\cS_k\le C\,L\,k^{-2}$. This covers the AUROC, discounted gain with bounded decreasing discount, and precision and recall at any fixed capacity $u_0$, with $L$ of order $1/u_0$.
 \item For average precision with ties broken at random, $\cS_k\le C\,k^{-2}$.
@@ -1821,7 +1646,7 @@ Let scores be calibrated with finitely many values, and break ties at random.
 Part (a) allows jumps. The usual logarithmic discount $1/\log_2(1+i)$ at position $i$ of a list is a step function of depth with range at most one, so the loss is at most $6/m^2$ for lists of any length.
 
 \begin{theorem}[What breaks the derivative]\label{thm:ties}
-For average precision at fixed $\rho$, $\cS_k$ is of order $k^{-1}$ in each of the following cases: scores without calibration, under either rule for ties; and calibrated scores when tied people are flagged together.
+For average precision at fixed $\rho\in(0,\frac14]$, $\cS_k$ is of order $k^{-1}$ in each of the following cases: scores without calibration, under either rule for ties; and calibrated scores when tied people are flagged together.
 \end{theorem}
 
 \begin{proposition}[Ties flagged together, explicit]\label{prop:tied}
@@ -1853,7 +1678,7 @@ Cut $[0,1]$ into cells and let a blend $V$ match $\beta_w$ on them, for A and fo
 
 (a) Cut at $m$ equal lengths and at the $m$-quantiles. The bound is $m^{-2}$, and Lemma~\ref{lem:sparse} gives a matched blend on $Cm$ groups. No averaging is needed: \emph{every} matched blend loses at most $2Lm^{-2}$.
 
-(b) This follows from Proposition~\ref{prop:apexplicit}, since $p_w\ge\rho$.
+(b) Take $m=\lfloor\frac{k-4}{12}\rfloor$ in Proposition~\ref{prop:apexplicit}. For $k\ge16$ we have $m\ge\frac k{27}$, so the loss is at most $\frac{10206}{\rho k^2}$. For smaller $k$ the gap is at most $2$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:apexplicit}]
@@ -1899,33 +1724,11 @@ On at most $k$ groups $\sum_iw_i^2\ge\frac1k$ and $sc_2\le\frac{ac_1}{2k}$, so t
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:univ}(c)]
-There are $K$ groups, $x_i=\frac14+\frac{i-1}{8K}$, $a=\frac1{512k}$ and $K\ge32k$. In group $i$ a quarter of the people have score $1$ and a quarter have score $0$ under both models. Under B, a quarter have score $x_i$ and a quarter have $1-x_i$. Under A, these two atoms are spread uniformly over intervals of width $a$ with the same centres. Everything is calibrated and every prevalence is $\frac12$.
-
-Spreading is a mean-preserving spread, so $A^{\mathrm A}\ge A^{\mathrm B}$ for every blend by \eqref{eq:cvar}. The two curves agree for $u\le\frac14$ and $u\ge\frac34$. In between, $\frac23\le A(u)/u\le1$, so for each metric in the statement
-\[
-c_1X(w)\le\Phi(A^{\mathrm A}_w)-\Phi(A^{\mathrm B}_w)\le c_2X(w),\qquad X(w)=\int_0^1(A^{\mathrm A}_w-A^{\mathrm B}_w)\,\mathrm du,
-\]
-with positive constants, which for $p\,\mathrm{AP}$ may be taken as $c_1=\frac12$, $c_2=4$. By the formula for $\int A$ in the proof of Lemma~\ref{lem:gain},
-\[
-X(w)=\tfrac1{32}\sum_{i,j}w_iw_j\,g(x_i-x_j),\qquad g(z)=\E\abs{z+a(U-U')}-\abs z,
-\]
-with $U,U'$ uniform on $[0,1]$. Here $g\ge0$, $g(0)=a/3$ is the maximum, and $g=0$ for $\abs z\ge a$. A blend of at most $k$ groups has $X\ge\frac a{96}\sum w_i^2\ge\frac a{96k}$. The uniform blend has $X\le\frac a{96}(16a+\frac1K)\le\frac a{96}\cdot\frac1{16k}$. For average precision the gap is at least $\frac a{96k}(\frac12-\frac14)$, which is of order $k^{-2}$. For the other metrics decrease $a$ and increase $K$ by constant factors that depend on $c_2/c_1$.
+All prevalences in the families of Theorem~\ref{thm:reversal} and of Propositions~\ref{prop:aprev} and~\ref{prop:dgain}\,(b) lie in $[\frac14,\frac34]$. On blends of at most $k$ groups A wins, and on some blend B wins by at least a constant times $k^{-2}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ties}]
-\emph{Upper bound.} Match the masses of positives and of negatives, for each model, on cells cut at $\lceil m2^{-j/2}\rceil$ quantiles of either class within each range $(2^{-j-1},2^{-j}]$ of depth. Then the numbers of positives and negatives above every cut agree. Within a cell at depth of order $2^{-j}$ the precision varies by at most $C2^{j}\cdot2^{-j}m^{-1}2^{j/2}$. The cells of that range carry positive mass at most $2^{-j}$, so the loss is at most $C\sum_j2^{-j/2}m^{-1}\le Cm^{-1}$, and depths below $m^{-2}$ add at most $m^{-2}$. This holds for either rule.
-
-\emph{Ties flagged together.} Use the groups in the proof of Theorem~\ref{thm:univ}(c), which all have prevalence $\frac12$, but let A replace each atom by $N$ equally spaced atoms over the width $a$. As $N\to\infty$ and then $a\to0$, $p\,\mathrm{AP}$ of A converges, uniformly in the blend, to the value $J^{\mathrm r}_{\mathrm B}$ that B would have with ties broken at random. So $\Delta(w)$ is $p^{-1}$ times $-D(w)$ with $D=J^{\mathrm r}_{\mathrm B}-J_{\mathrm B}$, up to an arbitrarily small error. Flagging a tie of mass $\mu$ at score $x$ together replaces the average precision along the tie by its final value. Since a quarter of the people have score $1$, the precision falls along the tie at a rate between two positive constants, so $c\sum_iw_i^2\le D(w)\le C\sum_iw_i^2$. This is at least $c/k$ on a blend of $k$ groups and at most $C/K$ on the uniform one. Proposition~\ref{prop:tied} gives explicit constants for prevalences in $[\frac14,\frac34]$.
-
-\emph{No calibration.} Let $u_1<v_1<u_2<v_2<\dots<u_K<v_K$. In every group prevalence is $\frac12$, A gives half of the positives the score $1$, and in group $i$ it gives the other half the score $v_i$, half of the negatives the score $u_i$ and the rest $0$. Score B is constant. Let $S_i=\sum_{j\ge i}w_j$ and $f(S,N)=(\frac14+\frac14S)/(\frac14+\frac14S+\frac14N)$. When ties are flagged together,
-\[
-J_{\mathrm A}(w)=\tfrac14+\tfrac14\sum_iw_i\,f(S_i,S_i-w_i).
-\]
-As $f$ increases in $S$ and decreases in $N$ at a rate at least $\kappa>0$, for $s\in[S_i-w_i,S_i]$ we have $f(S_i,S_i-w_i)\ge f(s,s)+\kappa(s-S_i+w_i)$. Integrating over $s$,
-\[
-J_{\mathrm A}(w)\ge\tfrac14+\tfrac14\int_0^1f(s,s)\,\mathrm ds+\tfrac\kappa8\sum_iw_i^2 .
-\]
-The last term is at least $\kappa/(8k)$ on a blend of $k$ groups. On the uniform blend $J_{\mathrm A}$ is within $C/K$ of the first two terms. With ties broken at random the sum contains $\int_{S_i-w_i}^{S_i}f(s,S_i-w_i)\mathrm ds$ instead, and the same bound holds. Proposition~\ref{prop:random} gives explicit constants at prevalence $\frac58$.
+\emph{Upper bound.} Take $m=\lfloor\frac{k-4}8\rfloor$ in part (a) of Propositions~\ref{prop:tied} and~\ref{prop:random}. For $k\ge12$ we have $m\ge\frac k{19}$, so the loss is at most $\frac{304}{\rho k}$. For smaller $k$ the gap is at most $2$. \emph{Lower bound.} The families in part (b) of the two propositions have outcome rates in $[\frac14,\frac34]$. The scores of the first are calibrated, so it covers ties flagged together with and without calibration. The second covers random ties without calibration.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:tied}]
@@ -2411,12 +2214,21 @@ Let $\Delta$ be the AUROC advantage of B.
 \end{proof}
 
 \begin{theorem}\label{thm:approx}
-For the AUROC with perfect calibration, finite score grids and fixed $\rho$, $\max_w\Delta(w)$ can be computed to additive error $\eta$ by solving $\exp(O(\eta^{-1/2}))$ convex quadratic programs in $K$ variables, up to a factor polynomial in the input size and $1/\eta$.
+For the AUROC with perfect calibration, finite score grids and fixed $\rho$, $\max_w\Delta(w)$ can be computed to additive error $\eta$ by solving $\exp(O(\eta^{-1/2}))$ convex quadratic programs in $K$ variables. More exactly, for every $m\ge1$ there are at most $(3m^2+1)(m+1)\,3^{12m}$ programs, whose thresholds, functions and numbers do not depend on the data, such that the largest threshold $t$ for which a program has a nonnegative value satisfies
+\[
+t\ \le\ \max_w\Delta(w)\ \le\ t+\frac{28}{\rho\,m^2}\qquad\text{if all prevalences lie in }[\rho,1-\rho]\text{ and }\rho\,m^2\ge27 .
+\]
 \end{theorem}
 \begin{proof}
-In the notation of \eqref{eq:centred}, $\Delta(w)\ge t$ holds if and only if $Q_t(w)=\nrm{a_w}^2-\nrm{b_w}^2-2t\,p_w+2t\,p_w^2\ge0$. The convex parts of $Q_t$ are $\nrm{a_w}^2$ and, for $t>0$, $2tp_w^2$. For any $f$ we have $\nrm{a_w}^2\ge2\langle a_w,f\rangle-\nrm f^2$, with loss $\nrm{a_w-f}^2$, and for any number $x$ we have $p_w^2\ge2xp_w-x^2$, with loss $(p_w-x)^2$. After these replacements the objective is concave, and its maximum over blends is a convex quadratic program.
+\emph{The programs.} By \eqref{eq:centred}, $\Delta(w)\ge t$ holds if and only if
+\[
+Q_t(w)=\int_0^1(F^{\mathrm B}_w-(F^{\mathrm B}_w)^2)-\int_0^1(F^{\mathrm A}_w-(F^{\mathrm A}_w)^2)-2t\,p_w+2t\,p_w^2\ \ge0 .
+\]
+The convex parts of $Q_t$ are $\int(F^{\mathrm A}_w)^2$ and, for $t>0$, $2tp_w^2$. For any $f$ we have $(F^{\mathrm A}_w)^2\ge2F^{\mathrm A}_wf-f^2$, with loss $(F^{\mathrm A}_w-f)^2$, and for any number $x$ we have $p_w^2\ge2xp_w-x^2$, with loss $(p_w-x)^2$. After these replacements the objective is concave, and its maximum over blends is a convex quadratic program. Its value is a lower bound for $Q_t$, so a nonnegative value certifies the win.
 
-\emph{Errors.} Put $r^2=\rho\eta/8$. Let $f$ range over an $L^2$ net of radius $r$ for the functions $a_w$. They are monotone functions into $[0,1]$ minus a number in $[0,1]$, so the net has size $\exp(O(1/r))=\exp(O(\eta^{-1/2}))$. Let $x$ range over a net of $[0,1]$ of radius $r/2$. For $\abs t\le1$ the total loss at the best pair is at most $r^2+2(r/2)^2<\rho\eta/2$. Accept $t$ if one of the programs has a nonnegative value. An accepted $t$ is correct, since the programs bound $Q_t$ from below. If $\max\Delta\ge t+\frac\eta2$, then $Q_t=2p_w(1-p_w)(\Delta-t)\ge\rho\cdot\frac\eta2$ at a maximiser, because $p_w(1-p_w)\ge\frac\rho2$, and $t$ is accepted. So bisection on $t\in[-1,1]$, with $O(\log\frac1\eta)$ steps, finds the maximum up to $\eta$.
+\emph{A net of the monotone functions.} There is a set of at most $3^{12m}$ functions such that every monotone $F\colon[0,1]\to[0,1]$ has one of them within $\frac5m$ in $L^2$. Start from the interval $[0,1]$. Cut an interval of length $\ell$ on which $F$ grows by $j$ into two halves as long as $x=m\,\ell^{1/3}j^{2/3}$ is above $1$. This stops, because $x^3=m^3\ell j^2$ falls by the factor $\frac12$ at least. By concavity the values of $x$ for the two halves add up to at most $x$, and each is at most $\frac45x$. So by induction an interval with $x>1$ leads to at most $10x-1$ cuts and closed intervals, and there are at most $10m$ in all. On each closed interval round the value of $F$ at the left end down to a multiple of $\frac1m$. The squared error there is at most $2\ell j^2+2\ell/m^2$, and $\ell j^2\le m^{-3}$, so the sum is at most $\frac{20m}{m^3}+\frac2{m^2}\le\frac{25}{m^2}$. The result is a word in three letters: cut, close, and raise the level by $\frac1m$. It has at most $11m$ letters.
+
+\emph{Errors.} Let $f$ range over the net, $x$ over the multiples of $\frac1m$ in $[0,1]$ and $t$ over the multiples of $m^{-2}$ in $[-2,1]$. For $t\le1$ the loss at the best pair is at most $\frac{25}{m^2}+\frac2{m^2}$. Since $2p_w(1-p_w)\ge\rho$, a program with threshold $t$ is nonnegative at $w$ if $t\le\Delta(w)-\frac{27}{\rho m^2}$, and there is such a $t$ within $m^{-2}$ of this number.
 \end{proof}
 
 In practice a different route works better, and it needs neither calibration nor equal prevalences. For finite samples or finite score grids, $\Delta(w)=w^\top Uw/w^\top Pw$ exactly, where $U$ and $P$ are symmetric, $P$ has entries $\frac12\big(p_i(1-p_j)+p_j(1-p_i)\big)>0$, and $U$ collects the comparisons of positives from one group with negatives from another.
@@ -2786,10 +2598,13 @@ Statement & Theorem in Lean & Scope\\
 \midrule
 Theorem~\ref{thm:directions} & \texttt{win\_needs\_groups}, \texttt{groups\_enough}, \texttt{drawn\_blend\_loss} & (a) with $\frac1{1000}$ in place of $\frac1{256}$, and (b) with $64$ in place of $10$ and $n_0=(20000/r)^4$; probabilities $1-\frac1n$ and $1-\frac3n$\\
 Theorem~\ref{thm:unequal} & \texttt{unequal\_blend}, \texttt{unequal\_search} & complete\\
-Theorem~\ref{thm:univ}\,(a) & \texttt{any\_metric\_law}, \texttt{capacity\_law} & (a), with $6L/m^2$ for at most $12m+4$ groups\\
+Theorem~\ref{thm:univ} & \texttt{any\_metric\_law}, \texttt{capacity\_law}, \texttt{average\_precision\_order}, \texttt{discounted\_gain\_order} & (a) with $6L/m^2$ for at most $12m+4$ groups, (b) for $k\ge16$; (c) by the reversals of Theorem~\ref{thm:reversal} and Propositions~\ref{prop:aprev} and~\ref{prop:dgain}\\
+Theorem~\ref{thm:ties} & \texttt{tied\_precision\_order}, \texttt{random\_ties\_order} & upper bounds for $k\ge12$; the lower ones are Propositions~\ref{prop:tied} and~\ref{prop:random}\\
+Theorem~\ref{thm:dim} & \texttt{round\_kern}, \texttt{vecConc\_calibrated}, \texttt{dimension\_law\_upper}, \texttt{dimension\_law\_lower}, \texttt{dimension\_law\_people} & both directions, for every $d$ and $q\in(0,2)$\\
+Theorem~\ref{thm:approx} & \texttt{monotone\_net}, \texttt{program\_concave}, \texttt{program\_sound}, \texttt{win\_by\_programs} & number, soundness and accuracy of the programs; running time is not formalised\\
 Proposition~\ref{prop:conic}, last claim & \texttt{copositive\_small}, \texttt{certificate\_exact} & complete, with a proof of the theorem of Diananda\\
 Proposition~\ref{prop:private} & \texttt{private\_variation}, \texttt{private\_variation\_square} & complete\\
-Corollary~\ref{cor:alike} & \texttt{scores\_alike}, \texttt{alike\_ratio} & the identity on every blend and the formula for $r'$; not that the new vectors are independent normal\\
+Corollary~\ref{cor:alike} & \texttt{scores\_alike}, \texttt{alike\_ratio}, \texttt{turn\_normal}, \texttt{alike\_normal} & complete\\
 Proposition~\ref{prop:calerr} & \texttt{calibration\_error\_law}, \texttt{rough\_law}, \texttt{calibration\_error\_lower} & all parts\\
 Theorem~\ref{thm:ratefree} & \texttt{rate\_free\_law}, \texttt{auroc\_law\_upper}, \texttt{auroc\_law\_lower} & all parts\\
 Theorem~\ref{thm:number} & \texttt{audit\_number}, \texttt{audit\_number\_ratio\_general} & (a) and (b)\\
@@ -2806,13 +2621,13 @@ Proposition~\ref{prop:informative} & \texttt{informative\_never\_loses} & comple
 \caption{Statements verified in Lean 4 (continued).}
 \end{table}
 
-So for the AUROC the whole of Corollary~\ref{cor:auc} is verified in both directions, with its dependence on $\eps$ and on the outcome rate. The order $\min(J/k^2,1/k)$ for recurrent events is verified in both directions too, and so is the order for any event rates, with exactly one factor $\log(2+J)$. The constant below $\frac13$ of Theorem~\ref{thm:second} is verified, for every $k\ge4$. The kernel law of Theorem~\ref{thm:kernel} is verified in both directions too, for every $\sigma>\frac d2$ and in every dimension. The formal proof is the one given in the text: the energy as a Fourier integral (\texttt{Spectrum.energy\_eq}), the space of polynomials on cells (\texttt{Spectrum.approx}), the rounds, and the energy of weights on a lattice (\texttt{Spectrum.lattice}). For average precision the effect of calibration and that of the rule for ties are verified in both directions too. The law of Theorem~\ref{thm:main} is verified in both directions for every $\gamma\in[0,1)$, with its exact dependence on $\eps$ and $\rho$, and so is the bound from below in Theorem~\ref{thm:const}(c). The soundness of the certificates of Proposition~\ref{prop:conic} is covered by the checker below. Everything else is proved on paper only: Theorems~\ref{thm:dim}, \ref{thm:kernelerror}, \ref{thm:approx} and~\ref{thm:limit}, Propositions~\ref{prop:oneatom} and~\ref{prop:adapt}, the general forms of Theorems~\ref{thm:univ}(b), (c) and~\ref{thm:ties}, the points that Table~\ref{tab:formal} leaves out, and the lemmas that serve only these statements.
+So for the AUROC the whole of Corollary~\ref{cor:auc} is verified in both directions, with its dependence on $\eps$ and on the outcome rate. The order $\min(J/k^2,1/k)$ for recurrent events is verified in both directions too, and so is the order for any event rates, with exactly one factor $\log(2+J)$. The constant below $\frac13$ of Theorem~\ref{thm:second} is verified, for every $k\ge4$. The kernel law of Theorem~\ref{thm:kernel} is verified in both directions too, for every $\sigma>\frac d2$ and in every dimension. The formal proof is the one given in the text: the energy as a Fourier integral (\texttt{Spectrum.energy\_eq}), the space of polynomials on cells (\texttt{Spectrum.approx}), the rounds, and the energy of weights on a lattice (\texttt{Spectrum.lattice}). For average precision the effect of calibration and that of the rule for ties are verified in both directions too. The law of Theorem~\ref{thm:main} is verified in both directions for every $\gamma\in[0,1)$, with its exact dependence on $\eps$ and $\rho$, and so is the bound from below in Theorem~\ref{thm:const}(c). The soundness of the certificates of Proposition~\ref{prop:conic} is covered by the checker below. So every theorem, proposition and corollary has a verified counterpart, up to the points that Table~\ref{tab:formal} names. The lemmas that the formal proofs do not need, and the printed proofs where the formal ones take another way, have been checked by hand only.
 
 A separate checker reads a table of counts and a certificate of Proposition~\ref{prop:conic}, tests it in exact fractions, and is proved to be correct. With scores in 12 levels it accepted that naive Bayes does not beat gradient boosting on any blend of the 51 groups in the confirmation sample of 2018. This is a statement about the sample. The evaluation runs in the interpreter of Lean, and the short code that reads the file is not verified. The ancillary files also contain a package that others can install, with a web page that calculates in the browser (folder \texttt{package}), and a program for other data (\texttt{tool/audit.py}). The latter writes a certificate of the same kind, and a second program with no shared code (\texttt{tool/check.py}) tests it in whole numbers. That program is not verified.
 
 \section{Numerical checks}\label{sec:num}
 
-Most theorems were also tested by a separate script. Table~\ref{tab:checks} lists the tests. Theorems~\ref{thm:hidden}, \ref{thm:revgen}, \ref{thm:unequal} and~\ref{thm:approx} have none. The first three are machine-checked, the second for the scalar law. For Theorems~\ref{thm:univ} and~\ref{thm:ties} only the explicit Propositions~\ref{prop:apexplicit} to~\ref{prop:random} are tested. For Theorem~\ref{thm:rare} there is only a test of an upper bound, in \texttt{rare\_outcome.py}. ``Exact'' means exact fractions. The scripts are in the folder \texttt{checks} of the ancillary files.
+Most theorems were also tested by a separate script. Table~\ref{tab:checks} lists the tests. Theorems~\ref{thm:hidden}, \ref{thm:revgen}, \ref{thm:unequal} and~\ref{thm:approx} have none. They are machine-checked, For Theorems~\ref{thm:univ} and~\ref{thm:ties} only the explicit Propositions~\ref{prop:apexplicit} to~\ref{prop:random} are tested. For Theorem~\ref{thm:rare} there is only a test of an upper bound, in \texttt{rare\_outcome.py}. ``Exact'' means exact fractions. The scripts are in the folder \texttt{checks} of the ancillary files.
 
 \begin{table}[htbp]\centering\footnotesize
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{37mm}>{\raggedright\arraybackslash}p{52mm}L}
@@ -2824,7 +2639,6 @@ Lemma~\ref{lem:tilt} & 200 random problems, exact & holds\\
 Theorem~\ref{thm:reversal} & 150 blends, $k\le6$, exact & holds\\
 Theorem~\ref{thm:const}(b) & best blends of $k=1,2,3$ groups & gap $0.0591$, $0.0172$, $0.0088$; proved at least $0.0152$, $0.0079$, $0.0048$\\
 Theorem~\ref{thm:const}(c) & $k^2$ times the loss of the best and of the equally spaced blend, $k=6,12,24$ & best $0.033$, $0.090$, $0.124$; equal $0.543$, $0.331$, $0.234$. The limit is approached slowly\\
-Proposition~\ref{prop:oneatom} & four smooth densities, equal prevalences & limit reproduced within $1\%$ at $k=160$\\
 Lemma~\ref{lem:cells} & 150 matched pairs for each of five $\gamma$ & no violation; ratio to the bound in (a) from $0.90$ at $\gamma=0$ to $0.02$ at $\gamma=0.9$\\
 Lemma~\ref{lem:three} & 300 random and several optimised colourings, $h\le6$ & no violation; best found for $h=1$ to $4$: $0.69$, $0.55$, $0.87$, $1.67$ against $0.08$ to $0.31$\\
 Theorem~\ref{thm:grid}(a) & all grid blends for $k=2,3,4,5$, exact; the reversal for $k=2$ & gap before the last step $0.0021$, $0.00084$, $0.00044$, $0.00033$, proved at least $0.00003$ to $0.000009$; B never wins on a grid blend\\
@@ -2837,12 +2651,9 @@ Proposition~\ref{prop:private} & 500 random problems; 896 comparisons of states 
 Theorem~\ref{thm:main}, lower bound & family of Appendix~\ref{sec:lower}, all supports, $k\le8$ & Table~\ref{tab:slopes}\\
 Proposition~\ref{prop:calerr} & 300 laws with ties; 60 problems with 150 groups & identity to $10^{-15}$; losses at most $0.28$ of the bounds\\
 Theorem~\ref{thm:ratefree} & 90 problems at rates $0.5$, $0.05$, $0.002$; a straight-line family & group counts as stated; loss $0.12$ to $0.30$ of the bound, the same at all rates\\
-Theorem~\ref{thm:dim} & Gaussian hats, $d\le3$; moments on adaptive cells, $d\le2$ & Table~\ref{tab:dim}; loss times (groups)$^{1+q/d}$ between $0.13$ and $1.7$\\
+Theorem~\ref{thm:dim} & Gaussian hats, $d\le3$ & Table~\ref{tab:dim}\\
 Theorem~\ref{thm:kernel} & five kernels that are not powers, $d=1$: all supports for $k\le7$, every second group for $k\le64$ & slopes $2.02$, $2.02$, $1.51$, $2.54$ at $k=64$ for predicted $2$, $2$, $\frac32$, $\frac52$; the fifth, predicted $4$, has $4.45$ at $k\le7$, not followed further\\
 Theorem~\ref{thm:single} & random models, with and without correlation; 224 comparisons of states & never violated; the best single state loses at most $0.048$ in AUROC, median below $10^{-5}$\\
-Theorem~\ref{thm:kernelerror} & four kernels, $d=1$, all supports for $k\le7$ & exponents of the error term $1.55$, $1.55$, $1.28$, $1.82$ at $k=7$ for predicted $1.5$, $1.5$, $1.25$, $1.75$\\
-Proposition~\ref{prop:oneatom} & three smooth families with two inner values, $k\le160$ & $12k^2$ times the squared error within $0.1\%$ of $I^3$\\
-Proposition~\ref{prop:oneatom} & four smooth families with overlaps in opposite directions, random shifts, $k\le2560$ & mean over the shifts within $2.5\%$ of $I^3/(12k^2)$ at $k=2560$\\
 \bottomrule
 \end{tabularx}
 \caption{Numerical tests of the theorems.}\label{tab:checks}
@@ -2874,7 +2685,6 @@ Theorem~\ref{thm:second} & cost after a second cut for six kinds of dependence b
 Averages in place of levels & the functions $G_y$ with three even weights & mean square $0.1667$; averages agree up to the grid\\
 Proposition~\ref{prop:game} & gradient search over arbitrary laws, $k\le4$, at most $7$ groups & at most $99.5\%$ of $V_k$ for $k=2$, $98\%$ for $k=3$ and $94\%$ for $k=4$\\
 Proposition~\ref{prop:game} & search with one, two and three inner values, $k\le3$, all supports & at most $99\%$ of $V_k$\\
-Theorem~\ref{thm:limit} & typical best single win up to $\log n=10^4$; random models up to $n=8000$ & within $0.001$ of the limit at the end; at $n=8000$ the best single win is still at $59\%$ to $78\%$ of its limit, the best pair at $75\%$ to $82\%$\\
 Corollary~\ref{cor:alike} & 200 random blends; 96 random models with correlation $0.5$ to $0.98$, $400$ groups & identity to $10^{-14}$; the same median number of groups up to one\\
 Theorem~\ref{thm:directions} & 360 random models, $n\le1600$, $\lambda\le16$ & (a) never violated; needed groups in Section~\ref{sec:limits}\\
 \bottomrule
@@ -2898,7 +2708,6 @@ Theorem~\ref{thm:rates} & median eigenvalue of the rebalanced form, four kinds o
 Theorem~\ref{thm:continuous} & AUROC before and after the map on random blends, smooth calibration error by a linear program over all test functions, $k\le8$, $\delta\in\{0.2,0.05,0.01,0.001\}$ & all equalities to $10^{-12}$; smooth error at most $0.992\,\delta$\\
 Lemma~\ref{lem:orders} & least eigenvalue, $p=31,61,101$, all $J<p$ & at least $2.02$ times the bound\\
 Theorem~\ref{thm:spread} & cells of the proof, five kinds of families, $k\le100$; distance in the lower bound, $k=10,20$ & at most $1.10\,k$ cells; $0.045$ to $0.26$ times the law\\
-Theorem~\ref{thm:kernelerror} & Mat\'ern kernels with $q=1.5,2,2.5$, a logarithm at $q=2$, all supports for $k\le7$ & exponents of the error term $1.56$, $2.09$, $2.66$ at $k=7$ for predicted $1.5$, $2$, $2.5$\\
 Theorem~\ref{thm:adaptive} & 120 problems with 11 groups, full enumeration & always valid; median $9\times10^{-6}$ at $k=4$ for smooth families, about $10^{-2}$ for rough ones\\
 Theorem~\ref{thm:number} & 180 problems with 12 groups, three metrics & no blend beats the best pair\\
 Theorem~\ref{thm:levels} & all pairs $L_A\le L_B\le5$, and $L_B\le7$ if calibrated & numbers as stated; one group fewer leaves a gap\\
@@ -2936,9 +2745,6 @@ $q$ & 1.25 & 1.75 & 1.25 & 1.75 & 1.25 & 1.75\\
 \midrule
 Calibrated, $k=16\to32$ & $-2.20$ & $-2.88$ & $-1.57$ & $-1.86$ & $-1.40$ & $-1.49$\\
 Law, $-(1+q/d)$ & $-2.25$ & $-2.75$ & $-1.62$ & $-1.88$ & $-1.42$ & $-1.58$\\
-\midrule
-Error part, $k=16\to32$ & $-1.25$ & $-1.74$ & $-1.13$ & $-1.40$ & $-1.09$ & $-1.25$\\
-Law, $-(1+(q-1)/d)$ & $-1.25$ & $-1.75$ & $-1.12$ & $-1.38$ & $-1.08$ & $-1.25$\\
 \bottomrule
 \end{tabular}
 \caption{Local decay exponents in dimensions one to three, one random layout of points per cell.}\label{tab:dim}
@@ -3007,6 +2813,7 @@ The ancillary files of this paper contain the library in Lean, the scripts of Ap
 \bibitem{brfss} Centers for Disease Control and Prevention. Behavioral Risk Factor Surveillance System, survey data of 2023 and 2024. \href{https://www.cdc.gov/brfss/annual_data/annual_2024.html}{cdc.gov/brfss}.
 \bibitem{cpz} Chen, Peng, Zhang. Sparse Solutions to Random Standard Quadratic Optimization Problems. Mathematical Programming 141, 2013.
 \bibitem{shifts} Bayrakci. When Does the Better Risk Model Stay Better? Small Shifts of a Population. Manuscript, 2026.
+\bibitem{further} Bayrakci. Further Results on Audits of Blends, Proved on Paper. Manuscript, 2026.
 \bibitem{survey} Bayrakci. Certificates for Every Blend of a Survey. Manuscript, 2026.
 \end{thebibliography}
 \end{document}

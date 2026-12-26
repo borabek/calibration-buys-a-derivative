@@ -1,0 +1,5 @@
+// node publish/docs/test_demo.js: the AUROC that the demo calculates against the formula of the theorem, and the audit of all small mixes
+const fs=require('fs'),path=require('path'),html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),m={exports:{}};new Function('module',html.split('<script id="core">')[1].split('</script>')[0])(m);const C=m.exports;let worst=0,n=0;
+for(let k=1;k<=6;k++){const L=C.laws(k);for(let t=0;t<400;t++){const on=1+Math.floor(Math.random()*2*k);let w=Array.from({length:2*k},(_,i)=>i<on?Math.random():0);const s=w.reduce((a,b)=>a+b);w=w.map(x=>x/s);worst=Math.max(worst,Math.abs(C.auroc(L.B,w)-C.auroc(L.A,w)-C.formula(k,w)));n++}
+  const r=C.audit(k,true),all=Array(2*k).fill(1/(2*k)),win=C.auroc(L.B,all)-C.auroc(L.A,all);if(r.wins||r.best>1e-12||Math.abs(win-1/(512*k*k))>1e-12)throw Error('k='+k)}
+if(worst>1e-12)throw Error('formula '+worst);console.log(`${n} random mixes: largest difference from the formula ${worst.toExponential(1)}; no win of B on a mix of at most k groups, k = 1 to 6`);

@@ -4,13 +4,15 @@
 
 Model A is at least as good as model B in every hospital, and in every mixture of at most *k* hospitals. Can B still win on a larger mixture? For the mean error it cannot, already with *k* = 1. For F1 it cannot with *k* = 2. For the AUROC no finite *k* is enough. This project determines how large a win can stay hidden.
 
+**Try it:** in the [demo](https://borabek.github.io/calibration-buys-a-derivative/) you mix ten hospitals and watch the lead change hands. It is one page without a server, in [`docs/`](docs).
+
 ![Left: without calibration a win of 1/(4k) can stay hidden, with calibration at most 1/(3k²). Right: an exact reversal for k = 5, where B is ahead only on blends with more than five effective groups.](figure.svg)
 
 | | |
 |---|---|
 | **Result** | If both scores are calibrated in every group, a hidden win in AUROC is at most 1/(3*k*²), for every *k* and any number of groups. Without calibration it is of order 1/*k*. Both orders are attained |
 | **Reason** | For a calibrated score the AUROC is a quadratic functional of the distribution function. The jump kernel sgn(*s* − *s*′) is replaced by \|*s* − *s*′\|, which is one derivative smoother, and hiding a win becomes a quantisation problem |
-| **Formal proofs** | 317 named statements verified in Lean 4 with Mathlib. What is on paper only is listed in [`reading_guide.md`](reading_guide.md) |
+| **Formal proofs** | 332 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
 | **Data** | Ten studies on income, stroke, health, loans, roads and hospitals, with plans locked before each test. 99 of 123 predictions held. The failures are reported in the papers |
 | **Open** | The best constant for large *k*: between 1/6 and slightly below 1/3, conjectured to be 1/6 |
 
@@ -22,11 +24,13 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 |---|---|
 | [`summary.pdf`](summary.pdf) | One page |
 | [`main.pdf`](main.pdf) | The main paper: the law, its proof, the reversals, which calibration buys the gain, and the evidence |
-| [`paper.pdf`](paper.pdf) | Full account: 34 pages of results, and an appendix with the longer proofs and the studies |
+| [`paper.pdf`](paper.pdf) | Full account: 33 pages of results, and an appendix with the longer proofs and the studies |
 | [`shifts.pdf`](shifts.pdf) | Small shifts of a population: a law, a certificate, and a locked test on loans and roads |
 | [`certificates.pdf`](certificates.pdf) | Certificates for the populations behind a survey |
 | [`note.pdf`](note.pdf) | Four pages for readers outside the field: why pairs settle F1 but not the AUROC |
+| [`further.pdf`](further.pdf) | Three further results that are proved on paper only. The papers do not depend on them |
 | [`lean/`](lean) | Formal library. `BlendAudit.lean` lists the parts, `Axioms.lean` the named statements |
+| [`docs/`](docs) | The demo, and the page that compares risk scores from a table. `node docs/test_demo.js` tests the demo against the formula of the theorem |
 | [`package/`](package) | Installable program and web page that compares risk scores when the weights of the groups move within limits |
 | [`tool/`](tool) | Audit of two scores over all blends, with a certificate that a second program tests in whole numbers |
 | [`checks/`](checks) | Numerical and exact tests. The first lines of a script say what it tests. Two long ones, `few_directions` and `variance_ratio`, only measure: they print numbers and cannot fail |

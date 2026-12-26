@@ -160,3 +160,8 @@ import BlendAudit.GroupsEnough
 import BlendAudit.Squeeze
 import BlendAudit.IntervalCells
 import BlendAudit.SmallCopositive
+import BlendAudit.DimensionLaw
+import BlendAudit.AlikeNormal
+import BlendAudit.MonotoneNet
+import BlendAudit.Programs
+import BlendAudit.Orders

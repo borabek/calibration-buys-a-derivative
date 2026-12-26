@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>The invisible reversal</title>
+<meta name="description" content="Mix hospitals and see which of two risk models ranks patients better. Model A never loses on a mix of at most k hospitals, and still loses on the mix of all of them.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12171c);--ink:light-dark(#1f2933,#e9edf0);--soft:light-dark(#55616b,#a9b4bd);--line:light-dark(#cfd6dc,#3a444d);--card:light-dark(#f4f6f8,#1b2229);--a:light-dark(#2f6da8,#8dbde8);--b:light-dark(#b4511f,#f0a27a);--lead:#4b5660}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.in{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;margin:0 0 .8rem;max-width:21ch;letter-spacing:-.01em}h2{font-size:1.45rem;line-height:1.2;margin:0 0 .6rem}p{margin:.5rem 0;max-width:68ch}.soft{color:var(--soft)}a{color:var(--a)}
+#top{background:var(--lead);color:#fff;transition:background .25s}#top[data-lead=A]{--lead:#245a8d}#top[data-lead=B]{--lead:#9c4316}#top .soft{color:#fff}
+.score{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end}.who{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:700;line-height:1.02;margin:0}.by{font-size:1.15rem;margin:.5rem 0 0;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:.3rem 0;margin:0;font-variant-numeric:tabular-nums}dt,dd{margin:0;padding:.35rem 0;border-top:1px solid #ffffff66}dd{text-align:right;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.9rem 0}
+button,select{font:inherit;min-height:44px;padding:.45rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}button:hover{border-color:var(--ink)}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#wards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:.7rem;margin:1rem 0}
+.ward{border:1px solid var(--line);border-radius:8px;padding:.7rem;background:var(--card)}.ward.on{border-color:var(--ink);background:var(--bg)}.ward label{display:flex;justify-content:space-between;font-size:.95rem}.ward b{font-variant-numeric:tabular-nums}.ward input{width:100%;height:32px;margin:.2rem 0 0;accent-color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:start}svg{display:block;width:100%;height:300px}text{font-size:14px;fill:var(--soft)}
+#mini{position:sticky;top:0;z-index:1;margin:0 0 .4rem;padding:.6rem .8rem;border-radius:8px;background:var(--lead);color:#fff;font-weight:700;max-width:none}#mini[data-lead=A]{--lead:#245a8d}#mini[data-lead=B]{--lead:#9c4316}#found{min-height:3.2em}.alt{background:var(--card)}
+@media(max-width:760px){.score,.two{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){#top{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in">
+<h1>A model that never loses in small mixes, and loses in the big one</h1>
+<p>Two risk models, A and B, are used in <span id="n1">10</span> hospitals. Both are perfectly calibrated in every hospital. Mix the hospitals below and see which model ranks the patients better, measured by AUROC. An auditor who mixes at most <b id="k1">5</b> hospitals never sees B ahead. Mix them all, and B is ahead.</p>
+</div></section>
+<section class="band" id="top" aria-live="polite"><div class="in score">
+<div><p class="who" id="who"></p><p class="by" id="by"></p></div>
+<dl><dt>AUROC of model A</dt><dd id="aa"></dd><dt>AUROC of model B</dt><dd id="ab"></dd><dt>Hospitals in the mix</dt><dd id="used"></dd><dt>Effective number of hospitals</dt><dd id="eff"></dd></dl>
+</div></section>
+<section class="band"><div class="in">
+<h2>Mix the hospitals</h2>
+<div class="row"><label for="k">Largest mix the auditor checks</label><select id="k"><option value="2">2 of 4 hospitals</option><option value="3">3 of 6 hospitals</option><option value="4">4 of 8 hospitals</option><option value="5" selected>5 of 10 hospitals</option><option value="6">6 of 12 hospitals</option></select></div>
+<div class="row"><button id="one">One hospital</button><button id="some"></button><button id="more"></button><button id="all" class="main">All hospitals</button></div>
+<p id="mini" aria-hidden="true"></p>
+<div id="wards"></div>
+<div class="row"><button id="audit"></button></div>
+<p id="found" role="status"></p>
+</div></section>
+<section class="band alt"><div class="in two">
+<div><h2>Lead of model B against the number of hospitals</h2><svg id="plot" role="img" aria-label="Lead of model B against the effective number of hospitals in the mix. The lead crosses zero at the auditor's limit."></svg></div>
+<div><h2>Why this happens</h2>
+<p>AUROC compares patients across hospitals, so it is not an average of the hospital values. Here the lead of B on a mix with shares w is exactly (1/k &minus; &Sigma;w&sup2;) / (256k). The number 1/&Sigma;w&sup2; is the effective number of hospitals, and B is ahead only if it is above k.</p>
+<p>The lead is small, and it has to be. For calibrated models a win that no mix of at most k groups shows is at most 1/(3k&sup2;), which is <b id="cap"></b> here. Without calibration it can be of order 1/k. This bound and the example are verified in Lean 4.</p></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>With your own data</h2>
+<p>These hospitals are made up to show the effect. On public data a model that is ahead in every group fell behind on a mix by up to 0.028 in AUROC. A second page <a href="audit.html#example">compares risk scores from a table</a> when the shares of the groups move within limits. It runs in the browser, and the table stays on your computer.</p>
+<p><a href="https://github.com/borabek/calibration-buys-a-derivative/blob/main/summary.pdf">Summary on one page</a> &nbsp; <a href="https://github.com/borabek/calibration-buys-a-derivative/blob/main/main.pdf">Paper</a> &nbsp; <a href="https://github.com/borabek/calibration-buys-a-derivative">Proofs, code and studies</a></p>
+<p class="soft">Bora Ilban Bayrakci, 2026. Not peer reviewed yet.</p>
+</div></section>
+<script id="core">
+'use strict';
+const Core=(()=>{
+// Scores of the hospitals, as [score, share of the hospital]. A person with score s has the outcome with chance s.
+function laws(k){const a=1/(16*k),t=a/(4*k),A=[],B=[];for(let i=1;i<=2*k;i++){const x=(2*i-1)*a;A.push([[x-a,1/8],[x+a,1/8],[.5,1/2],[1-x,1/4]]);B.push([[x,1/4],[.5-t,1/4],[.5+t,1/4],[1-x,1/4]])}return{A,B}}
+function auroc(law,w){const at=new Map();law.forEach((l,g)=>l.forEach(([s,m])=>{const key=s.toFixed(12),c=at.get(key)||[s,0,0];c[1]+=w[g]*m*s;c[2]+=w[g]*m*(1-s);at.set(key,c)}));
+  let below=0,win=0,pos=0;for(const[,p,n]of[...at.values()].sort((x,y)=>x[0]-y[0])){win+=p*(below+n/2);below+=n;pos+=p}return win/(pos*below)}
+const formula=(k,w)=>(1/k-w.reduce((s,x)=>s+x*x,0))/(256*k);
+function audit(k,random){const{A,B}=laws(k),n=2*k;let mixes=0,wins=0,best=-1;const test=w=>{mixes++;const d=auroc(B,w)-auroc(A,w);if(d>1e-12)wins++;best=Math.max(best,d)};
+  for(let s=1;s<1<<n;s++){const on=[];for(let i=0;i<n;i++)if(s>>i&1)on.push(i);if(on.length>k)continue;test(Array.from({length:n},(_,i)=>on.includes(i)?1/on.length:0));if(random){const w=Array(n).fill(0);let sum=0;for(const i of on)sum+=w[i]=-Math.log(1-Math.random());test(w.map(x=>x/sum))}}return{mixes,wins,best}}
+return{laws,auroc,formula,audit}})();
+if(typeof module!=='undefined')module.exports=Core;
+</script>
+<script>
+'use strict';
+{const $=id=>document.getElementById(id);let k=5,amount=[],L;
+const share=()=>{const s=amount.reduce((a,b)=>a+b,0);return amount.map(x=>s?x/s:0)};
+const mini=()=>{$('mini').dataset.lead=$('top').dataset.lead;$('mini').textContent=$('who').textContent};
+const range=(m,on)=>Array.from({length:m},(_,i)=>i<on?50:0);
+function wards(){$('wards').replaceChildren(...amount.map((_,i)=>{const d=document.createElement('div'),l=document.createElement('label'),b=document.createElement('b'),r=document.createElement('input');d.className='ward';r.type='range';r.min=0;r.max=100;r.id='w'+i;l.htmlFor=r.id;l.append('Hospital '+(i+1),b);r.oninput=()=>{amount[i]=+r.value;show()};d.append(l,r);return d}))}
+function plot(w){const s=$('plot'),W=s.clientWidth,H=300,l=74,r=14,t=14,b=46,n=2*k,f=x=>(1/k-1/x)/(256*k),lo=f(1),hi=f(n),top=hi+(hi-lo)*.06,X=x=>l+(x-1)/(n-1)*(W-l-r),Y=y=>t+(top-y)/(top-lo)*(H-t-b),line=(a,z,c)=>{let d='';for(let j=0;j<=60;j++){const x=a+(z-a)*j/60;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return`<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>`};
+  const sum=w.reduce((a,x)=>a+x*x,0),e=sum?1/sum:1;let ticks='';for(let j=1;j<=n;j+=n>8?(j===1?1:2):1)ticks+=`<text x="${X(j)}" y="${H-b+20}" text-anchor="middle">${j}</text>`;
+  s.innerHTML=`<line x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="1.5"/><line x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${H-b}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>${line(1,k,'var(--a)')}${line(k,n,'var(--b)')}<text x="${l-8}" y="${Y(0)+5}" text-anchor="end">0</text><text x="${l-8}" y="${Y(hi)+5}" text-anchor="end">${hi.toFixed(5)}</text><text x="${l-8}" y="${Y(lo)}" text-anchor="end">${lo.toFixed(5).replace('-','−')}</text>${ticks}<text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle">Effective number of hospitals</text><text x="${X(k)-8}" y="${H-b-10}" text-anchor="end">seen by the auditor</text>${sum?`<circle cx="${X(e)}" cy="${Y(f(e))}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5"/>`:''}`}
+function show(){const w=share(),used=w.filter(x=>x>0).length;$('found').textContent='';
+  [...$('wards').children].forEach((d,i)=>{d.classList.toggle('on',w[i]>0);d.querySelector('b').textContent=(100*w[i]).toFixed(w[i]>0&&w[i]<.095?1:0)+'%';d.querySelector('input').value=amount[i]});
+  if(!used){$('top').dataset.lead='';$('who').textContent='No hospital yet';$('by').textContent='Add at least one hospital.';for(const i of['aa','ab','eff'])$(i).textContent='–';$('used').textContent='0';mini();plot(w);return}
+  const a=Core.auroc(L.A,w),b=Core.auroc(L.B,w),d=b-a,tie=Math.abs(d)<1e-9;$('top').dataset.lead=tie?'':d>0?'B':'A';$('who').textContent=tie?'Exactly level':`Model ${d>0?'B':'A'} is ahead`;
+  $('by').textContent=tie?`B can reach A with ${k} equal shares, and no mix of at most ${k} hospitals takes it further.`:`by ${Math.abs(d).toFixed(7)} in AUROC. ${d>0?'No mix that the auditor checks shows this.':used<=k?'The auditor sees this.':'The shares are too unequal for B.'}`;
+  $('aa').textContent=a.toFixed(6);$('ab').textContent=b.toFixed(6);$('used').textContent=`${used} of ${2*k}`;$('eff').textContent=(1/w.reduce((s,x)=>s+x*x,0)).toFixed(2);mini();plot(w)}
+function start(){k=+$('k').value;L=Core.laws(k);amount=range(2*k,k);$('n1').textContent=2*k;$('k1').textContent=k;$('some').textContent=`${k} hospitals`;$('more').textContent=`${k+1} hospitals`;$('audit').textContent=`Check every set of at most ${k} hospitals`;$('cap').textContent=(1/(3*k*k)).toFixed(4);wards();amount=range(2*k,2*k);show()}
+const set=m=>()=>{amount=range(2*k,m());show()};$('one').onclick=set(()=>1);$('some').onclick=set(()=>k);$('more').onclick=set(()=>k+1);$('all').onclick=set(()=>2*k);$('k').onchange=start;
+$('audit').onclick=()=>{const r=Core.audit(k,true);$('found').textContent=`${r.mixes.toLocaleString('en')} mixes of at most ${k} hospitals checked, each set once with equal and once with random shares. ${r.wins?`B is ahead on ${r.wins}.`:'B is ahead on none of them.'}`};
+start();const ro=new ResizeObserver(()=>plot(share()));ro.observe($('plot'))}
+</script>
+</body>
+</html>

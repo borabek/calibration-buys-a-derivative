@@ -79,7 +79,7 @@ def checks(which, workers):
 
 def papers():
     if not shutil.which('tectonic'): return say('papers', 'skipped', 'no tectonic found, see README.md')
-    for name in ('paper', 'main', 'shifts', 'certificates', 'note', 'summary', 'project_plan', 'ten_day_plan'):
+    for name in ('paper', 'main', 'shifts', 'certificates', 'note', 'further', 'summary', 'project_plan', 'ten_day_plan'):
         if not os.path.exists(f'{name}.tex'): continue
         code, text, t = run(name, ['tectonic', '--keep-logs', '--outdir', LOG, f'{name}.tex']); log = open(f'{LOG}/{name}.log', errors='replace').read() if os.path.exists(f'{LOG}/{name}.log') else ''
         bad = code or 'undefined references' in log or re.search(r'(Reference|Citation) .* undefined', log); pages = re.search(r'\((\d+) pages?', log)

@@ -98,6 +98,7 @@ $('example').onclick=()=>{let s=7;const u=()=>(s=(s*16807)%2147483647)/214748364
 $('go').onclick=()=>{const ks=[...$('scores').querySelectorAll('input:checked')].map(i=>+i.value),g=+$('group').value,o=+$('outcome').value,say=m=>{$('message').textContent=m};$('result').replaceChildren();if(ks.length<2)return say('Choose at least two scores.');if(!binary(o))return say('The outcome must be 0 or 1 in every row.');
   const S={};for(const k of ks){const v=rows.map(r=>r[k]===undefined||r[k].trim()===''?NaN:Number(r[k])),b=v.findIndex(x=>!isFinite(x));if(b>=0)return say(`Row ${b+2}: ${head[k]} is not a number.`);S[head[k]]=v}
   if(Object.keys(S).length<ks.length)return say('Two score columns have the same name.');say('Calculating…');$('go').disabled=true;setTimeout(()=>{try{const f=+$('factor').value;show(Core.compare(rows.map(r=>Number(r[o])),rows.map(r=>r[g]),S,f),f);say('')}catch(e){say(e.message)}$('go').disabled=false},30)};
+if(location.hash==='#example')$('example').click();
 </script>
 </body>
 </html>

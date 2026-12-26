@@ -1,0 +1,290 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{float}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{libertinus}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,titlesec}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}\definecolor{soft}{HTML}{EEF3F7}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Further Results on Audits of Blends, Proved on Paper},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt,leftmargin=1.6em}
+\newtheoremstyle{pl}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{pl}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{problem}{Open problem}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AUC}{\mathrm{AUROC}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cS}{\mathcal S}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nrm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\allowdisplaybreaks[1]\emergencystretch=1.5em
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Further Results on Audits of Blends\par}\vspace{1.5mm}
+{\large Three results that are proved on paper only\par}\vspace{3mm}
+{Bora Ilban Bayrakci\par}\vspace{1mm}
+{\small 26 December 2026\par}
+\end{center}
+
+\begin{abstract}\noindent
+This note goes with the paper \cite{theory}, in which every theorem has a counterpart that is verified in Lean 4. The three results here do not have one. They are proved on paper, and no independent reader has checked the proofs. The first says that the constant $\frac16$ in the law for the AUROC cannot be exceeded by smooth families of groups. The second gives the limit of the best win when the score laws vary at random. The third adds a calibration error to the law for vector forecasts and for general kernels. The paper does not depend on any of them.
+\end{abstract}
+
+\section{Setting}
+
+There are finitely many groups, unless stated otherwise. A blend is a vector $v$ of nonnegative weights with sum $1$, and quantities with subscript $v$ refer to the mixture. Two scores A and B are compared by a metric, and $\Delta(v)$ is the advantage of B on the blend $v$. A score is calibrated in a group if a share $s$ of the people with score $s$ has the outcome. The \emph{sparsity gap} for $k$ groups is the difference between the largest $\Delta$ on all blends and the largest $\Delta$ on blends of at most $k$ groups. Except in Section~\ref{sec:dim} the metric is the AUROC. For a calibrated score with distribution function $F_v$ and outcome rate $p_v$ on the blend $v$,
+\[
+p_v(1-p_v)\,(2\,\AUC-1)=\int_0^1(F_v-F_v^2)\dd s ,
+\]
+so $\Delta$ is a difference of two squared norms. Write $F_v$ for score B. If $w$ maximises $\Delta$, then the loss $\Delta(w)-\Delta(v)$ on a blend $v$ of groups that $w$ uses is at most $\nrm{F_v-F_w}^2/(2p_v(1-p_v))$ if $\Delta(w)\ge0$. This is the quantisation identity of \cite{theory}.
+
+\section{Smooth families of groups}
+
+\begin{theorem}[Smooth families]\label{prop:oneatom}
+Let the groups be the points $t\in(0,1)$. In group $t$ let B put masses $q_1(t),\dots,q_L(t)\ge0$ on the values $x_1(t),\dots,x_L(t)$ and the rest on $\{0,1\}$, and let A be any calibrated score whose law depends continuously on $t$. Suppose that a density $w>0$ maximises $\Delta$ and that $p_w=\frac12$, that $w$, $q_j$ and the prevalence are continuous and piecewise continuously differentiable on $[0,1]$, that the $x_j$ are piecewise continuously differentiable and piecewise monotone, that no two of them agree at infinitely many $t$, that $H=\sum_jq_j^2\abs{x_j'}$ is bounded below by a positive constant. Put
+\[
+I=\int_0^1(w^2H)^{1/3}\dd t,\qquad J=\int_0^1\ \sum_{(j,t):\,x_j(t)=s}q_j(t)^2\ \dd s .
+\]
+Then
+\[
+\limsup_{k\to\infty}k^2\Big(\Delta(w)-\max_{\abs{\supp v}\le k}\Delta(v)\Big)\ \le\ \frac{I^3}6\ \le\ \frac J6 .
+\]
+\begin{enumerate}[label=(\alph*)]
+\item We have $J\le1$ if almost every $s$ is an inner value $x_j(t)$ for at most one pair $(j,t)$, and also if every $q_j$ is constant and every $x_j$ is monotone. In the second case the inner values may overlap in any way and move in opposite directions.
+\item If all prevalences are $\frac12$, then $J\le\frac12$ in both cases, so the limit is at most $\frac1{12}$. This value is attained by a family in \cite{theory} that has one inner value per group.
+\end{enumerate}
+\end{theorem}
+The condition $p_w=\frac12$ is a normalisation. By a change of the outcome rate that keeps the laws given the outcome \cite{theory} every other case reduces to it, with the masses and values after the tilt.
+\begin{proof}
+\emph{The blends.} Let $\phi=(w^2H)^{1/3}/I$. Cut $(0,1)$ into finitely many pieces on which all masses, also those at $0$ and $1$, and all $x_j$ are continuously differentiable and all $x_j$ are monotone. Cut the pieces further, so that there are $N$ blocks of $\phi$-mass at most $\delta$ each. Cut each block into cells of $\phi$-mass $\frac1{k-2N}$ by a lattice with a random shift, uniform and independent for different blocks. The cells at the two ends of a block may be shorter. There are at most $k$ cells. Take the group at the $\phi$-median $t_i$ of each cell with the $w$-mass of the cell as its weight. This is a blend $v$ of at most $k$ groups with $p_v\to p_w$.
+
+\emph{The error at a place $s$.} A cell has length $O(\frac1k)$, and its $\phi$-median differs from its $w$-mean by $o(\frac1k)$. So $\int_{\text{cell}}w(t)\big(q_j(t_i)-q_j(t)\big)\dd t=o(k^{-2})$ on every cell, and all cells together contribute $o(\frac1k)$ to $F_v-F_w$, uniformly in $s$ and in the shifts. The same holds for the masses at $0$. What remains comes from the cells that $s$ cuts. If $s=x_j(t)$, the cell of $t$ contributes $\pm\frac{wq_j}\phi(t)\,\frac{\sigma_j(t)}k+o(\frac1k)$, where $\sigma_j(t)\in[-\frac12,\frac12]$ is the place of $t$ in its cell, measured in $\phi$-mass. Cells at the ends of blocks matter for a set of $s$ of measure $O(\frac Nk)$ only.
+
+\emph{Overlaps.} Outside that set each $\sigma_j(t)$ is uniform over the random shift, with mean $0$ and variance $\frac1{12}$. If $s=x_j(t)=x_l(t')$ and $t,t'$ lie in different blocks, the two numbers are independent and their product has mean $0$. Let $R_\delta$ be the set of $s$ for which two different pairs $(j,t)$, $(l,t')$ have $t$ and $t'$ in one block. As $\delta\to0$ its measure tends to $0$. Otherwise a set of positive measure would lie in infinitely many $R_\delta$, and each of its points would be the limit of pairs with $t-t'\to0$. In the limit it would be a value at which two inner values of one group agree, or at which some $x_j$ turns or is constant, up to the values at the ends of the pieces. These are finitely many. Therefore, first for $k\to\infty$ and then for $\delta\to0$,
+\[
+k^2\,\E\nrm{F_v-F_w}^2\ \to\ \frac1{12}\sum_j\int_0^1\Big(\frac{wq_j}\phi\Big)^2\abs{x_j'}\dd t=\frac1{12}\int_0^1\frac{w^2H}{\phi^2}\dd t=\frac{I^3}{12} ,
+\]
+and some shifts do at least as well as the mean.
+
+\emph{The loss.} The quantisation identity of \cite{theory} applies to this $v$: the linear term of $Q$ at $w$ is the mean over $v$ of a continuous function of the group, which is never positive and has mean zero under $w$, so it vanishes everywhere. So the loss is at most $2\nrm{F_v-F_w}^2\le\frac{I^3+o(1)}{6k^2}$. H\"older's inequality gives $I^3\le\big(\int w\big)^2\int H=\int H$, and $\int H=J$ by the change of variables $s=x_j(t)$.
+
+(a) In the first case the sum in $J$ has at most one term, and it is at most $1$. In the second case it has at most one term for each $j$, up to finitely many $s$, and $\sum_jq_j^2\le1$.
+
+(b) Let $M=\max(s,1-s)$. The mean score in every group is $\frac12$, so a mass $q$ at $s$ satisfies $q\le\frac1{2M}$. In the first case $J\le\frac14\int_0^1M^{-2}\dd s=\frac12$. In the second case let $r_j$ be the length of the range of $x_j$. On this range $M$ is somewhere at least $\frac{1+r_j}2$, so $q_j(1+r_j)\le1$ and $q_j^2r_j\le\min\big(q_j^2,q_j(1-q_j)\big)\le\frac{q_j}2$. Now $J\le\sum_jq_j^2r_j\le\frac12\sum_jq_j\le\frac12$.
+\end{proof}
+
+\noindent In general $J$ can be larger than $1$. If every group is nearly a single point and the points sweep over $[0,1]$ twice, then $J$ is close to $2$. In this example many groups are almost equal, and better blends exist. A theorem of \cite{theory} on several lists, which is formal, finds them if the family splits into few lists. The remaining question is about families that do not.
+
+\section{The limit of the best win in a random model}\label{sec:limit}
+
+In a Hilbert space let every group $g=1,\dots,n$ have two vectors $a_g=a_0+\alpha_g$ and $b_g=b_0+\beta_g$. The coordinates of $\alpha_g$ and $\beta_g$ in $m$ directions are independent normal variables with variances $\frac rm$ and $\frac1m$. The win of a blend $v$ is $\nrm{a_v}^2-\nrm{b_v}^2$, up to a constant factor. The order of the number of groups that matter is $m/\log n$, and this is formal \cite{theory}. Here is the limit.
+
+For positive definite $k\times k$ matrices $A,B$ and a nonempty set $T$ of indices put
+\[
+J_T(A,B)=\operatorname{tr}A_T-\log\det A_T+\operatorname{tr}B_T-\log\det B_T-2\abs T\ \ge0 ,
+\]
+where $A_T$ is the block of $A$ on $T$. Let $W_k(\lambda)$ be the maximum of $v^\top(rA-B)v$ over blends $v$ and pairs with $J_T(A,B)\le\frac{2\abs T}\lambda$ for all $T$, and $W_\infty=\sup_kW_k$.
+
+\begin{theorem}[Limit of the best win]\label{thm:limit}
+Let $a_0=b_0=0$, $r>0$, and let $n\to\infty$ with $m/\log n\to\lambda\in(0,\infty)$. All limits are in probability.
+\begin{enumerate}[label=(\alph*)]
+\item For every $k$ the best win of the blends of at most $k$ groups tends to $W_k(\lambda)$, and the best win of all blends tends to $W_\infty(\lambda)$.
+\item Let $\eta\in(0,1)$, and let $k_\eta$ be the least $k$ with $W_k\ge(1-\eta)W_\infty$. If $W_k\ne(1-\eta)W_\infty$ for all $k$, the least number of groups that reaches the share $1-\eta$ of the best win tends to $k_\eta(\lambda)$.
+\item $W_1(\lambda)=\max\{ra-b:\ a-1-\log a+b-1-\log b\le\frac2\lambda\}$. For $r<1$ and all $j$ we have $W_j(\lambda)\ge\frac1jW_1(\frac\lambda j)$. If $j=\frac{(1-r)^2}{2r}\lambda$ is an integer, this is $\frac{2r}{(1-r)\lambda}$.
+\item For every $\eta$ there is $\lambda_\eta(r)>0$ such that $k_\eta(\lambda)=1$ for all $\lambda<\lambda_\eta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The function $J_T$ is convex, and it is $0$ at the identity matrices. So the admissible pairs form a compact convex set on which the determinants are bounded below, and the pairs with strict inequalities for all $T$ are dense in it.
+
+(a) \emph{Densities.} For $k$ given groups let $rA$ and $B$ be the Gram matrices of the $a_g$ and of the $b_g$. Then $mA$ and $mB$ are independent Wishart matrices, and the density of $(A,B)$ is $e^{-\frac m2J(A,B)+o(m)}$, uniformly on compact sets of positive definite pairs, where $J$ belongs to the full set. \emph{Upper bound.} With probability tending to $1$ all $\nrm{a_g}^2$ and $\nrm{b_g}^2$ are bounded. Fix $T$ and $\zeta>0$. The probability that given groups have $J_T\ge\frac{2\abs T}\lambda+\zeta$ and bounded entries is at most $e^{-\frac m2(\frac{2\abs T}\lambda+\zeta)+o(m)}=n^{-\abs T-\frac{\zeta\lambda}2+o(1)}$. (Near singular matrices the exact density gives a smaller value still.) There are at most $n^{\abs T}$ choices, so no such groups exist with high probability. Let $\zeta\to0$ and use compactness. \emph{Lower bound.} Let $(A,B)$ satisfy all inequalities strictly, let $U$ be a small ball around it, and let $X$ be the number of ordered $k$-tuples of distinct groups with matrices in $U$. Then $\E X\ge n^ke^{-\frac m2(J(A,B)+\zeta)}\to\infty$. Take two tuples that share $t\ge1$ groups, which have the places $T$ in the second one. Given the first tuple, the second lies in $U$ with probability at most $e^{-\frac m2(J-J_T)(A,B)+\zeta m}$, by the density of the matrix given its block on $T$. The number of such pairs is at most $C_kn^{2k-t}$. So their share in $\E X^2/(\E X)^2$ is at most $C_kn^{-t}e^{\frac m2J_T(A,B)+3\zeta m}$. This tends to $0$ if $\zeta$ is small, because $\frac\lambda2J_T(A,B)<t$. Disjoint tuples are independent. By Chebyshev's inequality $X>0$ with high probability. As $U$ can be arbitrarily small, this gives $W_k$. \emph{All blends.} Draw $k$ groups with the law of a best blend and weight each by its share of the draws. This shows that the best win exceeds the one for $k$ groups by at most $\frac1k\max_g\nrm{b_g}^2$, which is bounded by $\frac Ck$ with high probability. Let $k\to\infty$.
+
+(b) By (a) the shares of the best win for $1,\dots,k_\eta$ groups converge, and none of the limits is $1-\eta$. Here $W_\infty>0$ for $r<1$ because the best win is at least $\frac r{2\lambda}$ with high probability \cite{theory}, and by $W_1>0$ for $r\ge1$.
+
+(c) The first claim is the definition. For the second let $v$ have $j$ equal parts, let $P$ be the projection to $v$, and take $A=1+(a-1)P$, $B=1-(1-b)P$ with the best $a\ge1\ge b$ for $W_1(\frac\lambda j)$. Then $v^\top(rA-B)v=\frac1j(ra-b)$. A block on $T$ has the eigenvalues $1+(a-1)\frac{\abs T}j$ and $1-(1-b)\frac{\abs T}j$, and otherwise $1$. The function $f(x)=x-1-\log x$ is convex with $f(1)=0$, so $J_T\le\frac{\abs T}j(f(a)+f(b))\le\frac{\abs T}j\cdot\frac{2j}\lambda$. For the last claim take $a=\frac1r$ and $b=r$. Then $f(a)+f(b)=\frac{(1-r)^2}r=\frac{2j}\lambda$ and $ra-b=1-r$. It is the maximum, since the gradient $(r,-1)$ is $\frac r{1-r}$ times that of $f(a)+f(b)$.
+
+(d) Let $a_*>1$ solve $f(a_*)=\frac2\lambda$. All $\nrm{a_g}^2$ are at most $ra_*+o(1)$ with high probability, so $W_\infty\le ra_*$. The pair $(a_*,1)$ gives $W_1\ge ra_*-1$. As $\lambda\to0$, $a_*\to\infty$ and the quotient tends to $1$.
+\end{proof}
+
+A local solver gives the following values of $\lambda W_k$ for $r=\frac14$ (\texttt{blend\_limit.py}).
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+$\lambda$ & $k=1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$1$ & $0.665$ & $0.718$ & $0.729$ & $0.733$ & $0.736$\\
+$2$ & $0.575$ & $0.738$ & $0.776$ & $0.792$ & $0.800$\\
+$3$ & $0.389$ & $0.702$ & $0.778$ & $0.809$ & $0.825$\\
+$4$ & $0.138$ & $0.631$ & $0.753$ & $0.804$ & $0.831$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The solver is local, so these are lower bounds for $W_k$ up to rounding. For $r=\frac14$ the pair reaches $95\%$, $91\%$ and $83\%$ of the value for eight groups at $\lambda=1.5$, $2$ and $3$. So for nine tenths of the best win pairs seem to be enough up to a $\lambda$ close to $2$. For $r=\frac12$ they still reach $91\%$ of the value for eight groups at $\lambda=8$. The best blends are not equal: one group has most of the weight. Convergence is slow. For $\log n=10$ the typical best single win is $63\%$ to $78\%$ of its limit, for $\log n=100$ it is $95\%$ to $97\%$. The shares settle earlier. In simulations with $r=\frac14$ the fewest groups that we found to reach $90\%$ of the best win were $2$, $2$, $4$, $6$ and $10.5$ to $12$ for $\lambda=1,2,4,8,16$, almost the same for $100$, $400$ and $1600$ groups (\texttt{directions\_law.py}).
+
+If the two vectors of a group have correlation $c$ in every direction, a linear map brings the problem to the one above with another ratio $r'$ \cite{theory}, and the theorem holds with $r'$ in place of $r$.
+
+\section{Vector forecasts and general kernels with a calibration error}\label{sec:dim}
+
+Let the outcome be a vector $Y\in[0,1]^d$ and the forecast $S\in[0,1]^d$. For $0<q<2$ put $\Phi(z)=\abs z^{q-2}z$, $\Phi(0)=0$, and define the vector concordance
+\[
+T_q(S;w)=\E_w\big\langle Y-Y',\,\Phi(S-S')\big\rangle .
+\]
+It rewards forecasts that move in the direction in which the outcomes of two people differ. For $d=1$ it equals $2p_w(1-p_w)\,C_{q-1}$. The calibration error in a group is $\E\big[\abs{\E[Y\mid S,g]-S}\,\big|\,g\big]$. Let $\cS_{d,q}(k,\eps)$ be the largest sparsity gap of $\Delta=T_q(B)-T_q(A)$ over all problems with calibration error at most $\eps$ in every group.
+
+\begin{theorem}[Dimension law with calibration error]\label{thm:dim}
+Let $d\ge1$ and $1<q<2$. Up to constants that depend only on $d$ and $q$, for all $k\ge2$ and $\eps\in[0,1]$,
+\[
+\cS_{d,q}(k,\eps)\;\asymp\;k^{-(1+q/d)}+\eps\,k^{-(1+(q-1)/d)} .
+\]
+\end{theorem}
+
+For $\eps=0$ the law holds for every $q\in(0,2)$. That case is formal \cite{theory}. Here the term with $\eps$ is added, and the proof covers both.
+
+Calibration improves the exponent by $1/d$. As $d$ grows, both exponents tend to $1$, the rate that holds in any Hilbert space.
+
+Write $I_q(\nu)=\iint\abs{x-y}^q\nu(\mathrm dx)\nu(\mathrm dy)$, and let $e_w(\mathrm ds)=\sum_gw_g(\E[Y\mid s,g]-s)\beta_g(\mathrm ds)$, a vector measure. Antisymmetry gives
+\begin{equation}\label{eq:vecid}
+T_q(S;w)=I_q(\beta_w)+2\int\langle\Phi*\beta_w,\mathrm de_w\rangle .
+\end{equation}
+For $\nu$ of total mass zero and $0<q<2$ we have $-I_q(\nu)=c_{d,q}\int\abs\xi^{-(d+q)}\abs{\hat\nu}^2\dd\xi\ge0$ with $c_{d,q}>0$.
+
+\subsection{Upper bound}
+
+Dyadic cubes are half open, and after a harmless rescaling all scores lie in $[0,1)^d$. Write $\ell_R$ for the side of a cube $R$. Constants $C$ depend on $d$, $q$, $\alpha$ only.
+
+\begin{lemma}[Adaptive cells]\label{lem:adapt}
+Let $\mu$ be a probability law on $[0,1)^d$, $\alpha>0$ and $m\ge1$. There is a partition into at most $Cm$ dyadic cubes $R$ with $\ell_R\le m^{-1/d}$ and $\mu(R)\,\ell_R^\alpha\le\tau:=m^{-(1+\alpha/d)}$.
+\end{lemma}
+\begin{proof}
+Start from the largest dyadic grid with side $\ell_0\le m^{-1/d}$, which has at most $2^dm$ cubes. Split any cube with $\mu(R)\ell_R^\alpha>\tau$ into $2^d$ children, and repeat. The process stops because $\mu(R)\le1$. A split cube of side $2^{-i}\ell_0$ has mass above $\tau(2^{-i}\ell_0)^{-\alpha}$, so there are at most $2^{-i\alpha}\ell_0^\alpha/\tau\le2^{-i\alpha}m$ of them. Sum over $i$.
+\end{proof}
+
+Fix the integer $s=d+2$. We say that $\beta_V$ matches $\beta_w$ on a partition if they agree on all moments of degree at most $s$ on each cube. Put $\nu=\beta_V-\beta_w$ and $M_R=\beta_w(R)$.
+
+\begin{lemma}\label{lem:far}
+Let $h$ be smooth away from $0$ and homogeneous of degree $a\in[0,2)$. For matching laws and every $x\in[0,1)^d$,
+$\ \abs{\int_Rh(x-y)\nu(\mathrm dy)}\le C\,M_R\,\ell_R^{a}\min\{1,(\ell_R/\mathrm{dist}(x,R))^{s+1-a}\}.$
+\end{lemma}
+\begin{proof}
+If $\mathrm{dist}(x,R)\le\ell_R$ then $\abs h\le C\ell_R^a$ on $x-R$. Otherwise subtract the Taylor polynomial of degree $s$ at the centre of $R$, whose error is at most $C\ell_R^{s+1}\mathrm{dist}(x,R)^{a-s-1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:adapt}
+\emph{(a)} If the laws match on the cells of Lemma~\ref{lem:adapt} with $\alpha=q$, then $\abs{I_q(\nu)}\le C\,m^{-(1+q/d)}$. \emph{(b)} If $q>1$ and they match on the cells with $\alpha=\frac{q-1}2$, then $\sup_x\abs{(\Phi*\nu)(x)}\le C\,m^{-(1+(q-1)/d)}$.
+\end{proposition}
+\begin{proof}
+(a) Split $I_q(\nu)$ into pairs of cells and let $R'$ be the smaller of the two, with $\ell_R=2^i\ell_{R'}$. By Lemma~\ref{lem:far} the pair contributes at most $CM_R\cdot M_{R'}\ell_{R'}^q\min\{1,(\ell_{R'}/\mathrm{dist}(R,R'))^{s+1-q}\}$. Here $M_R\ell_{R'}^q=2^{-iq}M_R\ell_R^q\le2^{-iq}\tau$. For fixed $R'$ and $i$ the minimum sums to at most $C$ over disjoint cubes $R$ of side $2^i\ell_{R'}$, since $s+1-q>d$. Summing over $i$ and then over $R'$, whose masses add to $1$, gives $C\tau$.
+
+(b) Each cell contributes at most $CM_R\ell_R^{q-1}\min\{1,(\ell_R/\mathrm{dist}(x,R))^{s+2-q}\}$, and $M_R\ell_R^{q-1}\le\tau\ell_R^{\alpha}$. For cells of one size the minimum sums to at most $C$. The sizes are $2^{-i}\ell_0$, so the total is at most $C\tau\sum_i(2^{-i}\ell_0)^{\alpha}\le C\tau m^{-\alpha/d}=Cm^{-(1+2\alpha/d)}$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:dim}]
+Let $w$ maximise $\Delta$. Use the random sparse blends of \cite{theory}: for $N$ linear functions there is a random blend $V$ of at most $N+1$ groups with mean $w$ that keeps their values. Apply this to the total weight and to all moments of degree at most $s$ on both partitions of Proposition~\ref{prop:adapt}, for A and for B. The random blend $V$ has $\E V=w$ and at most $Cm$ groups. The energy of A changes in our favour on average, the energy of B costs at most $\E\abs{I_q(\nu)}$, and each error term costs at most $2\,\E\abs{\int\langle\Phi*\nu,\mathrm d(e_V-e_w)\rangle}\le4\eps\sup\abs{\Phi*\nu}$.
+\end{proof}
+
+Proposition~\ref{prop:adapt}(a) has a consequence outside auditing. If every group is a single point, blends are arbitrary laws with finite support. So \emph{every} probability law on the cube is within squared energy distance $Cm^{-(1+q/d)}$ of a weighted law on $m$ points, with no regularity assumed. To pass from finite support to a general law $\mu$, move its mass inside small cubes to their centres. The resulting laws $\mu_n$ have finite support and converge weakly to $\mu$, so $-I_q(\mu_n-\mu)\to0$ because $\abs{x-y}^q$ is continuous and bounded. The triangle inequality for $(-I_q)^{1/2}$ does the rest.
+
+\subsection{Lower bound}
+
+Let $c$ be the centre of the cube and $\omega=\frac14\delta_0+\frac12\delta_c+\frac14\delta_{\mathbf 1}$, where $\mathbf 1=(1,\dots,1)$. Put $u(x)=\int\abs{x-y}^q\omega(\mathrm dy)$. Then $I_q(\omega)-u(c)=d^{q/2}/8>0$, so there is a small cube $Q$ near $c$, disjoint from its mirror image $2c-Q$ and from $c$, on which $I_q(\omega)-u$ is bounded below by a positive constant. Place $n=2k$ points $x_i$ in $Q$ at mutual distance at least $a\ge c_dk^{-1/d}$, and let $\bar x_i=2c-x_i$, $h=\theta a$ with a small constant $\theta$.
+
+Let $\zeta$ be a smooth even bump, positive inside its support, and let $\tilde b$ and $b$ be the densities obtained by scaling $\zeta*\zeta$ to supports of radius $h$ and $4h$. Their Fourier transforms are nonnegative, and $h\abs{\nabla\tilde b}\le Cb$. Put $\pi_i=\frac12[b(\cdot-x_i)+b(\cdot-\bar x_i)]$ and define $\tilde\pi_i$ in the same way from $\tilde b$. In group $i$, B has law $(1-q_i)\omega+q_i\pi_i$ and error measure $e_i=\tau q_ih\nabla\tilde\pi_i$ with $\tau=c\,\eps$. This is a valid problem with calibration error at most $\eps$. Score A is constant. For true reversals A is replaced by a calibrated score that has the same law in every group and ties with B on the best sparse blend.
+
+With $m_i=w_iq_i$, equation \eqref{eq:vecid} makes $T_q(B)=F(m)$ a quadratic. Let $m^*=(c_0/k)\mathbf 1$ and choose $q_i\in(0,1]$ so that $m^*$ comes from a blend and the linear term at $m^*$ vanishes on blends. This is possible because $-\partial_iF(m^*)=2(I_q(\omega)-\int u\dd\pi_i)+O(c_0)+O(h)$ lies between positive constants. With $\delta=m-m^*$, $\nu=\sum_i\delta_i(\pi_i-\omega)$ and $e=\tau h\sum_i\delta_i\nabla\tilde\pi_i$,
+\[
+F(m^*)-F(m)=E-2\int\langle\Phi*\nu,\mathrm de\rangle,\qquad E=-I_q(\nu)\ge0 .
+\]
+
+\emph{The rough term.} Integrate by parts. Since $\operatorname{div}\Phi=(d+q-2)\abs z^{q-2}$ has a positive Fourier transform proportional to $\abs\xi^{2-d-q}$, the part of $\nu$ without $\omega$ contributes
+\[
+c\,\tau h\int\abs\xi^{2-d-q}\,\hat b\,\hat{\tilde b}\,\abs\Lambda^2\dd\xi,\qquad \Lambda(\xi)=\tfrac12\sum_i\delta_i\big(e^{-i\xi\cdot x_i}+e^{-i\xi\cdot\bar x_i}\big).
+\]
+Choose a smooth compactly supported $\eta$ with $\int\abs{\nabla\eta}^2<\int\eta^2$. Then $\psi(\xi)=(1-\abs\xi^2)\abs{\hat\eta(\xi)}^2$ is at most a constant times the indicator of the unit ball, has positive integral, and has a compactly supported transform. If $\theta$ is small the points are too far apart to interact under $\psi(h\xi)$, so $\int_{\abs\xi\le1/h}\abs\Lambda^2\ge c\,h^{-d}\sum\delta_i^2$. On this ball $\hat b\hat{\tilde b}\ge c$ after shrinking the ball by a constant, and $\abs\xi^{2-d-q}\ge h^{d+q-2}$. The contribution is at least $c\,\tau h^{q-1}\sum_i\delta_i^2$.
+
+\emph{The background.} The part with $\omega$ equals $-2\tau h\,(\sum\delta_i)\sum_i\delta_i\int g\dd\tilde\pi_i$, where $g=\operatorname{div}(\Phi*\omega)$ is smooth near $Q$ and its mirror image. The average of a smooth $f$ over an even bump of radius of order $h$ at $x$ is $\sum_{j<d/2}h^{2j}D_jf(x)+O(h^d)$, where $D_0=1$ and $D_j$ is a differential operator with constant coefficients. The operators for $b$ and for $\tilde b$ differ, but each series can be inverted up to order $h^d$. So there is a smooth $g^*$, bounded with its derivatives independently of $h$, with $\int g^*\dd\pi_i=\int g\dd\tilde\pi_i+O(h^d)$. Testing $\nu$ against fixed smooth functions that vanish near the atoms of $\omega$ gives $\abs{\sum\delta_i}\le CE^{1/2}$ and $\abs{\sum\delta_i\int g^*\dd\pi_i}\le CE^{1/2}$. So the background is at most $C\tau h\,E^{1/2}\big(E^{1/2}+h^dk^{1/2}(\sum\delta_i^2)^{1/2}\big)\le\frac12E+C\tau^2h^{2+2d}k\sum\delta_i^2$ for large $k$. Since $h^dk\le C$, the last term is of order $\tau h^{2+d}\sum\delta_i^2$, which is negligible against $\tau h^{q-1}\sum\delta_i^2$. Hence
+\[
+F(m^*)-F(m)\ge\tfrac12E+c\,\tau h^{q-1}\sum_i\delta_i^2 .
+\]
+
+\emph{Sparse blends.} A blend of $k$ groups has $\delta_i=-c_0/k$ on a set $N$ of at least $k$ indices. The second term is then at least $c\,\eps\,k^{-(q-1)/d}k^{-1}$. For the first, let $\Psi$ be a sum of disjoint bumps of width of order $a$ around $x_i,\bar x_i$ for $i\in N$. Then $\int\Psi\dd\nu=-c_0\abs N/k$. For every integer $j\ge0$ the bumps have disjoint supports, so $\int\abs\xi^{2j}\abs{\hat\Psi}^2\le C_j\abs N\,a^{d-2j}$. H\"older's inequality between two integers $j$ around $\frac{d+q}2$ gives $\int\abs\xi^{d+q}\abs{\hat\Psi}^2\le C\abs N\,a^{-q}$, and Cauchy--Schwarz gives $E\ge c(\abs N/k)^2/(\abs N a^{-q})\ge c\,k^{-1}k^{-q/d}$. For $\eps=0$ only this term is needed, and it holds for all $q\in(0,2)$. Small $k$ follow by monotonicity. \hfill$\qed$
+
+\subsection{General kernels}\label{sec:kernels}
+
+Let $\sigma>\frac d2$ and let $\kappa\ge0$ be an even function on $\R^d$ with
+\begin{equation}\label{eq:kappa}
+c_1(1+\abs\xi)^{-2\sigma}\le\kappa(\xi)\le c_2\abs\xi^{-2\sigma},\qquad\int\min(1,\abs\xi^2)\,\kappa(\xi)\dd\xi\le c_2 .
+\end{equation}
+Put $K(z)=\int(1-\cos\langle\xi,z\rangle)\,\kappa(\xi)\dd\xi$ and $I_K(\beta)=\iint K(x-y)\beta(\mathrm dx)\beta(\mathrm dy)$. For calibrated forecasts the hidden win of $k$ groups is of order $k^{-2\sigma/d}$. This law is formal in both directions \cite{theory}, and we call it the kernel law.
+
+Let $q>1$ and $2\sigma=d+q$, and let $K$ satisfy \eqref{eq:kappa}. Suppose that $T_K$ is formed like $T_q$ with a gradient field $\Phi=\nabla G$ that belongs to $K$, that is $\langle z,\Phi(z)\rangle=K(z)$, $G(0)=0$. Every field $\Phi(z)=\varphi(\abs z)z$ is of this kind. Let $K$ be smooth away from $0$. Fix an integer $s>d+q$ and suppose that there are polynomial maps $P_\ell$ of degree at most $s$ with
+\begin{equation}\label{eq:phi}
+\abs{\partial^{s+1}\Phi(z)}\le C\abs z^{q-2-s},\qquad\abs{\Phi(z)-P_\ell(z)}\le C\ell^{q-1}\ \text{ for }\abs z\le3\sqrt d\,\ell,\qquad 0<\ell\le1,\ 0<\abs z\le2\sqrt d .
+\end{equation}
+No power singularity is needed. The kernels $\abs z^q$ and $1-e^{-\abs z^q}$ for $1<q<2$ belong here, and one minus the Mat\'ern kernel of smoothness $\frac q2$ for every $q>1$. If $q$ is an even integer, the last one has a logarithm at $0$ and no power singularity. Let $\cS_K(k,\eps)$ be the sparsity gap for calibration error at most $\eps$.
+
+\begin{theorem}[Kernel law with calibration error]\label{thm:kernelerror}
+Up to constants that depend on $K$, $d$, $q$ and the constants in \eqref{eq:kappa} and \eqref{eq:phi}, for all $k\ge2$ and $\eps\in[0,1]$,
+\[
+\cS_K(k,\eps)\asymp k^{-2\sigma/d}+\eps\,k^{-(2\sigma-1)/d}.
+\]
+\end{theorem}
+\begin{proof}
+As in \eqref{eq:vecid}, $T_K=I_K(\beta_w)+2\int\langle\Phi*\beta_w,\mathrm de_w\rangle$.
+
+\emph{The symbol of $G$.} Since $\frac{\mathrm d}{\mathrm dt}G(tz)=K(tz)/t$, we have $G(z)=\int_0^1K(tz)\frac{\mathrm dt}t$. Insert the integral for $K$ and substitute $\xi=\frac\zeta t$:
+\begin{equation}\label{eq:symbol}
+G(z)=\int\big(1-\cos\langle\zeta,z\rangle\big)\,\kappa_G(\zeta)\dd\zeta,\qquad\kappa_G(\zeta)=\abs\zeta^{-d}\int_{\abs\zeta}^\infty r^{d-1}\kappa\Big(r\frac\zeta{\abs\zeta}\Big)\dd r .
+\end{equation}
+So $\kappa_G\ge0$, and \eqref{eq:kappa} gives $c\,(1+\abs\zeta)^{-2\sigma}\le\kappa_G(\zeta)\le C\abs\zeta^{-2\sigma}$, because $2\sigma>d$. The error field needs no assumption on signs: they come from the energy.
+
+\emph{Upper bound.} The energy is treated by the kernel law. For the error term match all moments of degree at most $s$ on the cells of Lemma~\ref{lem:adapt} with $\alpha=\frac{q-1}2$. Let $R$ be a cell with side $\ell$. If $\mathrm{dist}(x,R)\le\ell$, subtract $P_\ell(x-\cdot)$, which integrates to zero against $\nu$ on $R$. Otherwise subtract a Taylor polynomial of degree $s$. By \eqref{eq:phi} the cell contributes at most $CM_R\ell^{q-1}\min\{1,(\ell/\mathrm{dist}(x,R))^{s+2-q}\}$ to $(\Phi*\nu)(x)$. As $s+2-q>d$, the proof of Proposition~\ref{prop:adapt}\,(b) gives $\sup\abs{\Phi*\nu}\le Ck^{-(1+(q-1)/d)}$, and the end of the proof of Theorem~\ref{thm:dim} applies.
+
+\emph{Lower bound.} Use the family of Theorem~\ref{thm:dim} with this $\Phi$. The transform of $\operatorname{div}\Phi=\nabla^2G$ is a positive multiple of $\abs\zeta^2\kappa_G(\zeta)\ge0$ by \eqref{eq:symbol}. So the rough term is
+\[
+c\,\tau h\int\abs\zeta^2\kappa_G\,\hat b\,\hat{\tilde b}\,\abs\Lambda^2\dd\zeta\ \ge\ 0 ,
+\]
+without any correction at low frequencies. For $1\le\abs\zeta\le\frac ch$ the factor $\abs\zeta^2\kappa_G$ is at least $ch^{d+q-2}$. The ball $\abs\zeta\le1$ carries at most $C(\sum_i\abs{\delta_i})^2\le Ck\sum_i\delta_i^2\le C\theta^dh^{-d}\sum_i\delta_i^2$ of $\int\abs\Lambda^2$, where $h=\theta a$ and $k\le Ca^{-d}$. For small $\theta$ this is at most half of the bound $c\,h^{-d}\sum_i\delta_i^2$ for the whole ball $\abs\zeta\le\frac ch$, whose constant does not depend on $\theta$. So the rough term is at least $c\,\tau h^{q-1}\sum_i\delta_i^2$ as before. The estimate of the background tests $\nu$ against smooth functions and uses the smoothness of $G$ away from $0$ only. Here $\int\abs{\hat f}^2/\kappa<\infty$ for smooth $f$ with compact support. Carry the expansion of the bumps to an error $O(h^D)$ with $2D>d+q$ in place of $O(h^d)$. Then the remainder $C\tau^2h^{2+2D}k\sum_i\delta_i^2$ is negligible for every $q$. So with $E=-I_K(\nu)$
+\[
+F(m^*)-F(m)\ge\tfrac14E+c\,\tau h^{q-1}\sum_i\delta_i^2 ,
+\]
+and the count for sparse blends is that of Theorem~\ref{thm:dim}. For the function $\Psi$ there, \eqref{eq:kappa} gives $\int\abs{\hat\Psi}^2/\kappa\le C\int(1+\abs\xi^{2\sigma})\abs{\hat\Psi}^2\le C\abs N\,a^{-q}$, so $E\ge c\,k^{-2\sigma/d}$ by the Cauchy--Schwarz inequality. For small $k$ use monotonicity.
+\end{proof}
+
+\section{Numerical tests}
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{58mm}L}
+\toprule
+Statement & Test & Outcome\\
+\midrule
+Theorem~\ref{prop:oneatom} & four smooth densities, equal prevalences & limit reproduced within $1\%$ at $k=160$\\
+Theorem~\ref{prop:oneatom} & three smooth families with two inner values, $k\le160$ & $12k^2$ times the squared error within $0.1\%$ of $I^3$\\
+Theorem~\ref{prop:oneatom} & four smooth families with overlaps in opposite directions, random shifts, $k\le2560$ & mean over the shifts within $2.5\%$ of $I^3/(12k^2)$ at $k=2560$\\
+Theorem~\ref{thm:kernelerror} & four kernels, $d=1$, all supports for $k\le7$ & exponents of the error term $1.55$, $1.55$, $1.28$, $1.82$ at $k=7$ for predicted $1.5$, $1.5$, $1.25$, $1.75$\\
+Theorem~\ref{thm:kernelerror} & Mat\'ern kernels with $q=1.5,2,2.5$, a logarithm at $q=2$, all supports for $k\le7$ & exponents of the error term $1.56$, $2.09$, $2.66$ at $k=7$ for predicted $1.5$, $2$, $2.5$\\
+Theorem~\ref{thm:limit} & typical best single win up to $\log n=10^4$; random models up to $n=8000$ & within $0.001$ of the limit at the end; at $n=8000$ the best single win is still at $59\%$ to $78\%$ of its limit, the best pair at $75\%$ to $82\%$\\
+Theorem~\ref{thm:dim} & Gaussian hats, $d\le3$; moments on adaptive cells, $d\le2$ & Table~\ref{tab:slopes}; loss times (groups)$^{1+q/d}$ between $0.13$ and $1.7$\\
+\bottomrule
+\end{tabularx}
+\caption{\raggedright Tests that try to break the statements. The scripts are in the folder \texttt{checks}: \texttt{one\_atom\_families.py}, \texttt{inner\_values.py}, \texttt{overlaps.py}, \texttt{blend\_limit.py}, \texttt{directions\_law.py}, \texttt{dimension\_law.py}, \texttt{error\_kernels.py}, \texttt{log\_kernels.py}.}\label{tab:tests}
+\end{table}
+
+\begin{table}[H]\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$d=1$} & \multicolumn{2}{c}{$d=2$} & \multicolumn{2}{c}{$d=3$}\\
+$q$ & 1.25 & 1.75 & 1.25 & 1.75 & 1.25 & 1.75\\
+\midrule
+Error part, $k=16\to32$ & $-1.25$ & $-1.74$ & $-1.13$ & $-1.40$ & $-1.09$ & $-1.25$\\
+Law, $-(1+(q-1)/d)$ & $-1.25$ & $-1.75$ & $-1.12$ & $-1.38$ & $-1.08$ & $-1.25$\\
+\bottomrule
+\end{tabular}
+\caption{Local decay exponents of the term with $\eps$ in the family of Section~\ref{sec:dim}, one random layout of points per cell.}\label{tab:slopes}
+\end{table}
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{theory} Bayrakci. Calibration Buys a Derivative: How Many Groups Must an Audit Blend? Manuscript, 2026.
+\end{thebibliography}
+\end{document}
