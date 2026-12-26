@@ -5,5 +5,6 @@ type: software
 authors:
   - given-names: Bora Ilban
     family-names: Bayrakci
+version: 1.0.0
 date-released: 2026-12-26
 license: Apache-2.0
