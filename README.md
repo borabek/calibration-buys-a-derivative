@@ -1,5 +1,7 @@
 # Calibration Buys a Derivative
 
+[![checks](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml)
+
 **How many groups must an audit blend?** Bora Ilban Bayrakci, 2026. Not peer reviewed yet.
 
 Model A is at least as good as model B in every hospital, and in every mixture of at most *k* hospitals. Can B still win on a larger mixture? For the mean error it cannot, already with *k* = 1. For F1 it cannot with *k* = 2. For the AUROC no finite *k* is enough. This project determines how large a win can stay hidden.
@@ -55,6 +57,8 @@ The appendix "What is machine-checked" of `paper.pdf` lists every statement with
 ```
 
 It verifies the locked files, builds the formal library and lists its axioms, runs the short checks and compiles the papers and the note. `./rebuild.sh all` adds the long checks. Single parts: `locks`, `lean`, `checks`, `long`, `papers`. Every line of the report ends as `ok`, `FAILED` or `skipped` with the reason, and the full output is in `rebuild_log/`. A skipped step is not a passed step.
+
+Every push runs the locked files, the short checks and the formal library with its axioms on a fresh Linux machine ([`checks.yml`](.github/workflows/checks.yml)). The papers and the long checks are run by hand.
 
 ## Audit your own scores
 

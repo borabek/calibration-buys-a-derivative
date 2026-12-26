@@ -1,0 +1,69 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numbers:
+    name: locks and short checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Locked files and short checks
+        run: ./rebuild.sh locks checks
+      - name: Demo against the formula of the theorem
+        run: node docs/test_demo.js
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: log-numbers
+          path: rebuild_log/
+
+  library:
+    name: formal library
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      MATHLIB: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib at the fixed commit, with its build files
+        run: |
+          git init -q toolchain/mathlib4 && cd toolchain/mathlib4
+          git remote add origin https://github.com/leanprover-community/mathlib4
+          git fetch -q --depth 1 origin "$MATHLIB" && git checkout -q FETCH_HEAD
+          lake exe cache get
+          rm -rf "$HOME/.cache/mathlib"
+          mkdir -p ../../lean/.lake && cp -r .lake/packages ../../lean/.lake/packages
+      - uses: actions/cache@v6
+        with:
+          path: lean/.lake/build
+          key: library-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ hashFiles('lean/**/*.lean') }}
+          restore-keys: library-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+      - name: Build, open steps, axioms
+        shell: bash                       # with pipefail
+        run: |
+          ./rebuild.sh lean | tee report.txt
+          if grep -q '^skipped' report.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: log-library
+          path: rebuild_log/
