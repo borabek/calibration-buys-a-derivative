@@ -1,6 +1,6 @@
 # Reading guide for a checker of the proofs
 
-332 named statements are verified in Lean and need no reading beyond their wording (`lean/Axioms.lean`, and the appendix "What is machine-checked" of `paper.pdf`). Every theorem, proposition and corollary of `paper.pdf` has a verified counterpart, up to the points that its table names. What is proved on paper only stands in a separate note, `further.pdf`. No independent reader has checked it. This page lists it, in the order in which an error would do most harm. No other paper depends on it.
+336 named statements are verified in Lean and need no reading beyond their wording (`lean/Axioms.lean`, and the appendix "What is machine-checked" of `paper.pdf`). Every theorem, proposition and corollary of `paper.pdf` has a verified counterpart, up to the points that its table names. What is proved on paper only stands in a separate note, `further.pdf`. No independent reader has checked it. This page lists it, in the order in which an error would do most harm. No other paper depends on it.
 
 | Order | Statement in `further.pdf` | Label in `further.tex` | Where to look first |
 |---|---|---|---|

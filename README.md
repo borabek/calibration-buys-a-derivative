@@ -12,7 +12,7 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 |---|---|
 | **Result** | If both scores are calibrated in every group, a hidden win in AUROC is at most 1/(3*k*²), for every *k* and any number of groups. Without calibration it is of order 1/*k*. Both orders are attained |
 | **Reason** | For a calibrated score the AUROC is a quadratic functional of the distribution function. The jump kernel sgn(*s* − *s*′) is replaced by \|*s* − *s*′\|, which is one derivative smoother, and hiding a win becomes a quantisation problem |
-| **Formal proofs** | 332 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
+| **Formal proofs** | 336 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
 | **Data** | Ten studies on income, stroke, health, loans, roads and hospitals, with plans locked before each test. 99 of 123 predictions held. The failures are reported in the papers |
 | **Open** | The best constant for large *k*: between 1/6 and slightly below 1/3, conjectured to be 1/6 |
 

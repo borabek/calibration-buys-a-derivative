@@ -285,6 +285,10 @@ import BlendAudit
 #print axioms BlendAudit.two_orders
 #print axioms BlendAudit.two_orders_win
 #print axioms BlendAudit.two_orders_conjecture
+#print axioms BlendAudit.cheap_direction
+#print axioms BlendAudit.unrelated_orders
+#print axioms BlendAudit.unrelated_orders_conjecture
+#print axioms BlendAudit.unrelated_orders_win
 #print axioms BlendAudit.spread_number
 #print axioms BlendAudit.visits_concordance
 #print axioms BlendAudit.loss_twice_distance
