@@ -1,0 +1,12 @@
+Survey of 2024, after the fact. s: largest spread over all blends. k: groups that the bound s^2 / (2 q k) needs for a loss of 2e-4 (q: smallest p(1-p) of a group).
+pair: bound for two groups. seen: largest loss of the best pair in the 56 comparisons. Medians and ranges over the eight scores B.
+ 50000 random           51 groups  s 0.014 (0.013 to 0.019)  k 3 (2 to 4)  pair 0.0002  seen 0.000034
+ 50000 state            51 groups  s 0.192 (0.190 to 0.205)  k 450 (440 to 514)  pair 0.0450  seen 0.000109
+ 50000 age x hours      35 groups  s 0.384 (0.381 to 0.402)  k 49941 (49373 to 54874)  pair 4.9941  seen 0.001187
+ 50000 education x age  39 groups  s 0.426 (0.425 to 0.437)  k 29438 (29267 to 31015)  pair 2.9437  seen 0.000806
+ 50000 occupation       50 groups  s 0.404 (0.401 to 0.413)  k 9309 (9183 to 9721)  pair 0.9308  seen 0.001500
+200000 random           51 groups  s 0.011 (0.010 to 0.014)  k 10 (8 to 15)  pair 0.0009  seen 0.000000
+200000 state            51 groups  s 0.070 (0.066 to 0.087)  k 912 (815 to 1409)  pair 0.0911  seen 0.000144
+200000 age x hours      35 groups  s 0.116 (0.112 to 0.142)  k 47214 (44431 to 71210)  pair 4.7213  seen 0.001729
+200000 education x age  37 groups  s 0.209 (0.199 to 0.237)  k 62016 (56155 to 79882)  pair 6.2015  seen 0.000829
+200000 occupation       47 groups  s 0.176 (0.166 to 0.206)  k 38627 (34180 to 52514)  pair 3.8626  seen 0.000439

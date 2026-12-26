@@ -1,0 +1,6 @@
+regions, auroc, 10 pairs of groups: replicate error over the error for independent households with one law per group: median 1.04, from 0.93 to 1.15; with one law per cell: median 1.04, from 0.94 to 1.15; 1s
+regions, ap, 10 pairs of groups: replicate error over the error for independent households with one law per group: median 1.05, from 0.95 to 1.14; with one law per cell: median 1.06, from 0.95 to 1.15; 1s
+divisions, auroc, 45 pairs of groups: replicate error over the error for independent households with one law per group: median 1.00, from 0.77 to 1.19; with one law per cell: median 1.00, from 0.77 to 1.19; 2s
+divisions, ap, 45 pairs of groups: replicate error over the error for independent households with one law per group: median 1.02, from 0.77 to 1.21; with one law per cell: median 1.02, from 0.77 to 1.22; 2s
+large:20000, auroc, 153 pairs of groups: replicate error over the error for independent households with one law per group: median 0.97, from 0.71 to 1.19; with one law per cell: median 0.98, from 0.72 to 1.19; 3s
+large:20000, ap, 153 pairs of groups: replicate error over the error for independent households with one law per group: median 0.98, from 0.81 to 1.16; with one law per cell: median 0.99, from 0.82 to 1.16; 3s

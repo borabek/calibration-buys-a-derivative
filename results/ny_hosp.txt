@@ -1,0 +1,20 @@
+ny: fitted on 4879627, compared on 1610713, rate 0.033, 60 s
+ny hospital global: 94 groups, 1334751 records, rates 0.011 to 0.892; AUROC 0.7409 to 0.9349; calibration error 0.0190
+  all blends: more than 0.0002 above the best pair 2 of 56, largest 0.000379; ahead in every group and behind on a blend 0 []
+  weights within a factor 1.5: order today changes in 3 of 28 ['forest > logistic', 'tree-6 > boosting-3', 'tree-6 > logistic-3'], certified not to change in 24; largest movement 0.01191, largest gap of the bound 0.000554, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+ny hospital local: 94 groups, 1334751 records, rates 0.011 to 0.892; AUROC 0.7630 to 0.9364; calibration error 0.0177
+  all blends: more than 0.0002 above the best pair 12 of 56, largest 0.001211; ahead in every group and behind on a blend 2 ['boosting > logistic-3', 'logistic > logistic-3']
+  weights within a factor 1.5: order today changes in 2 of 28 ['logistic > forest', 'tree-6 > boosting-3'], certified not to change in 24; largest movement 0.01345, largest gap of the bound 0.003110, free groups at most 3; best today boosting (can lose 0.00000), safest boosting (0.00000)
+ny area global: 8 groups, 1610713 records, rates 0.026 to 0.045; AUROC 0.7462 to 0.9350; calibration error 0.0061
+  all blends: more than 0.0002 above the best pair 0 of 56, largest 0.000020; ahead in every group and behind on a blend 0 []
+  weights within a factor 1.5: order today changes in 2 of 28 ['logistic > forest', 'tree-6 > boosting-3'], certified not to change in 26; largest movement 0.00491, largest gap of the bound 0.000036, free groups at most 1; best today boosting (can lose 0.00000), safest boosting (0.00000)
+ny area local: 8 groups, 1610713 records, rates 0.026 to 0.045; AUROC 0.7563 to 0.9363; calibration error 0.0049
+  all blends: more than 0.0002 above the best pair 6 of 56, largest 0.001967; ahead in every group and behind on a blend 1 ['forest > tree-10']
+  weights within a factor 1.5: order today changes in 1 of 28 ['logistic > forest'], certified not to change in 27; largest movement 0.00556, largest gap of the bound 0.000433, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+ny mdc global: 18 groups, 1466186 records, rates 0.008 to 0.110; AUROC 0.7257 to 0.9296; calibration error 0.0104
+  all blends: more than 0.0002 above the best pair 1 of 56, largest 0.000828; ahead in every group and behind on a blend 3 ['forest > boosting-3', 'forest > logistic-3', 'forest > tree-6']
+  weights within a factor 1.5: order today changes in 3 of 28 ['logistic > forest', 'tree-6 > boosting-3', 'tree-6 > logistic-3'], certified not to change in 25; largest movement 0.02120, largest gap of the bound 0.007095, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+ny mdc local: 18 groups, 1466186 records, rates 0.008 to 0.110; AUROC 0.7752 to 0.9290; calibration error 0.0076
+  all blends: more than 0.0002 above the best pair 14 of 56, largest 0.006573; ahead in every group and behind on a blend 8 ['boosting > tree-10', 'boosting > tree-6', 'forest > boosting-3', 'forest > logistic-3', 'forest > tree-6', 'logistic > logistic-3', 'logistic > tree-6', 'tree-6 > naive-bayes']
+  weights within a factor 1.5: order today changes in 3 of 28 ['forest > logistic', 'tree-6 > boosting-3', 'tree-6 > logistic-3'], certified not to change in 25; largest movement 0.01829, largest gap of the bound 0.016151, free groups at most 3; best today boosting (can lose 0.00000), safest boosting (0.00000)
+143 s

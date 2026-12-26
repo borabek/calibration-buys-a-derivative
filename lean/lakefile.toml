@@ -1,0 +1,10 @@
+name = "BlendAudit"
+defaultTargets = ["BlendAudit"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+path = "../toolchain/mathlib4"
+
+[[lean_lib]]
+name = "BlendAudit"

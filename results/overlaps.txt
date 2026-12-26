@@ -1,0 +1,14 @@
+equal masses, opposite directions, same range: 12 k^2 loss at k = 40, 160, 640, 2560: 0.505 0.480 0.464 0.452; predicted 0.445, at most 0.450
+masses 0.7 and 0.3, opposite directions: 12 k^2 loss at k = 40, 160, 640, 2560: 0.611 0.570 0.549 0.539; predicted 0.529, at most 0.531
+three values, one of them in the other direction: 12 k^2 loss at k = 40, 160, 640, 2560: 0.329 0.327 0.314 0.308; predicted 0.304, at most 0.308
+masses that change with the group: 12 k^2 loss at k = 40, 160, 640, 2560: 0.573 0.540 0.519 0.510; predicted 0.499, at most 0.502
+k=2, 3 groups, 8 cells, 128 random starts: largest 12 k^2 loss 2.057, median 2.055; V_k gives 2.100
+k=2, 4 groups, 10 cells, 128 random starts: largest 12 k^2 loss 2.072, median 2.064; V_k gives 2.100
+k=2, 5 groups, 12 cells, 128 random starts: largest 12 k^2 loss 2.086, median 2.070; V_k gives 2.100
+k=2, 7 groups, 16 cells, 128 random starts: largest 12 k^2 loss 2.090, median 2.073; V_k gives 2.100
+k=3, 4 groups, 10 cells, 128 random starts: largest 12 k^2 loss 1.546, median 1.544; V_k gives 1.640
+k=3, 5 groups, 12 cells, 128 random starts: largest 12 k^2 loss 1.601, median 1.559; V_k gives 1.640
+k=3, 7 groups, 16 cells, 64 random starts: largest 12 k^2 loss 1.607, median 1.573; V_k gives 1.640
+k=4, 5 groups, 12 cells, 64 random starts: largest 12 k^2 loss 1.234, median 1.233; V_k gives 1.400
+k=4, 6 groups, 14 cells, 64 random starts: largest 12 k^2 loss 1.271, median 1.233; V_k gives 1.400
+k=4, 7 groups, 16 cells, 64 random starts: largest 12 k^2 loss 1.314, median 1.244; V_k gives 1.400

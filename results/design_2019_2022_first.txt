@@ -1,0 +1,8 @@
+{'metric': 'auroc', 'sets': 'regions', 'squares': 101, 'second': 0.0003, 'planned': -0.0728, 'sample': -0.0825, 'bound': -0.076, 'note': '', 'seconds': 9}
+{'metric': 'auroc', 'sets': 'divisions', 'squares': 101, 'second': 0.0014, 'planned': -0.0593, 'sample': -0.0706, 'bound': -0.059, 'note': '', 'seconds': 11}
+{'metric': 'auroc', 'sets': 'large:20000', 'squares': 101, 'second': 0.0049, 'planned': -0.0459, 'sample': -0.0723, 'bound': -0.045, 'note': '', 'seconds': 14}
+{'metric': 'auroc', 'sets': 'large:10000', 'squares': 105, 'second': 0.0131, 'planned': -0.0257, 'sample': -0.064, 'bound': -0.023, 'note': '', 'seconds': 25}
+{'metric': 'ap', 'sets': 'regions', 'squares': 89, 'second': 0.0019, 'planned': -0.0899, 'sample': -0.1045, 'bound': None, 'note': 'the test of a flagged share fails', 'seconds': 25}
+{'metric': 'ap', 'sets': 'divisions', 'squares': 49, 'second': 0.0101, 'planned': -0.0637, 'sample': -0.0964, 'bound': None, 'note': 'the test of a flagged share fails', 'seconds': 30}
+{'metric': 'ap', 'sets': 'large:30000', 'squares': 85, 'second': 0.0161, 'planned': -0.0673, 'sample': -0.0993, 'bound': None, 'note': 'the test of a flagged share fails', 'seconds': 28}
+{'metric': 'ap', 'sets': 'large:20000', 'squares': 65, 'second': 0.0329, 'planned': -0.0057, 'sample': -0.0865, 'bound': None, 'note': 'the test of a flagged share fails', 'seconds': 34}

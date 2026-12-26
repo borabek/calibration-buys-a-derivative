@@ -1,0 +1,12 @@
+m= 1 r=0.25: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m= 1 r=0.5: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m= 1 r=0.8: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m= 2 r=0.25: n=50: 0.000 (0.031), groups 2, no positive win 0 | n=200: 0.000 (0.008), groups 2, no positive win 0 | n=800: 0.000 (0.006), groups 2, no positive win 0
+m= 2 r=0.5: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m= 2 r=0.8: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m= 5 r=0.25: n=50: 0.012 (0.130), groups 3, no positive win 0 | n=200: 0.001 (0.032), groups 3, no positive win 0 | n=800: 0.000 (0.048), groups 2, no positive win 0
+m= 5 r=0.5: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.006), groups 2, no positive win 0
+m= 5 r=0.8: n=50: 0.000 (0.000), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0
+m=20 r=0.25: n=50: 0.675 (0.944), groups 7, no positive win 0 | n=200: 0.271 (0.442), groups 6, no positive win 0 | n=800: 0.112 (0.232), groups 6, no positive win 0
+m=20 r=0.5: n=50: 0.010 (0.128), groups 3, no positive win 0 | n=200: 0.010 (0.088), groups 3, no positive win 0 | n=800: 0.000 (0.027), groups 3, no positive win 0
+m=20 r=0.8: n=50: 0.000 (0.001), groups 2, no positive win 0 | n=200: 0.000 (0.000), groups 2, no positive win 0 | n=800: 0.000 (0.000), groups 2, no positive win 0

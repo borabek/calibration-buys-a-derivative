@@ -1,0 +1,8 @@
+uk: fitted on 263689, compared on 261249, rate 0.212, 14 s
+uk force global: 43 groups, 260878 records, rates 0.137 to 0.367; AUROC 0.5988 to 0.7131; calibration error 0.0433
+  all blends: more than 0.0002 above the best pair 0 of 56, largest 0.000068; ahead in every group and behind on a blend 2 ['boosting-3 > logistic-3', 'naive-bayes > boosting-3']
+  weights within a factor 1.5: order today changes in 0 of 28 [], certified not to change in 28; largest movement 0.01130, largest gap of the bound 0.004983, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+uk force local: 43 groups, 260878 records, rates 0.137 to 0.367; AUROC 0.6271 to 0.7243; calibration error 0.0280
+  all blends: more than 0.0002 above the best pair 9 of 56, largest 0.001278; ahead in every group and behind on a blend 1 ['boosting-3 > logistic-3']
+  weights within a factor 1.5: order today changes in 1 of 28 ['logistic > tree-10'], certified not to change in 27; largest movement 0.01147, largest gap of the bound 0.004239, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+20 s

@@ -1,0 +1,7 @@
+500 random     extra win of any blend at most 0.0002 by the criterion in 378 of 500, exactly 0 in 352; largest bound 73.9168; largest extra win found 4.292150
+50000 global   extra win of any blend at most 0.0002 by the criterion in 48 of 56, exactly 0 in 34; largest bound 0.0016; largest extra win found 0.000000
+50000 local    extra win of any blend at most 0.0002 by the criterion in 54 of 56, exactly 0 in 39; largest bound 0.0008; largest extra win found 0.000034
+200000 global  extra win of any blend at most 0.0002 by the criterion in 52 of 56, exactly 0 in 44; largest bound 0.0027; largest extra win found 0.000000
+200000 local   extra win of any blend at most 0.0002 by the criterion in 49 of 56, exactly 0 in 34; largest bound 0.0071; largest extra win found 0.000160
+all four parts: 203 of 224
+private variation of B over the threshold of the random model, medians 0.24 0.42 0.40 0.69 below 1 in 172 of 224, mean largest square 6.52

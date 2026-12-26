@@ -1,0 +1,5 @@
+k=2, grid 100: k^2 U_k = 0.2500 (gap 4e-16), closed form used in the paper 0.2500, uniform law 0.1667
+k=3, grid 60: k^2 U_k = 0.2218 (gap 5e-16), closed form used in the paper 0.2500, uniform law 0.1667
+k=4, grid 60: k^2 U_k = 0.2060 (gap 3e-15), closed form used in the paper 0.2500, uniform law 0.1667
+k=6, grid 60: k^2 U_k = 0.1908 (gap -4e-15), closed form used in the paper 0.2400, uniform law 0.1667
+k=9, grid 72: k^2 U_k = 0.1816 (gap 2e-14), closed form used in the paper 0.2109, uniform law 0.1667

@@ -1,0 +1,33 @@
+main     2024 auroc regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.0856, planned -0.0789, bound -0.081
+main     2024 auroc divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0749, planned -0.0642, bound -0.064
+main     2024 auroc large:20000 17 groups, 732281 households, weight kept 0.9840: sample -0.0703, planned -0.0545, bound -0.051
+main     2024 auroc large:10000 30 groups, 942124 households, weight kept 0.9840: sample -0.0703, planned -0.0394, bound -0.037
+main     2024 ap    regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.1037, planned -0.0958, bound -0.091
+main     2024 ap    divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0935, planned -0.0636, bound -0.056
+main     2024 ap    large:30000 10 groups, 555496 households, weight kept 0.9840: sample -0.0975, planned -0.0671, bound -0.056
+main     2024 ap    large:20000 17 groups, 732281 households, weight kept 0.9840: sample -0.0869, planned -0.0088, bound -0.009
+weights  2024 auroc regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.0856, planned -0.0739, bound -0.076
+weights  2024 auroc divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0749, planned -0.0599, bound -0.06
+weights  2024 auroc large:20000 17 groups, 732281 households, weight kept 0.9840: sample -0.0703, planned -0.0514, bound -0.048
+weights  2024 auroc large:10000 30 groups, 942124 households, weight kept 0.9840: sample -0.0703, planned -0.036, bound -0.034
+weights  2024 ap    regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.1037, planned -0.0678, bound -0.076
+weights  2024 ap    divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0935, planned -0.0499, bound -0.043
+weights  2024 ap    large:30000 10 groups, 555496 households, weight kept 0.9840: sample -0.0975, planned -0.0499, bound -0.04
+weights  2024 ap    large:20000 17 groups, 732281 households, weight kept 0.9840: sample -0.0869, planned 0.0054, bound None (no certificate)
+joint    2024 auroc regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.0856, planned -0.0747, bound -0.076
+joint    2024 auroc divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0749, planned -0.0524, bound -0.054
+joint    2024 auroc large:20000 17 groups, 732281 households, weight kept 0.9840: sample -0.0703, planned -0.0272, bound -0.026
+joint    2024 auroc large:10000 30 groups, 942124 households, weight kept 0.9840: sample -0.0703, planned 0.02, bound None (no certificate)
+joint    2024 ap    regions      4 groups, 1054327 households, weight kept 0.9840: sample -0.1037, planned -0.0874, bound -0.082
+joint    2024 ap    divisions    9 groups, 1054327 households, weight kept 0.9840: sample -0.0935, planned -0.0297, bound -0.024
+joint    2024 ap    large:30000 10 groups, 555496 households, weight kept 0.9840: sample -0.0975, planned -0.0088, bound -0.005
+joint    2024 ap    large:20000 no plan (no plan)
+cut      2024 auroc regions      4 groups, 1054327 households, weight kept 0.9989: sample -0.0856, planned -0.0796, bound -0.082
+cut      2024 auroc divisions    9 groups, 1054327 households, weight kept 0.9989: sample -0.0746, planned -0.0652, bound -0.064
+cut      2024 auroc large:20000 17 groups, 732281 households, weight kept 0.9989: sample -0.0701, planned -0.0551, bound -0.051
+cut      2024 auroc large:10000 30 groups, 942124 households, weight kept 0.9989: sample -0.0701, planned -0.033, bound -0.031
+cut      2024 ap    regions      4 groups, 1054327 households, weight kept 0.9989: sample -0.1041, planned -0.0971, bound -0.092
+cut      2024 ap    divisions    9 groups, 1054327 households, weight kept 0.9989: sample -0.0940, planned -0.0628, bound -0.056
+cut      2024 ap    large:30000 10 groups, 555496 households, weight kept 0.9989: sample -0.0980, planned -0.0601, bound -0.049
+cut      2024 ap    large:20000 17 groups, 732281 households, weight kept 0.9989: sample -0.0874, planned 0.0136, bound None (no certificate)
+135s

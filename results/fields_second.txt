@@ -1,0 +1,7 @@
+64 AUROC values, largest difference 2.2e-16; 896 wins on stored blends, largest difference 2.1e-13
+uk force global: naive-bayes is ahead of boosting-3 in all 43 groups, by at least 0.011845, and behind on a blend by 0.007002, weights {'1': 0.432, '99': 0.568} (exact fractions)
+uk force global: boosting-3 is ahead of logistic-3 in all 43 groups, by at least 0.000974, and behind on a blend by 0.000703, weights {'37': 0.605, '55': 0.395} (exact fractions)
+uk force local: boosting-3 is ahead of logistic-3 in all 43 groups, by at least 0.000791, and behind on a blend by 0.013353, weights {'3': 0.454, '34': 0.546} (exact fractions)
+loans state global: forest is ahead of tree-6 in all 23 groups, by at least 0.008257, and behind on a blend by 0.000474, weights {'GA': 0.458, 'MA': 0.542} (exact fractions)
+loans state local: forest is ahead of logistic in all 23 groups, by at least 0.000599, and behind on a blend by 0.004694, weights {'MA': 0.327, 'MD': 0.561, 'NJ': 0.112} (exact fractions)
+17 s

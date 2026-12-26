@@ -1,0 +1,8 @@
+cyclic orders, 13 of 27 groups with equal parts: k^2 D^2 = 0.208, over log k 0.081, over its square 0.032
+cyclic orders, 40 of 81 groups with equal parts: k^2 D^2 = 0.226, over log k 0.061, over its square 0.017
+cyclic orders, 121 of 243 groups with equal parts: k^2 D^2 = 0.263, over log k 0.055, over its square 0.011
+cyclic orders, 364 of 729 groups with equal parts: k^2 D^2 = 0.295, over log k 0.050, over its square 0.008
+J= 1, k = 32, 64, 128: k^2 D^2 / J found 0.0830 0.0806 0.0793, no blend below 0.0313 0.0313 0.0313
+J= 4, k = 32, 64, 128: k^2 D^2 / J found 0.0462 0.0459 0.0450, no blend below 0.0127 0.0124 0.0125
+J=16, k = 32, 64, 128: k^2 D^2 / J found 0.0359 0.0349 0.0349, no blend below 0.0086 0.0084 0.0088
+J=64, k = 32, 64, 128: k^2 D^2 / J found 0.0217 0.0259 0.0298, no blend below 0.0058 0.0068 0.0075

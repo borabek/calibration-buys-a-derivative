@@ -1,0 +1,12 @@
+stays: 200000; adults, first unit stay of a hospital stay: 169586; known outcome: 167908; published risk and measurements: 159734; one stay per patient: 138434
+hospitals
+61 groups, 29914 people, 2557 events, 60 comparisons
+  loss of the best pair: median 0.00001, largest 0.00102, above 0.001 in 2%; best blend uses 1 groups in the median
+  carried to the other half: mean -0.00001, largest +0.00144, above 0.001 in 3%; share of the win that is kept -0.17
+  certified bound minus best blend at most 1.9e-04; slowest comparison 1.4 s
+region x beds
+23 groups, 55068 people, 4190 events, 60 comparisons
+  loss of the best pair: median 0.00000, largest 0.00002, above 0.001 in 0%; best blend uses 1 groups in the median
+  carried to the other half: mean +0.00000, largest +0.00026, above 0.001 in 0%; share of the win that is kept +0.04
+  certified bound minus best blend at most 1.9e-05; slowest comparison 0.0 s
+25 s

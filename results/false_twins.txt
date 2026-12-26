@@ -1,0 +1,9 @@
+1  k=2, W=2e-05: B wins 7.234e-15, more than the twin allows, 1.333e-15; the theorem allows 6.667e-11
+1  k=5, W=2e-05: B wins 1.157e-15, more than the twin allows, 8.333e-17; the theorem allows 4.167e-12
+2  k=3000, W=2: B wins 3.215e-11, the twin allows 2.472e-11
+3  k=1, every weight moves by at most 1%: B wins 2.89e-08 on equal weights and at most -6.1e-07 with one free group
+4  one visit, 64 groups: squared norm 16 |y|^2 in one direction with sum zero, the twin allows 8.00 |y|^2
+4  one visit, 256 groups: squared norm 64 |y|^2 in one direction with sum zero, the twin allows 2.00 |y|^2
+4  one visit, 1024 groups: squared norm 256 |y|^2 in one direction with sum zero, the twin allows 0.50 |y|^2
+5  error of the change divided by W, for W = 0.4, 0.04, 0.004: 0.00303, 0.00303, 0.00303 - it does not go to zero, so W cannot become W^2
+6  random problems with 5 groups: an allowed blend with more than two free groups wins by up to 2.41e-03 more

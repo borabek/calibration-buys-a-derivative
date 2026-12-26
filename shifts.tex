@@ -1,0 +1,324 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{libertinus}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,titlesec}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}\definecolor{soft}{HTML}{EEF3F7}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={When Does the Better Risk Model Stay Better?},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt,leftmargin=1.6em}
+\newtheoremstyle{pl}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{pl}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{problem}{Open problem}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AUC}{\mathrm{AUROC}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cS}{\mathcal S}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nrm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries When Does the Better Risk Model Stay Better?\par}\vspace{1.5mm}
+{\large Small shifts of a population: a law, a certificate, and a locked test in three fields\par}\vspace{3mm}
+{Bora Ilban Bayrakci\par}\vspace{1mm}
+{\small 26 December 2026\par}
+\end{center}
+
+\begin{abstract}\noindent
+One risk model has a higher AUROC than another on today's population. The population is a mix of groups, and the mix will change. We ask when the order of the two models can change if every group keeps its weight within given limits. For calibrated models an audit of the blends in which at most $k$ groups lie strictly between their limits misses a win of at most $W^2/(6(k-1)^2)$ at a common outcome rate, where $W$ is the total length of the limits. The order $W^2/k^2$ cannot be improved. A certificate for today's population extends to all allowed ones at a price proportional to $W$. For given data we describe an audit that returns a worst allowed blend and an upper bound that no allowed blend exceeds, without assuming calibration. We tested it on loans, on road casualties in Great Britain and on fatal crashes in the United States. Models, code and $52$ predictions were locked before the later years were downloaded. If every weight may change by a factor $1.5$, the order of the models is certified for $109$ of $112$ pairs on the roads and for $71$ of $112$ pairs on the loans. It can change for $3$ and $39$ pairs. All $25$ predictions on the roads held, and $13$ of $27$ on the loans failed. Both sides of the main law are verified in Lean 4 at outcome rate $\frac12$, the upper one with a constant twice as large, and a package and a web page run the audit on other data.
+\end{abstract}
+
+\section{Introduction}
+
+A risk model is chosen because it ranks people better than its rivals on the data at hand. These data are a mix of hospitals, regions or lenders. Next year the mix is different. The AUROC compares people across groups, so it is not an average over the groups, and the order of two models can change although nothing changes inside any group \cite{mov}. If every mix is allowed, such changes are easy to find, and a companion paper studies how many groups an audit must blend to see them \cite{theory}. But real populations do not move from fifty regions to two. A more useful question has limits in it: \emph{every group keeps its share up to a factor of $1.5$. Is the better model still the better one?}
+
+We give three answers.
+\begin{enumerate}
+\item \textbf{A law (Section~\ref{sec:law}).} Let $W$ be the total length of the ranges in which the weights may move. For calibrated models, what an audit of nearly extreme blends can miss is of the exact order $W^2/k^2$. If the population can move half as much, the hidden win falls to a quarter. One audit serves a whole list of models, and no sample has to be larger for it by more than a term proportional to $W$.
+\item \textbf{A certificate (Section~\ref{sec:audit}).} For given data the audit returns the worst allowed blend that it finds and an upper bound for all of them. It needs no calibration.
+\item \textbf{A test (Section~\ref{sec:test}).} One protocol for three fields, with $52$ predictions locked in advance. Among good models the order is almost always safe. Among models that hardly work it is not, and there the model that is best today can be clearly behind on an allowed blend.
+\end{enumerate}
+
+\paragraph{Related work.} Movahhedrad et al.\ \cite{mov} construct reversals that every check of few groups misses, prove hardness for general scores and give bounds for all blends. They do not treat limits on the weights as we do here, and their notion of calibration concerns the ranks of scores. Li et al.\ \cite{li} bound the worst expected loss over subpopulations of a given least size. For a loss the worst blend is a corner, and nothing is hidden. The AUROC is a quotient of quadratic forms, which is where the questions of this paper begin. Li et al.\ and work on conditional value at risk \cite{ru} fix the size of the subpopulation. We fix the groups and limit their weights. The correction of calibrated scores for a change of the outcome rate is standard \cite{sld}.
+
+\section{A law for small shifts}\label{sec:law}
+
+\subsection{Setting}
+There are $N$ groups. In group $g$ every person has an outcome, positive or negative, and scores from two models A and B. The share of positives is $p_g$. A \emph{blend} is a vector $v$ of nonnegative weights with sum $1$, and quantities with subscript $v$ refer to the mixture, so $p_v=\sum_gv_gp_g$. Let $\Delta(v)$ be the AUROC of B minus that of A on the blend. A score is \emph{calibrated} in a group if a share $s$ of the people with score $s$ is positive.
+
+Let $\ell_g\le v_g\le h_g$ be limits for the weights, with $0\le\ell_g$ and $h_g\le1$. A blend is \emph{allowed} if it respects them. In an allowed blend a group is \emph{free} if its weight is strictly between its limits. The number $W=\sum_g(h_g-\ell_g)$ says how much the population can move: two allowed blends differ by at most $W$ in $\sum_g\abs{v_g-w_g}$. For a factor $f$ around weights $w_g\le1/f$ it is $W=f-1/f$, which is $0.83$ for $f=1.5$.
+
+We use two facts from \cite{theory}. Let $F_v$ and $H_v$ be the distribution functions of B and A on the blend $v$ and $q_v=1-p_v$. For calibrated scores
+\begin{equation}\label{eq:id}
+2p_vq_v\Delta(v)=\int_0^1H_v^2\dd t-\int_0^1F_v^2\dd t .
+\end{equation}
+\emph{Proof.} The probability $p_vq_v\AUC$ is $\E[Y(1-Y')\psi(S-S')]$ for two independent people, with $\psi=1,\frac12,0$ for positive, zero and negative differences. Write $\psi=\frac12+\frac12\sgn$. The part with $YY'\sgn(S-S')$ vanishes by symmetry, and calibration replaces $Y$ by $S$. So $p_vq_v\AUC=\frac12p_vq_v+\frac12\E[S\sgn(S-S')]=\frac12p_vq_v+\frac14\E\abs{S-S'}$, and $\E\abs{S-S'}=2\int F_v(1-F_v)\dd t=2q_v-2\int F_v^2\dd t$. Take the difference for B and A.\qed
+
+The second fact removes the outcome rate.
+
+\begin{lemma}[Tilt]\label{lem:tilt}
+Let $c>0$. In every group multiply the mass of the positives by $c$ and divide by the new total. Replace every score $s$ by $m(s)=\frac{cs}{1-s+cs}$. Then both scores are calibrated in every new group, and every blend $w$ of the old groups corresponds to a blend $w'$ of the new ones that uses the same groups and has the same $\Delta$. With $c=\frac{1-p_w}{p_w}$ the blend $w'$ has prevalence $\frac12$.
+\end{lemma}
+\begin{proof}
+At score $s$ a share $s$ is positive, and after the change the share is $m(s)$, in every group. If group $g$ had prevalence $p_g$, its new total is $z_g=1-p_g+cp_g$. Take $w'_g$ proportional to $w_gz_g$. The new blend then has the positives of the old one times $c$ and the same negatives, up to one common factor. The AUROC does not change when the positives are rescaled, nor under the increasing map $m$. The prevalence of $w'$ is $cp_w/(1-p_w+cp_w)$.
+\end{proof}
+
+\subsection{The law}
+\begin{theorem}[Small shifts]\label{thm:shifts}
+Let both scores be calibrated in every group. Let $k\ge2$, $D\ge-\frac12$, and suppose that $\Delta(v)\le D$ for every allowed blend $v$ with at most $k$ free groups. Then for every allowed blend $w$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta(w)\le D+\min\big(\frac1{2k^2},\frac1{3(k-1)^2}\big)$, as without limits \cite{theory};
+\item $\Delta(w)\le D+\dfrac{W^2}{24\,p_w(1-p_w)\,(k-1)^2}$ if $0<p_w<1$. This is $\dfrac{W^2}{6(k-1)^2}$ at $p_w=\frac12$.
+\item Let all ranges have length at most $\eta$ and let there be $N\ge2$ groups. Some allowed blend $v$ with at most two free groups and $p_v=p_w$ has $\Delta(v)\ge\Delta(w)-\dfrac{8\eta^2\log_2N}{p_w(1-p_w)}$.
+\item The order in (b) is attained. For all $k\ge1$ and $0<\delta\le1$ there are $4k+2$ groups with prevalence $\frac12$ and two scores, calibrated in every group, such that A never loses on a blend with weights between $\frac{1-\delta}{4k+2}$ and $\frac{1+\delta}{4k+2}$ and at most $k$ free groups, but B wins by $\dfrac{\delta^2}{3456\,k^2}$ on the blend of equal weights. Here $W=2\delta$.
+\end{enumerate}
+\end{theorem}
+
+If all groups have the same prevalence, (b) gives $\frac{W^2}{6(k-1)^2}$, because the tilt brings it to $\frac12$ and leaves the weights unchanged. So for $W\le2$ and outcome rates in a fixed range the largest hidden win has the exact order $W^2k^{-2}$. The order $1/k^2$ comes from calibration, and the factor $W^2$ from the limits.
+
+\begin{corollary}[Many models]\label{cor:many}
+Let all models of a finite list be calibrated in every group. The \emph{regret} of a model is the largest amount by which some model of the list beats it on an allowed blend, and its \emph{audited regret} is the same with at most $k\ge2$ free groups. Then each regret is at most the audited regret plus the bound $\beta$ in (a). The model with the smallest audited regret has a regret within $\beta$ of the smallest possible one. The length of the list does not matter. If all groups have the same prevalence, one may take $\beta=\min(2,W^2)/(6(k-1)^2)$.
+\end{corollary}
+\begin{proof}
+Apply the theorem to each pair, with $D$ equal to the audited regret, which is not negative. For the second claim let $R\le R'+\beta$ link regret and audited regret, and note $R'\le R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shifts}\,(a) to (c)]
+The allowed blends form a polytope. Add $r$ linear equations. At a vertex of the smaller polytope at most $r+1$ groups are free, because the other coordinates and the $r+1$ equations, with the one for the total, must determine the point. A convex function on the polytope is at $w$ at most as large as at some vertex.
+
+(a) Without limits this is a theorem of \cite{theory}, and its proof uses vertices only through the number of positive weights. Here the number of free groups takes that place. The tilt of Lemma~\ref{lem:tilt} maps polytopes to polytopes and faces to faces, and ``$v_g$ is at a limit'' says that $v$ lies on a face, so the number of free groups does not change.
+
+(b) Let $y=v-w$ for allowed $v$. Then $\abs{y_g}\le\omega_g:=h_g-\ell_g$ and $\sum_gy_g=0$. Let $\Phi(s)=\sum_g\omega_gF_g(s)$, where $F_g$ belongs to score B. It increases from $\Phi(0^-)=0$ to $\Phi(1)=W$. Put $c=\frac W{k-1}$ and take the levels $(\vartheta+j)c$ with $0\le j\le k-2$ and $\vartheta\in(0,1)$. At each of them ask that the change $\sum_gy_gF_g$ vanishes where $\Phi$ reaches the level, with an atom divided in the same proportion for all groups. These are $k-1$ equations. The changes $\sum_g(\omega_g\pm y_g)F_g$ of the mass are nonnegative. So between two neighbouring levels, or a level and an end, the function $F_v-F_w=\sum_gy_gF_g$ is at most the distance of $\Phi$ from the nearer of the two in absolute value. For uniform $\vartheta$ the mean square of the distance to the lattice $(\vartheta+\mathbb Z)c$ is $\frac{c^2}{12}$, and the ends only help. So for some $\vartheta$ the equations imply
+\[
+\nrm{F_v-F_w}^2\le C:=\frac{W^2}{12(k-1)^2} .
+\]
+Put $q_v=1-p_v$ and let $H_v$ be the distribution function of A. By \eqref{eq:id}, $2p_vq_v\Delta(v)=\int H_v^2-\int F_v^2$. Therefore
+\[
+G(v)=2p_vq_v\big(\Delta(v)-D\big)+\nrm{F_v-F_w}^2
+\]
+is a linear function plus $\int H_v^2+2Dq_v^2$, which is convex, because $\int H_v\,\mathrm dt=q_v$ gives $\int H_v^2+2Dq_v^2=\nrm{H_v-q_v}^2+(1+2D)q_v^2$ and $D\ge-\frac12$. Take an allowed $v$ with at most $k$ free groups that satisfies the equations and has $G(v)\ge G(w)$. Since $2p_vq_v(\Delta(v)-D)\le0$, this gives $2p_wq_w(\Delta(w)-D)=G(w)\le C$.
+
+(c) Start from $w$ and proceed in rounds. If $M\ge3$ groups are free, let $\mu$ be the sum of their laws under B and cut $[0,1]$ where $\mu$ reaches the multiples of $4$. Keep $\sum_gv_gF_g$ at the cuts, the total, the prevalence and all weights that are not free. These are at most $\frac M4+2$ equations besides the fixed weights. On a cell the changes, which are at most $\eta$ each, add up to at most $4\eta$, so the distribution function of B moves by at most $4\eta$. As in (b) there is a vertex $v$ with $2p_wq_w\Delta(v)\ge2p_wq_w\Delta(\text{start})-16\eta^2$, and at most $\frac M4+2$ groups are free. After at most $\log_2N$ rounds two are left.
+
+\end{proof}
+The proof of (d) is in Appendix~\ref{app:lower}.
+
+\subsection{A distance in place of limits}
+Sometimes one knows how far the population may move but not which groups will move. Let $w$ be today's blend and allow all blends $v$ with $\sum_g\abs{v_g-w_g}\le\tau$. A group is \emph{partly changed} if its weight is neither $w_g$ nor $0$.
+
+\begin{proposition}[Distance]\label{prop:dist}
+Let both scores be calibrated in every group, let $k\ge2$ be even and $D\ge-\frac12$. If $\Delta(u)\le D$ for every blend $u$ within the distance $\tau$ in which at most $k$ groups are partly changed, then for every blend $v$ within the distance $\tau$ and with $0<p_v<1$
+\[
+\Delta(v)\ \le\ D+\frac{2\tau^2}{k^2\,p_v(1-p_v)} .
+\]
+\end{proposition}
+\begin{proof}
+Put $k=2(m+1)$, $y^+=\max(v-w,0)$ and $y^-=\max(w-v,0)$. Both have the same sum $\sigma\le\frac\tau2$. Consider all pairs $(a,b)$ with $a_g\ge0$, $0\le b_g\le w_g$ and sums $\sigma$. The blend $w+a-b$ is within the distance $2\sigma\le\tau$. Let $\sum_gy^+_gF_g$ and $\sum_gy^-_gF_g$ reach the levels $\frac{j\sigma}{m+1}$, $1\le j\le m$, and ask that $\sum_ga_gF_g$ and $\sum_gb_gF_g$ have the same values at the respective places, with an atom divided in the same proportion for all groups. These are $2m$ equations, and with the two sums $2m+2=k$. Between two neighbouring places the old and the new function are increasing with the same values at the ends, so they differ by at most $\frac\sigma{m+1}$. Hence every such blend $u$ has $\abs{F_u-F_v}\le\frac{2\sigma}{m+1}\le\frac{2\tau}k$ and $\nrm{F_u-F_v}^2\le\frac{4\tau^2}{k^2}$. The function $2p_uq_u(\Delta(u)-D)+\nrm{F_u-F_v}^2$ is convex, as in the proof of (b). So it is at some vertex at least as large as at $v$. At a vertex at most $k$ of the numbers $a_g,b_g$ are strictly between their limits, where $a_g$ has only the limit $0$. A group with $a_g=0$ and $b_g\in\{0,w_g\}$ is not partly changed, and neither is any group outside these $k$. At the vertex $\Delta\le D$, so $2p_vq_v(\Delta(v)-D)\le\frac{4\tau^2}{k^2}$.
+\end{proof}
+The order $\tau^2/k^2$ is the one of Theorem~\ref{thm:shifts}. We did not look for the best constant.
+
+\subsection{How many people must be labelled}
+\begin{proposition}[Labels]\label{prop:labels}
+Let $n$ labelled people be drawn independently from each of $K$ groups, with any two scores, let $\mathcal N(v)=p_v(1-p_v)\Delta(v)$ and let $\hat{\mathcal N}$ be its plug-in version. With probability at least $1-\delta$, all pairs of allowed blends $v,w$ satisfy at once
+\[
+\big|(\hat{\mathcal N}-\mathcal N)(v)-(\hat{\mathcal N}-\mathcal N)(w)\big|\ \le\ \frac92\,W\sqrt{\frac{\log(4K^2/\delta)}n}\,.
+\]
+\end{proposition}
+\begin{proof}
+Let $U_{gh}$ be the probability that a random person of $g$ is positive, one of $h$ is negative and B ranks them correctly, with ties counted one half, minus the same for A, and let $V_{gh}$ be its sample version. By McDiarmid's inequality and a union bound over the $K^2$ pairs, with probability at least $1-\delta$ all errors $e_{gh}=V_{gh}-U_{gh}$ are at most $\frac94r$ with $r=\sqrt{\log(4K^2/\delta)/n}$. The error of $\hat{\mathcal N}(v)$ is $\sum v_gv_he_{gh}$, and this form may be made symmetric. So the difference is $\sum_{g,h}(v_g-w_g)(v_h+w_h)\frac{e_{gh}+e_{hg}}2$, which is at most $W\cdot2\cdot\frac94r$.
+\end{proof}
+Suppose a win is certified on today's population, by whatever method and with as many people as one likes. Then the certificate extends to all allowed populations at a price proportional to $W$. No calibration is needed for this. The bound is meant for planning. With $n=10^4$, $K=50$, $\delta=0.05$ and $W=0.83$ it is $0.13$, far above the differences that matter, so for a given study the audit of the next section says more.
+
+\section{An audit for given data}\label{sec:audit}
+
+Now the scores are arbitrary. Let $U_{gh}$ be the share of pairs, a person of $g$ who is positive and one of $h$ who is negative, that B ranks correctly, minus the same for A, scaled so that all pairs of people count. Ties count one half. With $P_{gh}=p_g(1-p_h)$ and both matrices made symmetric, $\Delta(v)=v^\top Uv/v^\top Pv$ exactly.
+
+\emph{A bad blend.} From many starting blends, move weight between two groups at a time so that $v^\top(U-tP)v$ increases, where $t$ is the value reached so far. Every value is attained by an allowed blend, so it is a lower bound for the worst case.
+
+\emph{A bound for all blends.} Let $t$ be the best value found and $M=U-tP$.
+
+\begin{proposition}[Certificate]\label{prop:cert}
+Let $R_g=h_g-\ell_g>0$ and let $Q$ be the projection onto the vectors orthogonal to $R$. Let $\lambda\ge0$ be at least the largest eigenvalue of $Q\,(M_{gh}R_gR_h)_{gh}\,Q$, and put $d_g=\lambda/R_g^2$. For every allowed $v$ and $b$
+\[
+v^\top Mv\ \le\ c(v)\ \le\ c(b)+\max_{u\text{ allowed}}\nabla c(b)^\top(u-b),\qquad c(v)=v^\top\big(M-\operatorname{diag}d\big)v+\sum_gd_g\big((\ell_g+h_g)v_g-\ell_gh_g\big).
+\]
+If $m$ is the right side, then $\Delta(v)\le t+\max(m,0)/\min p_u(1-p_u)$, where the minimum is over allowed $u$.
+\end{proposition}
+\begin{proof}
+Between the limits $(v_g-\ell_g)(h_g-v_g)\ge0$, so $v_g^2\le(\ell_g+h_g)v_g-\ell_gh_g$. This is the first inequality. The difference $y$ of two allowed blends has sum $0$. Put $y_g=R_gz_g$. Then $z$ is orthogonal to $R$, and $y^\top(M-\operatorname{diag}d)y=z^\top Q(M_{gh}R_gR_h)Qz-\lambda\abs z^2\le0$. So $c$ is concave on the allowed blends and lies below its tangent at $b$. Finally $\Delta(v)-t=v^\top Mv/v^\top Pv$ and $v^\top Pv=p_v(1-p_v)$.
+\end{proof}
+The maximum of a linear function over the allowed blends is found by filling the weights in the order of its coefficients. The point $b$ is moved to the maximum of $c$, where the bound is best. Groups that cannot move are left out of $R$. The minimum of $p_u(1-p_u)$ is at an allowed blend with the largest or the least outcome rate, since the function is concave.
+
+\emph{Checks.} On $1000$ random problems with $3$ to $7$ groups the best blend agreed with the exact maximum over all faces of the polytope, and the win with a direct count over all pairs of people. On $2000$ random forms the bound was never below the exact maximum. Five planted errors, such as halved multipliers or exchanged outcomes, were all noticed.
+
+\section{A locked test in three fields}\label{sec:test}
+
+\subsection{Design}
+The three data sets are public and need no agreement.
+\begin{itemize}
+\item \emph{Loans.} Loans of the 7(a) programme of the US Small Business Administration \cite{sba}. The outcome is that the loan is written off. Loans that are cancelled or still open have no outcome and are left out. Groups are the states of the projects, or the lenders. Early years are the fiscal years 2000 to 2009, later years 2010 to 2014.
+\item \emph{Roads, GB.} People hurt in road accidents that were reported to the police in Great Britain \cite{dft}. The outcome is a severe or fatal injury. Groups are police forces. Early years are 2021 and 2022, later years 2023 and 2024.
+\item \emph{Roads, US.} People involved in fatal crashes in the United States \cite{nhtsa}. The outcome is that the person dies. Groups are states. Early years are 2018, 2019, 2021 and 2022, later years 2023 and 2024.
+\end{itemize}
+Eight models are fitted in each field on the early years: logistic regression and gradient boosting, each with all variables and with three, naive Bayes, two trees and a random forest. They are fitted on $60\%$ and calibrated on $40\%$ of at most $250{,}000$ early records. Each model is used in a \emph{global} version, calibrated for the whole field, and a \emph{local} one, calibrated again inside each group. This makes eight parts, each with $28$ pairs of models. A group is used if it has at least $200$ outcomes of each kind in the later years. The records are treated as a complete population. So there are no sampling errors in the statements, and none are claimed.
+
+Every group may change its weight by a factor of up to $1.5$. We say that the order of two models \emph{changes} if the model that is ahead today loses by more than $10^{-6}$ on some allowed blend, and that it is \emph{certified} if the bound of Proposition~\ref{prop:cert} excludes this.
+
+The code was written and rehearsed on the early years alone. Then the code, the plan and $52$ predictions were locked with an outside time stamp, at 10:48 GMT on 24 December 2026, before any later year was downloaded. This is a time stamp and not an entry in a public registry. The rehearsal is not evidence, because the predictions were chosen with its results in view. Each field was run once. A second program, which shares no code with the first, computed all $64$ AUROC values and $896$ wins on stored blends again from the stored scores. The largest difference was $2\times10^{-13}$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Field & Calibration & Groups & Records & AUROC of the models & Calibration error\\
+\midrule
+Roads, GB & global & 43 & 260{,}878 & 0.599--0.713 & 0.043\\
+Roads, GB & local & 43 & 260{,}878 & 0.627--0.724 & 0.028\\
+Roads, US & global & 45 & 176{,}521 & 0.736--0.912 & 0.030\\
+Roads, US & local & 45 & 176{,}521 & 0.740--0.912 & 0.026\\
+Loans, states & global & 23 & 162{,}790 & 0.520--0.556 & 0.167\\
+Loans, states & local & 23 & 162{,}790 & 0.532--0.565 & 0.170\\
+Loans, lenders & global & 11 & 82{,}422 & 0.548--0.583 & 0.162\\
+Loans, lenders & local & 11 & 82{,}422 & 0.555--0.590 & 0.144\\
+\bottomrule
+\end{tabular}
+\caption{The eight parts in the later years. The calibration error is the mean over models and groups, with ten classes of scores.}\label{tab:parts}
+\end{table}
+
+\subsection{Does the order survive a factor of $1.5$?}
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrrlr}
+\toprule
+ & & \multicolumn{3}{c}{Pairs of models, of $28$} & & & & \\
+Field & Calibration & change & certified & open & Movement & Gap & Best today & can lose\\
+\midrule
+Roads, GB & global & 0 & 28 & 0 & 0.0113 & 0.0050 & boosting & 0.0000\\
+Roads, GB & local & 1 & 27 & 0 & 0.0115 & 0.0042 & boosting & 0.0000\\
+Roads, US & global & 1 & 27 & 0 & 0.0065 & 0.0001 & boosting & 0.0000\\
+Roads, US & local & 1 & 27 & 0 & 0.0061 & 0.0001 & boosting & 0.0000\\
+Loans, states & global & 8 & 20 & 0 & 0.0150 & 0.0002 & forest & 0.0028\\
+Loans, states & local & 8 & 20 & 0 & 0.0163 & 0.0023 & logistic-3 & 0.0087\\
+Loans, lenders & global & 11 & 17 & 0 & 0.0174 & 0.0009 & logistic-3 & 0.0111\\
+Loans, lenders & local & 12 & 14 & 2 & 0.0242 & 0.0025 & forest & 0.0076\\
+\bottomrule
+\end{tabular}
+\caption{Weights within a factor of $1.5$. \emph{Movement} is the largest change of an AUROC difference between today and the worst allowed blend found. \emph{Gap} is the largest distance between that blend and the bound for all allowed blends. The last column is the loss of today's best model against its strongest rival on an allowed blend.}\label{tab:near}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=72mm,xmin=0,xmax=0.06,ymin=-0.02,ymax=0.055,xlabel={lead today},ylabel={least lead on an allowed blend},xtick={0,0.01,0.02,0.03,0.04,0.05,0.06},ytick={-0.02,0,0.02,0.04},scaled ticks=false,
+ xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,at={(0.03,0.97)},anchor=north west},legend cell align=left,clip=true]
+\addplot[gray,domain=0:0.06,samples=2,forget plot]{x};\addplot[black,thin,domain=0:0.06,samples=2,forget plot]{0};
+\addplot[only marks,mark=o,mark size=1.5pt,ink] coordinates {(0.0012,0.0004) (0.0017,-0.0010) (0.0022,0.0012) (0.0046,0.0011) (0.0064,0.0047) (0.0081,0.0049) (0.0125,0.0098) (0.0136,0.0108) (0.0177,0.0158) (0.0182,0.0133) (0.0184,0.0164) (0.0184,0.0123) (0.0189,0.0170) (0.0194,0.0174) (0.0204,0.0168) (0.0206,0.0184) (0.0206,0.0187) (0.0211,0.0177) (0.0230,0.0207) (0.0252,0.0225) (0.0257,0.0231) (0.0267,0.0226) (0.0269,0.0240) (0.0284,0.0251) (0.0320,0.0272) (0.0361,0.0283) (0.0366,0.0328) (0.0366,0.0331) (0.0375,0.0309) (0.0388,0.0345) (0.0461,0.0426) (0.0473,0.0436) (0.0500,0.0415) (0.0544,0.0433) (0.0549,0.0519) (0.0571,0.0485) (0.0572,0.0542) (0.0578,0.0494) (0.0642,0.0551) (0.0659,0.0577) (0.0680,0.0587) (0.0704,0.0603) (0.0726,0.0654) (0.0755,0.0642) (0.0767,0.0661) (0.0784,0.0688) (0.0836,0.0752) (0.0848,0.0761) (0.0891,0.0797) (0.0910,0.0833) (0.0932,0.0857) (0.0937,0.0867) (0.0961,0.0862) (0.0973,0.0871) (0.1121,0.1042) (0.1143,0.1065)};
+\addplot[only marks,mark=triangle,mark size=1.8pt,gray!70!black] coordinates {(0.0011,-0.0001) (0.0011,-0.0001) (0.0073,0.0066) (0.0074,0.0067) (0.0108,0.0100) (0.0109,0.0100) (0.0114,0.0100) (0.0116,0.0101) (0.0120,0.0111) (0.0120,0.0112) (0.0154,0.0140) (0.0165,0.0151) (0.0166,0.0152) (0.0176,0.0163) (0.0182,0.0174) (0.0183,0.0175) (0.0193,0.0182) (0.0194,0.0183) (0.0274,0.0260) (0.0285,0.0271) (0.0347,0.0329) (0.0359,0.0342) (0.0570,0.0512) (0.0581,0.0520) (0.0684,0.0625) (0.0687,0.0654) (0.0697,0.0635) (0.0702,0.0669) (0.0842,0.0814) (0.0853,0.0822) (0.0867,0.0839) (0.0879,0.0846) (0.0961,0.0933) (0.0987,0.0957) (0.1035,0.1005) (0.1061,0.1030) (0.1257,0.1201) (0.1284,0.1223) (0.1371,0.1316) (0.1399,0.1339) (0.1411,0.1362) (0.1423,0.1379) (0.1449,0.1395) (0.1460,0.1412) (0.1526,0.1476) (0.1531,0.1485) (0.1537,0.1492) (0.1564,0.1510) (0.1569,0.1518) (0.1576,0.1527) (0.1604,0.1564) (0.1643,0.1598) (0.1645,0.1599) (0.1684,0.1633) (0.1719,0.1677) (0.1758,0.1712)};
+\addplot[only marks,mark=*,mark size=1.4pt,acc] coordinates {(0.0002,-0.0169) (0.0003,-0.0048) (0.0005,-0.0096) (0.0006,-0.0137) (0.0007,-0.0111) (0.0008,-0.0036) (0.0008,-0.0052) (0.0013,-0.0055) (0.0014,-0.0039) (0.0019,-0.0011) (0.0023,-0.0085) (0.0026,-0.0004) (0.0027,-0.0031) (0.0029,-0.0027) (0.0031,-0.0059) (0.0034,-0.0012) (0.0037,-0.0026) (0.0039,-0.0087) (0.0042,0.0008) (0.0044,-0.0077) (0.0050,-0.0051) (0.0056,0.0008) (0.0056,-0.0010) (0.0056,-0.0067) (0.0058,-0.0076) (0.0061,-0.0017) (0.0062,0.0004) (0.0067,-0.0058) (0.0069,0.0012) (0.0073,-0.0041) (0.0075,0.0023) (0.0077,0.0043) (0.0080,-0.0021) (0.0080,-0.0052) (0.0084,0.0009) (0.0087,-0.0014) (0.0088,-0.0002) (0.0089,0.0014) (0.0090,-0.0017) (0.0093,-0.0038) (0.0094,-0.0028) (0.0095,-0.0015) (0.0098,-0.0054) (0.0099,-0.0007) (0.0100,0.0017) (0.0100,0.0020) (0.0102,0.0051) (0.0108,0.0057) (0.0111,0.0024) (0.0114,-0.0003) (0.0116,0.0092) (0.0130,0.0080) (0.0132,-0.0082) (0.0132,0.0072) (0.0138,0.0042) (0.0138,0.0114) (0.0142,0.0114) (0.0145,0.0103) (0.0145,0.0096) (0.0148,0.0046) (0.0149,0.0108) (0.0149,0.0101) (0.0151,0.0074) (0.0152,0.0084) (0.0152,0.0110) (0.0154,0.0009) (0.0155,0.0024) (0.0156,0.0077) (0.0156,0.0064) (0.0159,0.0106) (0.0160,-0.0042) (0.0161,0.0065) (0.0162,0.0095) (0.0164,0.0105) (0.0165,0.0078) (0.0166,0.0100) (0.0171,0.0025) (0.0172,0.0072) (0.0172,0.0112) (0.0178,0.0120) (0.0178,0.0015) (0.0179,0.0124) (0.0179,0.0096) (0.0181,0.0150) (0.0182,0.0068) (0.0184,0.0066) (0.0186,0.0107) (0.0189,0.0059) (0.0194,0.0002) (0.0194,0.0134) (0.0195,0.0141) (0.0199,0.0066) (0.0201,0.0098) (0.0208,0.0157) (0.0212,0.0141) (0.0218,0.0148) (0.0221,0.0182) (0.0244,0.0164) (0.0251,0.0095) (0.0260,0.0159) (0.0266,0.0122) (0.0275,0.0226) (0.0283,0.0240) (0.0292,0.0141) (0.0294,0.0238) (0.0294,0.0124) (0.0314,0.0173) (0.0333,0.0181) (0.0343,0.0292) (0.0350,0.0218) (0.0350,0.0215) (0.0359,0.0313)};
+\legend{Roads{,} GB,Roads{,} US,Loans}
+\end{axis}
+\end{tikzpicture}
+\caption{Every point is a pair of models. Points below zero are orders that change. On the grey line the worst allowed blend would be today's. Pairs with a lead above $0.06$ are not shown, and none of them changes.}\label{fig:lead}
+\end{figure}
+
+Table~\ref{tab:near} and Figure~\ref{fig:lead} show the answer. On the roads the order changes for $3$ of $112$ pairs, and the best model stays the best on every allowed blend. On the loans it changes for $39$ of $112$. There every model that is best today can lose, by $0.003$ to $0.011$ in AUROC. The certificate decides all but two of the $224$ pairs. In no case does the worst blend found have more than two free groups, so nearly all weights sit at a limit. This agrees with the picture of Theorem~\ref{thm:shifts}, but it is an observation: the models are not calibrated well enough in the later years for the theorem to apply (Table~\ref{tab:parts}).
+
+After the fact we looked at the size of the lead. Of the $170$ pairs with a lead of at least $0.01$ today, $3$ can change, and none of the $100$ pairs with a lead of at least $0.02$. The largest lead that can be lost is $0.016$. The factor $1.5$ moves a difference by up to $0.011$ on the roads and $0.024$ on the loans. This is not a rule for other data.
+
+\subsection{Ahead in every group, behind on a blend}
+
+If all blends are allowed, some model is ahead in every single group and still behind on a blend five times in the later years (Table~\ref{tab:rev}). All five are computed in exact fractions by the second program. They are statements about the recorded people. None of these orders changes within the factor $1.5$. So the reversals are real, but in these fields they need populations far from today's.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrl}
+\toprule
+Part & Ahead in every group & Least lead & Behind by & Blend\\
+\midrule
+Roads, GB, global & naive Bayes before boosting-3, $43$ groups & $0.0118$ & $0.0070$ & two forces, $0.43$ and $0.57$\\
+Roads, GB, global & boosting-3 before logistic-3, $43$ groups & $0.0010$ & $0.0007$ & two forces, $0.605$ and $0.395$\\
+Roads, GB, local & boosting-3 before logistic-3, $43$ groups & $0.0008$ & $0.0134$ & two forces, $0.45$ and $0.55$\\
+Loans, states, global & forest before tree-6, $23$ groups & $0.0083$ & $0.0005$ & GA $0.46$, MA $0.54$\\
+Loans, states, local & forest before logistic, $23$ groups & $0.0006$ & $0.0047$ & MD $0.56$, MA $0.33$, NJ $0.11$\\
+\bottomrule
+\end{tabular}
+\caption{Reversals that no single group shows. ``Least lead'' is the smallest lead in a single group.}\label{tab:rev}
+\end{table}
+
+Pairs of groups were nearly enough to find the best win on all blends. A blend of any number of groups beats the best pair by more than $2\times10^{-4}$ in at most $18$ of $448$ ordered comparisons, and by $0.0033$ at most.
+
+\subsection{Predictions}
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{lrrL}
+\toprule
+Part & Predictions & Held & What failed\\
+\midrule
+Roads, GB, global and local & $12$ & $12$ & \\
+Roads, US, global and local & $12$ & $12$ & \\
+Loans, states, global & $6$ & $2$ & $8$ orders change (at most $5$), $20$ certified (at least $21$); best model; its loss\\
+Loans, states, local & $6$ & $3$ & largest win above the best pair $0.0021$ (at most $0.002$); best model; its loss\\
+Loans, lenders, global and local & $12$ & $8$ & best model and its loss, in both parts\\
+Reversals & $4$ & $2$ & none with local calibration among lenders; the named pair\\
+\midrule
+All & $52$ & $39$ & \\
+\bottomrule
+\end{tabularx}
+\caption{The locked predictions. The full list with all values is in \texttt{results/fields\_verdict.txt}.}\label{tab:pred}
+\end{table}
+
+All $13$ failures are on the loans. The most instructive one is that boosting was predicted to be the best model in all eight parts and is the best on the roads only. The loan models were fitted on years before and during the recession and compared on the years after it. Their AUROC is at most $0.59$ there. When all models are weak, leads are small, and small leads change with the mix. The rule fixed in advance was to drop the claim that reversals occur in new years if neither of two predictions held. One held, so the claim stays, in the weak form that it was found in one of the two parts named.
+
+The plan of the project asked for at least $20$ groups per part. In the later years only $11$ lenders have $200$ outcomes of each kind. The two parts were run as locked, and they are the weakest of the eight.
+
+\section{A tool}
+
+The audit is available as a small package that needs only numpy (folder \texttt{package}). It takes a table with one row per person, a list of scores, and a factor or limits for each group. It returns for each pair of models the worst allowed blend found, the bound, and the audit without limits, and for each model the largest loss against any rival. In a separate test on $1000$ random files its wins agreed with direct counting, and no better blend was found in any face of the polytope. A web page does the same calculation in the browser, so the table does not leave the computer. On $40$ random tables it agreed with the package to $10^{-11}$.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The groups themselves are assumed to stay as they are. If the people inside a group change, nothing here applies.
+\item The law needs calibration in every group. On the later years the models are not calibrated in this sense. The audit needs no calibration, and the empirical results rest on the audit alone.
+\item The records are treated as a population. For a sample, the certificates of \cite{survey} apply, and Proposition~\ref{prop:labels} gives the price of the limits.
+\item The comparisons share models and people. Their number is not a number of independent tests.
+\item The factor $1.5$ was chosen in advance and is not derived from how fast these populations move.
+\item Police forces record the severity of injuries with different systems, and loans without an outcome are not a random part of all loans.
+\item The upper constant $\frac16$ in Theorem~\ref{thm:shifts}\,(b) and the lower one $\frac1{13824}$ in (d), both for equal prevalences and relative to $W^2/k^2$, are far apart. We do not know the right one for small $W$.
+\end{itemize}
+
+\appendix
+\section{The lower bound}\label{app:lower}
+\begin{proof}[Proof of Theorem~\ref{thm:shifts}\,(d)]
+\emph{The groups.} Let $n=2k+1$. There are $2n$ groups $g=0,\dots,2n-1$. Put $u_g=1+\frac gn$ and $x_g=1-\frac1{u_g}$ for $g\le n$, and $u_g=3-\frac gn$ and $x_g=\frac1{u_g}$ for $g\ge n$. The same formulas define $x_{2n}=1$. In group $g$, B has mass $q_g=\frac{u_g}2$ at $x_g$ and the rest on $\{0,1\}$ with mean $\frac12$. This is possible because $q_g\max(x_g,1-x_g)=\frac12$. Its centred distribution function is $f^B_g=F_g-\frac12=q_g(\mathbf 1\{s\ge x_g\}-(1-x_g))$. A takes the values $0,\frac12,1$ with probabilities $\frac12-a_g,2a_g,\frac12-a_g$, so $\nrm{f^A_v}=\sum_gv_ga_g$, and \eqref{eq:id} becomes $\frac12\Delta(v)=\nrm{f^A_v}^2-\nrm{f^B_v}^2$. All functions $f^B_v$ are constant on the cells $[x_i,x_{i+1})$, which have length $\frac1{n\,u_iu_{i+1}}\ge\frac1{4n}$, with $u_{2n}=1$. Let $w$ be the equal blend and $b^*=f^B_w$. Its jumps are $\frac{u_g}{4n}$. So on cell $i$ it equals $\frac12-\frac18u_iu_{i+1}$ for $i\ge n$ and the negative of this for $i<n$. The sums telescope and give $\nrm{b^*}^2=\frac1{96}(7-n^{-2})$ and $\ell_g:=\langle f^B_g,b^*\rangle=\frac1{16}(u_g-1)(4-u_g)\in[0,\frac18]$.
+
+\emph{The win.} Take $a_g=a_0+(\ell_g-N)/a_0$ with $N=\nrm{b^*}^2$ and $a_0^2=N+\epsilon$ with $\epsilon=\frac{\delta^2}{6912k^2}$. Then $a_g\ge\epsilon/a_0>0$. Since $\frac7{96}-\frac1{864}\le N\le\frac7{96}$, also $a_g<\frac12$. Write $f^B_v=(1+\alpha)b^*+g$ with $g\perp b^*$. Since $\sum_gv_g\ell_g=\langle f^B_v,b^*\rangle=(1+\alpha)N$, we have $\sum_gv_ga_g=a_0+\alpha N/a_0$ and
+\[
+\tfrac12\Delta(v)=\epsilon-N\Big(1-\frac N{a_0^2}\Big)\alpha^2-\nrm g^2\ \le\ \epsilon-\nrm g^2,\qquad \tfrac12\Delta(w)=\epsilon .
+\]
+It remains to show $\nrm g^2\ge\epsilon$ if $v$ is allowed and at most $k$ groups are free. Let $r_g=2nv_g$. Outside the free groups $r_g=1\pm\delta$. As $\sum_g(r_g-1)=0$, the numbers of groups with $1+\delta$ and with $1-\delta$ differ by at most $k$, so each is at least $n-k=k+1$. For every $\alpha$ one of the two signs has $\abs{r_g-1-\alpha}\ge\delta$. So at least $k$ groups with $x_g>0$ have this property. At $x_g$ the step function $g$ jumps by $\frac{q_g}{2n}(r_g-1-\alpha)$, which is at least $\frac\delta{4n}$ in absolute value. At least $\frac k2$ of these places have no other one of them next to them in the list, and then the pairs of cells on both sides are disjoint. A step function that jumps by $\theta$ between cells of lengths $L,L'$ has squared norm at least $\theta^2\frac{LL'}{L+L'}$ there, and all cells have length at least $\frac1{4n}$. Altogether
+\[
+\nrm g^2\ \ge\ \frac k2\cdot\frac{\delta^2}{16n^2}\cdot\frac1{8n}=\frac{k\,\delta^2}{256\,n^3}\ \ge\ \frac{\delta^2}{6912\,k^2}=\epsilon ,
+\]
+because $n\le3k$.
+\end{proof}
+
+\section{What is machine-checked}
+{\sloppy The following statements are verified in Lean 4 with Mathlib, for scores with finitely many values, with no open step and only the three standard axioms: Lemma~\ref{lem:tilt} (\texttt{Model.tilt\_auroc}); equation \eqref{eq:id} (\texttt{calibration\_identity}); Theorem~\ref{thm:shifts}\,(a) for equal prevalences $\frac12$, and for others with one more free group (\texttt{bounded\_law}, \texttt{bounded\_law\_equal}); (b) (\texttt{small\_shifts}), with the case of one common prevalence (\texttt{small\_shifts\_common}); (c) (\texttt{bounded\_many}); (d) (\texttt{shift\_lower}); Proposition~\ref{prop:labels} (\texttt{sample\_shift}); Corollary~\ref{cor:many} (\texttt{many\_models}); Proposition~\ref{prop:dist} (\texttt{distance\_law}); and Proposition~\ref{prop:cert} (\texttt{capped\_certificate}, \texttt{form\_to\_win}). The rest is proved on paper only.\par}
+
+\section{Files}
+{\raggedright Plan and lock: \texttt{study/prereg\_fields.md}, \texttt{.lock} and its time stamp. Code: \texttt{study/fields.py}, \texttt{study/fields\_verdict.py}. Second program: \texttt{checks/fields\_second.py}. Tests of the audit: \texttt{checks/fields\_near.py}, \texttt{checks/package.py}. Test of Proposition~\ref{prop:dist}: \texttt{checks/shift\_distance.py}. Tables and figure: \texttt{study/shift\_tables.py}. The table \texttt{ledger.md} links the numbers in the text to files and scripts.\par}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{mov} Movahhedrad, Hasani Balyani, Mousavi Davoudi. When Does an AUROC Comparison Survive a Change in Population Mix? \href{https://arxiv.org/abs/2611.19762}{arXiv:2611.19762}, 2026.
+\bibitem{li} Li, Mittal, Namkoong, Xia. Evaluating Model Performance Under Worst-case Subpopulations. \href{https://arxiv.org/abs/2407.01316}{arXiv:2407.01316}.
+\bibitem{ru} Rockafellar, Uryasev. Optimization of Conditional Value-at-Risk. Journal of Risk 2(3), 2000.
+\bibitem{sld} Saerens, Latinne, Decaestecker. Adjusting the Outputs of a Classifier to New a Priori Probabilities: A Simple Procedure. Neural Computation 14(1), 2002.
+\bibitem{theory} Bayrakci. Calibration Buys a Derivative: How Many Groups Must an Audit Blend? Manuscript, 2026.
+\bibitem{survey} Bayrakci. Certificates for Every Blend of a Survey. Manuscript, 2026.
+\bibitem{sba} US Small Business Administration. 7(a) and 504 FOIA data, state of 30 September 2026. \href{https://data.sba.gov/dataset/7a-504-foia}{data.sba.gov}.
+\bibitem{dft} Department for Transport. Road Safety Data, reported casualties of 2021 to 2024. \href{https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data}{data.gov.uk}.
+\bibitem{nhtsa} National Highway Traffic Safety Administration. Fatality Analysis Reporting System, 2018, 2019 and 2021 to 2024. \href{https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip}{File of 2023}.
+\end{thebibliography}
+\end{document}

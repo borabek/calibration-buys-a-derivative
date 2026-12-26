@@ -1,0 +1,8 @@
+regions, seed 0: 4 groups of 181577 to 377468 households, 1.000 of the weight; sample -0.0767, largest floor -0.0756, above 0 in 0; level planned from 2018 -0.0727; certified bound -0.073
+divisions, seed 0: 9 groups of 50961 to 200507 households, 1.000 of the weight; sample -0.0690, largest floor -0.0641, above 0 in 0; level planned from 2018 -0.0533; certified bound -0.054
+large:30000, seed 0: 10 groups of 30931 to 111639 households, 0.536 of the weight; sample -0.0682, largest floor -0.0618, above 0 in 0; level planned from 2018 -0.0379; certified bound -0.041
+large:20000, seed 0: 17 groups of 21052 to 111639 households, 0.701 of the weight; sample -0.0657, largest floor -0.0532, above 0 in 0; level planned from 2018 -0.0220; certified bound -0.022
+large:15000, seed 0: 23 groups of 16048 to 111639 households, 0.810 of the weight; sample -0.0657, largest floor -0.0532, above 0 in 0; level planned from 2018 -0.0114; certified bound -0.006
+large:10000, seed 0: 30 groups of 10883 to 111639 households, 0.896 of the weight; sample -0.0637, largest floor -0.0411, above 0 in 0; no certificate
+large:5000, seed 0: 39 groups of 5130 to 111639 households, 0.963 of the weight; sample -0.0631, largest floor -0.0155, above 0 in 0; no constants
+states, seed 0: 51 groups of 1964 to 111639 households, 1.000 of the weight; sample -0.0618, largest floor 0.0287, above 0 in 4; no constants

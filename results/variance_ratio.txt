@@ -1,0 +1,63 @@
+224 comparisons, r from 0.53 to 1.89, median 1.00
+rank correlation of r with the share of triples where three beat two: -0.63, where two beat one: -0.73
+  r in [0.5, 0.8):  28 comparisons, two beat one in  41.6% of the triples, three beat two in  0.88% (max 3.5%)
+  r in [0.8, 1):  84 comparisons, two beat one in  27.9% of the triples, three beat two in  0.70% (max 7.4%)
+  r in [1, 1.25):  84 comparisons, two beat one in   7.3% of the triples, three beat two in  0.06% (max 0.6%)
+  r in [1.25, 2):  28 comparisons, two beat one in   6.9% of the triples, three beat two in  0.05% (max 0.3%)
+effective number of directions between the groups: one model 0.95 (from 0.59 to 1.03), difference of two models 0.59
+  50000 global: one model 0.96
+  50000 local: one model 0.99
+  200000 global: one model 0.89
+  200000 local: one model 0.91
+the direction of the outcome rate taken out: r (smallest, largest), effective directions of B (median, smallest, largest), negative against positive part, rank correlations with the triples
+50000 global r 0.66 1.51 dirs 2.08 1.77 3.09 neg share 2.77 corr r-three 0.6 r-two 0.63
+    0.5 0.8 9 three 0.0001 two 0.056
+    0.8 1.25 38 three 0.0012 two 0.259
+    1.25 2 9 three 0.0027 two 0.558
+50000 local r -1.83 1.41 dirs 3.15 2.83 12.44 neg share 1.53 corr r-three 0.29 r-two 0.29
+    0.5 0.8 2 three 0.0031 two 0.156
+    0.8 1.25 22 three 0.0009 two 0.094
+    1.25 2 2 three 0.0008 two 0.107
+200000 global r 0.01 167.79 dirs 2.87 1.74 3.72 neg share 1.6 corr r-three 0.62 r-two 0.52
+    0 0.5 17 three 0.0002 two 0.054
+    0.5 0.8 6 three 0.0007 two 0.105
+    0.8 1.25 10 three 0.0007 two 0.151
+    1.25 2 6 three 0.0009 two 0.144
+    2 99 14 three 0.0013 two 0.157
+200000 local r -2.3 2.28 dirs 5.28 3.78 9.03 neg share 1.4 corr r-three 0.2 r-two 0.24
+    0 0.5 2 three 0.0012 two 0.104
+    0.5 0.8 12 three 0.0034 two 0.196
+    0.8 1.25 14 three 0.0034 two 0.177
+    1.25 2 12 three 0.0044 two 0.228
+    2 99 2 three 0.0057 two 0.213
+random model: 51 groups, independent Gaussian fields in m directions (equal weights; m = 1.5 is two directions with weights 0.789 and 0.211), mean over 40 draws
+  m =   1, r = 0.25: two beat one  54.3%, three beat two  0.00%, groups in the best blend: median 2, largest 3
+  m =   1, r = 0.50: two beat one  44.5%, three beat two  0.00%, groups in the best blend: median 1, largest 2
+  m =   1, r = 0.80: two beat one  35.7%, three beat two  0.00%, groups in the best blend: median 1, largest 2
+  m =   1, r = 1.00: two beat one  32.9%, three beat two  0.00%, groups in the best blend: median 2, largest 3
+  m =   1, r = 1.25: two beat one  29.4%, three beat two  0.00%, groups in the best blend: median 1, largest 2
+  m =   1, r = 2.00: two beat one  22.1%, three beat two  0.00%, groups in the best blend: median 1, largest 3
+  m = 1.5, r = 0.25: two beat one  63.7%, three beat two  7.72%, groups in the best blend: median 2, largest 4
+  m = 1.5, r = 0.50: two beat one  49.9%, three beat two  4.15%, groups in the best blend: median 2, largest 3
+  m = 1.5, r = 0.80: two beat one  38.2%, three beat two  2.42%, groups in the best blend: median 2, largest 3
+  m = 1.5, r = 1.00: two beat one  33.6%, three beat two  1.78%, groups in the best blend: median 1, largest 3
+  m = 1.5, r = 1.25: two beat one  30.1%, three beat two  1.35%, groups in the best blend: median 1, largest 2
+  m = 1.5, r = 2.00: two beat one  19.1%, three beat two  0.53%, groups in the best blend: median 1, largest 2
+  m =   2, r = 0.25: two beat one  65.6%, three beat two  9.11%, groups in the best blend: median 2, largest 3
+  m =   2, r = 0.50: two beat one  50.1%, three beat two  5.04%, groups in the best blend: median 2, largest 3
+  m =   2, r = 0.80: two beat one  38.6%, three beat two  3.04%, groups in the best blend: median 2, largest 3
+  m =   2, r = 1.00: two beat one  34.1%, three beat two  2.57%, groups in the best blend: median 1, largest 3
+  m =   2, r = 1.25: two beat one  27.4%, three beat two  1.57%, groups in the best blend: median 1, largest 3
+  m =   2, r = 2.00: two beat one  18.1%, three beat two  0.81%, groups in the best blend: median 1, largest 3
+  m =   5, r = 0.25: two beat one  85.0%, three beat two 31.27%, groups in the best blend: median 3, largest 5
+  m =   5, r = 0.50: two beat one  63.9%, three beat two 14.21%, groups in the best blend: median 2, largest 4
+  m =   5, r = 0.80: two beat one  42.6%, three beat two  6.04%, groups in the best blend: median 1, largest 3
+  m =   5, r = 1.00: two beat one  33.5%, three beat two  3.56%, groups in the best blend: median 1, largest 2
+  m =   5, r = 1.25: two beat one  25.1%, three beat two  1.92%, groups in the best blend: median 1, largest 2
+  m =   5, r = 2.00: two beat one  11.3%, three beat two  0.44%, groups in the best blend: median 1, largest 2
+  m =  20, r = 0.25: two beat one  98.9%, three beat two 83.35%, groups in the best blend: median 6, largest 9
+  m =  20, r = 0.50: two beat one  86.6%, three beat two 43.61%, groups in the best blend: median 3, largest 6
+  m =  20, r = 0.80: two beat one  54.9%, three beat two 11.47%, groups in the best blend: median 2, largest 4
+  m =  20, r = 1.00: two beat one  32.6%, three beat two  3.73%, groups in the best blend: median 1, largest 3
+  m =  20, r = 1.25: two beat one  18.0%, three beat two  1.03%, groups in the best blend: median 1, largest 2
+  m =  20, r = 2.00: two beat one   2.0%, three beat two  0.02%, groups in the best blend: median 1, largest 1

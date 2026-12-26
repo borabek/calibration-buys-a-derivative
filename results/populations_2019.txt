@@ -1,0 +1,16 @@
+P occupation  A=boost:3|global B=boost:age-hours|local on everybody : A ahead in 23/23, from 0.0148 (z 7.6); blend 0.8392 against 0.8471, B wins by +0.0079 (z 24.6; errors 0.00032, 0.00030); corrected p 3.2e-14; mean error in a group at most 0.244
+P age  A=logit:occ-hours|global B=logit:occ-edu|local on everybody : A ahead in 10/10, from 0.0112 (z 16.0); blend 0.8416 against 0.8556, B wins by +0.0140 (z 49.2; errors 0.00028, 0.00024); corrected p 3.3e-57; mean error in a group at most 0.172
+P age  A=boost:occ-hours|global B=boost:occ-sex|local on everybody : A ahead in 10/10, from 0.0208 (z 17.3); blend 0.8365 against 0.8442, B wins by +0.0076 (z 24.3; errors 0.00031, 0.00026); corrected p 9.5e-67; mean error in a group at most 0.193
+P hours  A=boost:age-edu|global B=logit:edu-hours|local on everybody : A ahead in 8/8, from 0.0456 (z 31.3); blend 0.7868 against 0.7993, B wins by +0.0125 (z 29.4; errors 0.00043, 0.00039); corrected p 4.8e-190; mean error in a group at most 0.209
+P marital  A=boost:edu-hours|global B=logit:edu-hours|local on everybody : A ahead in 5/5, from 0.0086 (z 6.1); blend 0.8018 against 0.8144, B wins by +0.0125 (z 45.6; errors 0.00026, 0.00027); corrected p 7.2e-10; mean error in a group at most 0.112
+P: 5 of 5 significant, needs 4 -> HOLDS
+S state  A=logit:3+mar|global B=logit:edu-hours|local on [11, 46] [0.464, 0.536]: A ahead in 51/51, from 0.0192 (z 3.8); blend 0.8038 against 0.8125, B wins by +0.0086 (z 1.7; errors 0.00519, 0.00520); corrected p 0.097; mean error in a group at most 0.178
+S state  A=logit:3+mar|global B=boost:age-edu|local on [11, 46] [0.464, 0.536]: A ahead in 51/51, from 0.0217 (z 3.4); blend 0.8038 against 0.8111, B wins by +0.0073 (z 1.2; errors 0.00594, 0.00513); corrected p 0.11; mean error in a group at most 0.178
+S: 0 of 2 significant, needs 1 -> FAILS
+C employer boost:3 A=(0.1, 0.9) B=(0.8, 0.9) on [4, 7] [0.53, 0.47]: A ahead in 7/7, from 0.0204 (z 11.5); blend 0.6140 against 0.6050, B wins by -0.0089 (z -6.6; errors 0.00129, 0.00136); corrected p 1; mean error in a group at most 0.000
+C employer boost:3 A=(0.6, 0.7, 0.8) B=(0.05, 0.8) on [2, 6] [0.579, 0.421]: A ahead in 6/7, from -0.0185 (z -9.5); blend 0.6626 against 0.6806, B wins by +0.0180 (z 16.7; errors 0.00108, 0.00100); corrected p 1; mean error in a group at most 0.000
+C age logit:all A=(0.05, 0.3, 0.8) B=(0.2, 0.3, 0.4) on [1, 9] [0.63, 0.37]: A ahead in 10/10, from 0.0053 (z 5.7); blend 0.8151 against 0.8191, B wins by +0.0040 (z 8.5; errors 0.00047, 0.00041); corrected p 2.4e-08; mean error in a group at most 0.000
+C age logit:all A=(0.05, 0.4) B=(0.2, 0.3) on [1, 6] [0.545, 0.455]: A ahead in 10/10, from 0.0048 (z 6.5); blend 0.8221 against 0.8245, B wins by +0.0024 (z 3.3; errors 0.00074, 0.00069); corrected p 0.0015; mean error in a group at most 0.000
+C age logit:all A=(0.05, 0.1, 0.7) B=(0.3,) on [1, 3] [0.519, 0.481]: A ahead in 10/10, from 0.0047 (z 3.7); blend 0.7987 against 0.8042, B wins by +0.0055 (z 6.4; errors 0.00086, 0.00063); corrected p 0.00052; mean error in a group at most 0.000
+C: 3 of 5 significant, needs 3 -> HOLDS
+15s

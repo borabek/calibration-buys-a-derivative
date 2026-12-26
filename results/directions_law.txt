@@ -1,0 +1,14 @@
+r=0.25 lam= 1: n=100:  2.0 groups, win times lam 0.55 (12 of 12) | n=400:  2.0 groups, win times lam 0.54 (12 of 12) | n=1600:  2.0 groups, win times lam 0.60 (12 of 12)
+r=0.25 lam= 2: n=100:  2.0 groups, win times lam 0.53 (12 of 12) | n=400:  2.0 groups, win times lam 0.60 (12 of 12) | n=1600:  2.0 groups, win times lam 0.69 (12 of 12)
+r=0.25 lam= 4: n=100:  4.0 groups, win times lam 0.54 (12 of 12) | n=400:  3.5 groups, win times lam 0.59 (12 of 12) | n=1600:  4.0 groups, win times lam 0.62 (12 of 12)
+r=0.25 lam= 8: n=100:  6.0 groups, win times lam 0.52 (12 of 12) | n=400:  6.0 groups, win times lam 0.59 (12 of 12) | n=1600:  6.0 groups, win times lam 0.62 (12 of 12)
+r=0.25 lam=16: n=100: 10.5 groups, win times lam 0.39 (12 of 12) | n=400: 11.0 groups, win times lam 0.50 (12 of 12) | n=1600: 12.0 groups, win times lam 0.58 (12 of 12)
+r=0.5 lam= 1: n=100:  1.0 groups, win times lam 1.24 (12 of 12) | n=400:  1.0 groups, win times lam 1.22 (12 of 12) | n=1600:  1.0 groups, win times lam 1.36 (12 of 12)
+r=0.5 lam= 2: n=100:  1.5 groups, win times lam 1.31 (12 of 12) | n=400:  1.5 groups, win times lam 1.46 (12 of 12) | n=1600:  1.0 groups, win times lam 1.68 (12 of 12)
+r=0.5 lam= 4: n=100:  2.0 groups, win times lam 1.52 (12 of 12) | n=400:  2.0 groups, win times lam 1.63 (12 of 12) | n=1600:  2.0 groups, win times lam 1.61 (12 of 12)
+r=0.5 lam= 8: n=100:  2.0 groups, win times lam 1.75 (12 of 12) | n=400:  2.0 groups, win times lam 1.76 (12 of 12) | n=1600:  2.0 groups, win times lam 1.91 (12 of 12)
+r=0.5 lam=16: n=100:  4.0 groups, win times lam 1.72 (12 of 12) | n=400:  4.0 groups, win times lam 1.73 (12 of 12) | n=1600:  4.0 groups, win times lam 1.91 (12 of 12)
+50000 global: effective directions of the concave part, median 2.4, from 1.2 to 5.6; similarity of the two scores, median 0.99, least 0.84, after relabelling at most 0.22
+50000 local : effective directions of the concave part, median 9.1, from 2.1 to 15.0; similarity of the two scores, median 1.00, least 1.00, after relabelling at most 0.22
+200000 global: effective directions of the concave part, median 3.7, from 1.6 to 6.0; similarity of the two scores, median 0.97, least 0.68, after relabelling at most 0.12
+200000 local : effective directions of the concave part, median 7.5, from 4.0 to 10.6; similarity of the two scores, median 0.95, least 0.89, after relabelling at most 0.11

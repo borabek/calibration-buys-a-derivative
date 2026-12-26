@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "Calibration Buys a Derivative: How Many Groups Must an Audit Blend?"
+type: software
+authors:
+  - given-names: Bora Ilban
+    family-names: Bayrakci
+date-released: 2026-12-26
+license: Apache-2.0

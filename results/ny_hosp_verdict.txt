@@ -1,0 +1,44 @@
+ 1 HOLDS  ny hospital global: a win more than 0.0002 above the best pair in at most 5 of 56: 2
+ 2 HOLDS  ny hospital global: no win more than 0.002 above the best pair: 0.000379
+ 3 HOLDS  ny hospital global: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 3
+ 4 HOLDS  ny hospital global: factor 1.5 is certified harmless for at least 19 of 28: 24
+ 5 HOLDS  ny hospital global: the best model today is forest or boosting: boosting
+ 6 HOLDS  ny hospital global: the best model today loses at most 0.002 within the factor 1.5: 0.000000
+ 7 HOLDS  ny hospital local: a win more than 0.0002 above the best pair in at most 40 of 56: 12
+ 8 HOLDS  ny hospital local: no win more than 0.004 above the best pair: 0.001211
+ 9 HOLDS  ny hospital local: factor 1.5 changes the order of 2 to 10 of 28 pairs of models: 2
+10 HOLDS  ny hospital local: factor 1.5 is certified harmless for at least 18 of 28: 24
+11 HOLDS  ny hospital local: the best model today is forest or boosting: boosting
+12 HOLDS  ny hospital local: the best model today loses at most 0.003 within the factor 1.5: 0.000000
+13 HOLDS  ny area global: a win more than 0.0002 above the best pair in at most 2 of 56: 0
+14 HOLDS  ny area global: no win more than 0.0005 above the best pair: 0.000020
+15 HOLDS  ny area global: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 2
+16 HOLDS  ny area global: factor 1.5 is certified harmless for at least 20 of 28: 26
+17 HOLDS  ny area global: the best model today is forest or boosting: boosting
+18 HOLDS  ny area global: the best model today loses at most 0.002 within the factor 1.5: 0.000000
+19 HOLDS  ny area local: a win more than 0.0002 above the best pair in at most 20 of 56: 6
+20 HOLDS  ny area local: no win more than 0.005 above the best pair: 0.001967
+21 HOLDS  ny area local: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 1
+22 HOLDS  ny area local: factor 1.5 is certified harmless for at least 20 of 28: 27
+23 HOLDS  ny area local: the best model today is forest or boosting: boosting
+24 HOLDS  ny area local: the best model today loses at most 0.002 within the factor 1.5: 0.000000
+25 HOLDS  ny mdc global: a win more than 0.0002 above the best pair in at most 12 of 56: 1
+26 HOLDS  ny mdc global: no win more than 0.004 above the best pair: 0.000828
+27 HOLDS  ny mdc global: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 3
+28 HOLDS  ny mdc global: factor 1.5 is certified harmless for at least 20 of 28: 25
+29 HOLDS  ny mdc global: the best model today is forest or boosting: boosting
+30 HOLDS  ny mdc global: the best model today loses at most 0.003 within the factor 1.5: 0.000000
+31 HOLDS  ny mdc local: a win more than 0.0002 above the best pair in at most 16 of 56: 14
+32 FAILS  ny mdc local: no win more than 0.005 above the best pair: 0.006573
+33 HOLDS  ny mdc local: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 3
+34 HOLDS  ny mdc local: factor 1.5 is certified harmless for at least 20 of 28: 25
+35 HOLDS  ny mdc local: the best model today is forest or boosting: boosting
+36 HOLDS  ny mdc local: the best model today loses at most 0.002 within the factor 1.5: 0.000000
+37 FAILS  hospitals, local calibration: at least 5 pairs of models in which one is ahead in every hospital and behind on a blend: 2
+38 FAILS  hospitals, calibration for the whole state: at least 1 such pair: 0
+39 HOLDS  hospitals, local calibration: boosting is ahead of logistic-3 in every hospital and behind on a blend: ['boosting > logistic-3', 'logistic > logistic-3']
+40 FAILS  service areas, both versions: no such pair: 1
+41 HOLDS  every part: the certified bound is within 0.03 of the best blend found: 0.016151
+42 FAILS  the safest model within the factor 1.5 is forest in at least 4 of the 6 parts: 0
+37 of 42 predictions hold
+claim of reversals between hospitals on new years: dropped

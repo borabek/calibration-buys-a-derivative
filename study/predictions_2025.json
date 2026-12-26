@@ -1,0 +1,158 @@
+[
+ {
+  "kind": "main",
+  "metric": "auroc",
+  "sets": "regions",
+  "at_most": -0.075
+ },
+ {
+  "kind": "main",
+  "metric": "auroc",
+  "sets": "divisions",
+  "at_most": -0.059
+ },
+ {
+  "kind": "main",
+  "metric": "auroc",
+  "sets": "large:20000",
+  "at_most": -0.045
+ },
+ {
+  "kind": "main",
+  "metric": "auroc",
+  "sets": "large:10000",
+  "at_most": -0.031
+ },
+ {
+  "kind": "main",
+  "metric": "ap",
+  "sets": "regions",
+  "at_most": -0.085
+ },
+ {
+  "kind": "main",
+  "metric": "ap",
+  "sets": "divisions",
+  "at_most": -0.05
+ },
+ {
+  "kind": "main",
+  "metric": "ap",
+  "sets": "large:30000",
+  "at_most": -0.052
+ },
+ {
+  "kind": "main",
+  "metric": "ap",
+  "sets": "large:20000",
+  "at_most": -0.001
+ },
+ {
+  "kind": "bunch",
+  "metric": "auroc",
+  "sets": "regions",
+  "at_most": -0.045
+ },
+ {
+  "kind": "bunch",
+  "metric": "auroc",
+  "sets": "divisions",
+  "at_most": -0.038
+ },
+ {
+  "kind": "bunch",
+  "metric": "auroc",
+  "sets": "large:20000",
+  "at_most": -0.028
+ },
+ {
+  "kind": "bunch",
+  "metric": "ap",
+  "sets": "regions",
+  "at_most": -0.055
+ },
+ {
+  "kind": "bunch",
+  "metric": "ap",
+  "sets": "divisions",
+  "at_most": -0.04
+ },
+ {
+  "kind": "weight",
+  "metric": "auroc",
+  "sets": "regions",
+  "at_most": -0.034
+ },
+ {
+  "kind": "weight",
+  "metric": "auroc",
+  "sets": "divisions",
+  "at_most": -0.019
+ },
+ {
+  "kind": "weight",
+  "metric": "auroc",
+  "sets": "large:20000",
+  "at_most": -0.028
+ },
+ {
+  "kind": "weight",
+  "metric": "auroc",
+  "sets": "large:10000",
+  "at_most": -0.026
+ },
+ {
+  "kind": "weight",
+  "metric": "ap",
+  "sets": "regions",
+  "at_most": -0.003
+ },
+ {
+  "kind": "weight",
+  "metric": "ap",
+  "sets": "divisions",
+  "at_most": -0.036
+ },
+ {
+  "kind": "cap",
+  "metric": "auroc",
+  "sets": "regions",
+  "at_most": -0.074
+ },
+ {
+  "kind": "cap",
+  "metric": "auroc",
+  "sets": "divisions",
+  "at_most": -0.05
+ },
+ {
+  "kind": "cap",
+  "metric": "auroc",
+  "sets": "large:20000",
+  "at_most": -0.007
+ },
+ {
+  "kind": "cap",
+  "metric": "ap",
+  "sets": "regions",
+  "at_most": -0.08
+ },
+ {
+  "kind": "missing",
+  "metric": "ap",
+  "sets": "regions",
+  "at_most": -0.03
+ },
+ {
+  "kind": "missing",
+  "metric": "ap",
+  "sets": "divisions",
+  "at_most": -0.022
+ },
+ {
+  "kind": "missing",
+  "metric": "ap",
+  "sets": "large:30000",
+  "at_most": -0.024
+ }
+]

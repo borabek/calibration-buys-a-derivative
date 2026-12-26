@@ -1,0 +1,44 @@
+main_2022_2023_ap_regions | average precision, 4 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/160: bound -99/1000 ACCEPTED | 93s
+main_2022_2023_ap_large_30000 | average precision, 10 groups, 885818 households, weight up to 1000, weights off by 0/1, error 1/160: bound -63/1000 ACCEPTED | 103s
+main_2022_2023_ap_divisions | average precision, 9 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/160: bound -67/1000 ACCEPTED | 137s
+main_2022_2023_ap_large_20000 | average precision, 17 groups, 1164960 households, weight up to 1000, weights off by 0/1, error 1/160: bound -11/500 ACCEPTED | 165s
+main_2022_2023_auroc_divisions | AUROC, 9 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/160: bound -63/1000 ACCEPTED | 197s
+main_2022_2023_auroc_regions | AUROC, 4 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/160: bound -79/1000 ACCEPTED | 237s
+main_2022_2023_auroc_large_20000 | AUROC, 17 groups, 1164960 households, weight up to 1000, weights off by 0/1, error 1/160: bound -11/200 ACCEPTED | 265s
+2022_2022_ap_divisions | average precision, 9 groups, 831352 households, weight up to 1000, weights off by 0/1, error 1/20: bound -59/1000 ACCEPTED | 279s
+2022_2022_ap_large_30000 | average precision, 10 groups, 440114 households, weight up to 1000, weights off by 0/1, error 1/20: bound -19/500 ACCEPTED | 305s
+2022_2022_ap_regions | average precision, 4 groups, 831352 households, weight up to 1000, weights off by 0/1, error 1/20: bound -97/1000 ACCEPTED | 317s
+main_2022_2023_auroc_large_10000 | AUROC, 30 groups, 1496278 households, weight up to 1000, weights off by 0/1, error 1/160: bound -7/200 ACCEPTED | 334s
+2022_2022_auroc_divisions | AUROC, 9 groups, 831352 households, weight up to 1000, weights off by 0/1, error 1/20: bound -61/1000 ACCEPTED | 342s
+2022_2022_auroc_regions | AUROC, 4 groups, 831352 households, weight up to 1000, weights off by 0/1, error 1/20: bound -39/500 ACCEPTED | 378s
+2022_2022_auroc_large_20000 | AUROC, 17 groups, 578790 households, weight up to 1000, weights off by 0/1, error 1/20: bound -43/1000 ACCEPTED | 389s
+2023_2023_ap_divisions | average precision, 9 groups, 841622 households, weight up to 1000, weights off by 0/1, error 1/20: bound -29/500 ACCEPTED | 413s
+2022_2022_auroc_large_10000 | AUROC, 30 groups, 743680 households, weight up to 1000, weights off by 0/1, error 1/20: bound -1/50 ACCEPTED | 431s
+2023_2023_ap_large_30000 | average precision, 10 groups, 445704 households, weight up to 1000, weights off by 0/1, error 1/20: bound -1/20 ACCEPTED | 433s
+2023_2023_ap_regions | average precision, 4 groups, 841622 households, weight up to 1000, weights off by 0/1, error 1/20: bound -19/200 ACCEPTED | 435s
+2023_2023_auroc_divisions | AUROC, 9 groups, 841622 households, weight up to 1000, weights off by 0/1, error 1/20: bound -63/1000 ACCEPTED | 474s
+2023_2023_auroc_regions | AUROC, 4 groups, 841622 households, weight up to 1000, weights off by 0/1, error 1/20: bound -79/1000 ACCEPTED | 478s
+2023_2023_auroc_large_20000 | AUROC, 17 groups, 586170 households, weight up to 1000, weights off by 0/1, error 1/20: bound -41/1000 ACCEPTED | 503s
+2023_2023_auroc_large_10000 | AUROC, 30 groups, 752598 households, weight up to 1000, weights off by 0/1, error 1/20: bound -1/100 ACCEPTED | 560s
+cut_2022_2023_ap_large_30000_t2000 | average precision, 10 groups, 885818 households, weight up to 2000, weights off by 0/1, error 1/20: bound -31/500 ACCEPTED | 586s
+cut_2022_2023_ap_divisions_t2000 | average precision, 9 groups, 1672974 households, weight up to 2000, weights off by 0/1, error 1/20: bound -13/200 ACCEPTED | 588s
+cut_2022_2023_ap_large_20000_t2000 | average precision, 17 groups, 1164960 households, weight up to 2000, weights off by 0/1, error 1/20: bound -1/125 ACCEPTED | 617s
+cut_2022_2023_ap_regions_t2000 | average precision, 4 groups, 1672974 households, weight up to 2000, weights off by 0/1, error 1/20: bound -99/1000 ACCEPTED | 630s
+cut_2022_2023_auroc_divisions_t2000 | AUROC, 9 groups, 1672974 households, weight up to 2000, weights off by 0/1, error 1/20: bound -63/1000 ACCEPTED | 688s
+cut_2022_2023_auroc_regions_t2000 | AUROC, 4 groups, 1672974 households, weight up to 2000, weights off by 0/1, error 1/20: bound -79/1000 ACCEPTED | 697s
+cut_2022_2023_auroc_large_20000_t2000 | AUROC, 17 groups, 1164960 households, weight up to 2000, weights off by 0/1, error 1/20: bound -1/20 ACCEPTED | 736s
+joint_2022_2023_ap_regions_c8 | average precision, 4 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/2000000000: bound -91/1000 ACCEPTED | 768s
+joint_2022_2023_ap_divisions_c8 | average precision, 9 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/2000000000: bound -4/125 ACCEPTED | 802s
+cut_2022_2023_auroc_large_10000_t2000 | AUROC, 30 groups, 1496278 households, weight up to 2000, weights off by 0/1, error 1/20: bound -31/1000 ACCEPTED | 804s
+joint_2022_2023_auroc_divisions_c8 | AUROC, 9 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/2000000000: bound -11/200 ACCEPTED | 837s
+joint_2022_2023_auroc_regions_c8 | AUROC, 4 groups, 1672974 households, weight up to 1000, weights off by 0/1, error 1/2000000000: bound -19/250 ACCEPTED | 868s
+joint_2022_2023_auroc_large_20000_c8 | AUROC, 17 groups, 1164960 households, weight up to 1000, weights off by 0/1, error 1/2000000000: bound -13/500 ACCEPTED | 885s
+weights_2022_2023_ap_divisions_w1-50 | average precision, 9 groups, 1672974 households, weight up to 1020, weights off by 1/50, error 1/20: bound -23/500 ACCEPTED | 938s
+weights_2022_2023_ap_large_30000_w1-50 | average precision, 10 groups, 885818 households, weight up to 1020, weights off by 1/50, error 1/20: bound -43/1000 ACCEPTED | 962s
+weights_2022_2023_ap_regions_w1-50 | average precision, 4 groups, 1672974 households, weight up to 1020, weights off by 1/50, error 1/20: bound -77/1000 ACCEPTED | 964s
+weights_2022_2023_ap_large_20000_w1-50 | average precision, 17 groups, 1164960 households, weight up to 1020, weights off by 1/50, error 1/20: bound -3/500 ACCEPTED | 1005s
+weights_2022_2023_auroc_divisions_w1-50 | AUROC, 9 groups, 1672974 households, weight up to 1020, weights off by 1/50, error 1/20: bound -57/1000 ACCEPTED | 1060s
+weights_2022_2023_auroc_regions_w1-50 | AUROC, 4 groups, 1672974 households, weight up to 1020, weights off by 1/50, error 1/20: bound -73/1000 ACCEPTED | 1080s
+weights_2022_2023_auroc_large_20000_w1-50 | AUROC, 17 groups, 1164960 households, weight up to 1020, weights off by 1/50, error 1/20: bound -51/1000 ACCEPTED | 1103s
+weights_2022_2023_auroc_large_10000_w1-50 | AUROC, 30 groups, 1496278 households, weight up to 1020, weights off by 1/50, error 1/20: bound -33/1000 ACCEPTED | 1204s
+all accepted 43

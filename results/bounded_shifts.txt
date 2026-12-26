@@ -1,0 +1,7 @@
+11650 random problems, 4691 of 23300 losses positive. Largest loss as a share of the bound 1/(3(k-1)^2) and of W^2/(6(k-1)^2): k=2: 0.0064, 0.0062; k=3: 0.0068, 0.0096
+k=1, 6 groups, limits (1 -+ 1.0)/6: win of B on equal weights 2.89e-04, predicted 2.89e-04; its largest win with at most 1 groups between limits -6.09e-03
+k=1, 6 groups, limits (1 -+ 0.5)/6: win of B on equal weights 7.23e-05, predicted 7.23e-05; its largest win with at most 1 groups between limits -1.52e-03
+k=1, 6 groups, limits (1 -+ 0.1)/6: win of B on equal weights 2.89e-06, predicted 2.89e-06; its largest win with at most 1 groups between limits -6.08e-05
+k=2, 10 groups, limits (1 -+ 1.0)/10: win of B on equal weights 7.23e-05, predicted 7.23e-05; its largest win with at most 2 groups between limits -1.87e-03
+k=2, 10 groups, limits (1 -+ 0.5)/10: win of B on equal weights 1.81e-05, predicted 1.81e-05; its largest win with at most 2 groups between limits -4.66e-04
+k=2, 10 groups, limits (1 -+ 0.1)/10: win of B on equal weights 7.23e-07, predicted 7.23e-07; its largest win with at most 2 groups between limits -1.87e-05

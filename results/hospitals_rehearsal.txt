@@ -1,0 +1,13 @@
+22 groups, 19303 people, 668 events, 60 comparisons
+  loss of the best pair: median 0.00001, largest 0.00096, above 0.001 in 0%; best blend uses 1 groups in the median
+  carried to the other half: mean +0.00000, largest +0.00000, above 0.001 in 0%; share of the win that is kept +0.05
+  certified bound minus best blend at most 5.0e-05; slowest comparison 0.2 s
+36 groups, 33172 people, 1097 events, 60 comparisons
+  loss of the best pair: median 0.00001, largest 0.00008, above 0.001 in 0%; best blend uses 1 groups in the median
+  carried to the other half: mean +0.00004, largest +0.00254, above 0.001 in 2%; share of the win that is kept +0.01
+  certified bound minus best blend at most 4.3e-05; slowest comparison 0.5 s
+26 groups, 24103 people, 904 events, 60 comparisons
+  loss of the best pair: median 0.00001, largest 0.00196, above 0.001 in 2%; best blend uses 1 groups in the median
+  carried to the other half: mean +0.00000, largest +0.00000, above 0.001 in 0%; share of the win that is kept +0.19
+  certified bound minus best blend at most 1.9e-05; slowest comparison 0.2 s
+4 s

@@ -1,0 +1,2 @@
+1000 random files, both directions, small shifts and all blends: every win equal to the direct count, no better blend in any face; largest distance of the bound 0.24925 (small shifts), 0.00010 (all blends); 78 wins on a blend without a win in any group; 8 s
+40 random tables: largest difference between page and package: today 2.2e-16, largest win 1.1e-16, bound 1.1e-12

@@ -1,0 +1,2 @@
+300 families: mean squared distance over the bound at most 0.833
+80 calibrated problems with likelihood ratio order, 10 groups: gap over the bound 1 / (6(k-1)^2 - 2), largest {3: 0.165, 4: 0.239}

@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,libertinus,microtype,booktabs,enumitem,xcolor,titlesec,pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Why Pairs Settle F1 but Not the AUROC},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\newtheorem{theorem}{Theorem}\theoremstyle{definition}\newtheorem{example}{Example}
+\newcommand{\nrm}[1]{\lVert #1\rVert}\newcommand{\dd}{\,\mathrm d}
+\setlist{itemsep=2pt,topsep=3pt}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Why Pairs Settle F1 but Not the AUROC\par}\vspace{2mm}
+{Bora Ilban Bayrakci\par}\vspace{1mm}
+{\small A note on a theorem of the paper ``Calibration Buys a Derivative''. Draft of 26 December 2026, not peer reviewed.\par}
+\end{center}
+
+\section{The question}
+
+Two models predict who will fall ill. Model A is a little better than model B in every hospital. Does it stay better when the hospitals are put together, with whatever weights?
+
+For the mean error the answer is yes. The error of a mixture is the mixture of the errors. For many other scores the answer is no, and the usual advice is to look at the pooled data too. But there are infinitely many ways to pool. A new region, a new year or a merger changes the weights. Can we check a small number of groups at a time, and be sure about all mixtures?
+
+The answer depends on the score in a way that is easy to state. For the F1 score, all pairs of groups are enough. For the AUROC no fixed number is enough, but the danger shrinks with the number of groups that we check, and it shrinks faster if the scores are honest probabilities.
+
+\section{Why two groups are enough for F1}
+
+There are $G$ groups. A \emph{blend} is a list of weights $w_g\ge0$ with sum $1$. At a fixed threshold a model flags some people. Suppose that somebody is ill in every group. In group $g$ let $N_g$ be twice the fraction of people who are flagged and ill, and let $D_g$ be the fraction flagged plus the fraction ill. The F1 score on the blend is
+\[
+\frac{\sum_gw_gN_g}{\sum_gw_gD_g}.
+\]
+Top and bottom are both averages over the groups. The other model has its own $N'_g$, but also its own $D'_g$, since it flags other people.
+
+\begin{theorem}\label{thm:pairs}
+If B beats A in F1 by a margin $m$ on some blend, it beats A by at least $m$ on a blend of at most two groups.
+\end{theorem}
+\begin{proof}
+Look at the blends on which the F1 score of A keeps the value $a$ that it has on the given blend. They satisfy $\sum_gw_g(N_g-aD_g)=0$. Among them we look for a blend with F1 of B at least $a+m=b$, that is, with $\sum_gw_g(N'_g-bD'_g)\ge0$. So we maximise a linear function of $w$ under two linear equations, one of which is $\sum_gw_g=1$. The feasible set is a polytope. The maximum is attained at a corner, and a corner of a polytope given by two equations and $w\ge0$ has at most two positive weights. At this corner the F1 of A is $a$ and that of B is at least $b$.
+\end{proof}
+
+The proof needs only that each score is a ratio of two averages. So it holds for precision and balanced accuracy too. A corner with two positive weights is the place where the number two comes from. One equation is used up by the condition that weights add up to $1$, the other holds the score of A in place. One group is not enough.
+
+\begin{example}
+Take two groups in which half of the people are ill. The pairs show the fraction flagged and ill, and the fraction flagged.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+& Group 1 & Group 2 & F1 in the groups & F1 on the equal blend\\
+\midrule
+A & $(\frac25,\frac12)$ & $(\frac14,\frac34)$ & $\frac45,\ \frac25$ & $\frac{26}{45}$\\
+B & $(\frac12,\frac34)$ & $(\frac15,\frac12)$ & $\frac45,\ \frac25$ & $\frac{28}{45}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The models are tied in both groups, and B wins by $\frac2{45}$ on the blend.
+\end{example}
+
+\section{What is different about the AUROC}
+
+The AUROC is the chance that a random ill person gets a higher score than a random healthy one, with ties counted one half. On a blend the ill person and the healthy person may come from different groups. So the score is not a ratio of averages. It is a ratio of double sums $\sum_{g,h}w_gw_hU_{gh}$, one term for every pair of groups. The equation that keeps the score of A in place is no longer linear, and the argument with corners is gone.
+
+For calibrated scores there is another way to see the double sum. A score is \emph{calibrated} if, among the people with score $s$ in a group, a fraction $s$ is ill, in every group. Let $p$ be the fraction of ill people on the blend, and $F(s)$ the fraction of people with score at most $s$. Then
+\begin{equation}\label{eq:spread}
+\mathrm{AUROC}-\frac12=\frac{1}{2p(1-p)}\int_0^1F(s)\,(1-F(s))\dd s .
+\end{equation}
+Indeed, take two independent people with scores $S$ and $S'$. Ranking by $S$ is right when the ill one has the higher score. By calibration the chance of ``first ill, second healthy'' minus that of the reverse is $S(1-S')-S'(1-S)=S-S'$. So the AUROC above one half is $\mathbb E\lvert S-S'\rvert/(4p(1-p))$, and $\mathbb E\lvert S-S'\rvert=2\int F(1-F)$.
+
+So a calibrated model has a large AUROC if its scores are spread out, and everything is contained in the curve $F$. On a blend, $F$ is the average of the curves of the groups.
+
+\section{A model that wins only in crowds}
+
+\begin{theorem}\label{thm:rev}
+For every $k$ there are $2k$ groups, in each of which half of the people are ill, and two scores that are calibrated in every group, such that on every blend
+\[
+\mathrm{AUROC}_B-\mathrm{AUROC}_A=\frac1{256\,k}\Big(\frac1k-\sum_iw_i^2\Big).
+\]
+\end{theorem}
+
+If a blend uses at most $k$ groups, then $\sum_iw_i^2\ge\frac1k$, and B does not win. On the equal blend of all $2k$ groups the sum is $\frac1{2k}$, and B wins. Somebody who checks all blends of $k$ groups sees no sign of this. So no fixed number of groups is enough.
+
+\begin{proof}
+Put $a=\frac1{16k}$, $x_i=(2i-1)a$ for $1\le i\le2k$, and $\tau=\frac a{4k}$. In group $i$ half of the people get a middle score, a quarter a low one and a quarter a high one:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+& low & middle & high\\
+\midrule
+A & $x_i-a$ or $x_i+a$, equally often & $\frac12$ & $1-x_i$\\
+B & $x_i$ & $\frac12-\tau$ or $\frac12+\tau$, equally often & $1-x_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean of both scores is $\frac12$ in every group. Low scores are at most $\frac14$ and high ones at least $\frac34$. By the computation above the AUROC is $\frac12+\mathbb E\lvert S-S'\rvert$ on every blend, because $p=\frac12$.
+
+To split a score evenly into two neighbours changes $\mathbb E\lvert S-S'\rvert$ only through pairs of people whom the split can put in a new order. The low scores of two different groups are at least $2a$ apart, so for A only the pairs of low scores from the same group count. A pair of people falls into this class with probability $(\frac{w_i}4)^2$, and its mean distance grows from $0$ to $a$. In all, A gains $\frac a{16}\sum_iw_i^2$. For B all pairs of middle scores count, from whatever groups. They have probability $\frac14$ and gain $\tau$. So B gains $\frac\tau4=\frac a{16k}$, and the difference is $\frac a{16}\big(\frac1k-\sum_iw_i^2\big)$.
+\end{proof}
+
+Here is the idea behind the formula. A is good at telling apart people of the same group, B is good at a task that all groups share. The first skill fades when many groups are mixed, because two random people are then rarely from the same group.
+
+\section{Why the danger still shrinks, and how fast}
+
+The hidden win in this example is $\frac1{512k^2}$, which is small. This is no accident. Let $w$ be the blend on which B wins most, and suppose for simplicity that half of the people are ill in every group. Let $v$ be another blend, made of some of the groups in $w$. At the best blend a small change of the weights has no effect of first order. What remains is quadratic, and \eqref{eq:spread} shows what it is: if $F$ is the curve of B and $H$ the curve of A, the win drops from $w$ to $v$ by
+\begin{equation}\label{eq:loss}
+2\int_0^1(F_v-F_w)^2\dd s-2\int_0^1(H_v-H_w)^2\dd s .
+\end{equation}
+The second term can only help us. So we need $k$ groups whose curve $F_v$ is close to $F_w$. Think of groups in which B gives everybody the same score. Then $F_v$ is a staircase with at most $k$ steps, and it can follow the rising curve $F_w$ within about $\frac1{2k}$ (Figure~\ref{fig}). The square of the distance is of order $\frac1{k^2}$. For general groups the staircase becomes a set of $k-1$ equations, one for each level of the curve, and again a corner argument as in Theorem~\ref{thm:pairs} finds a blend of $k$ groups.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=50mm,xlabel={score $s$},ylabel={$F(s)$},xmin=0,xmax=1,ymin=0,ymax=1,tick label style={font=\small},label style={font=\small},axis line style={ink},grid=major,grid style={gray!18},clip=false]
+\addplot[ink,very thick] coordinates {(0,0) (1,1)};
+\addplot[acc,very thick,const plot] coordinates {(0,0) (0.1,0.2) (0.3,0.4) (0.5,0.6) (0.7,0.8) (0.9,1) (1,1)};
+\node[font=\small,ink,anchor=west] at (axis cs:1.02,0.93) {all groups};
+\node[font=\small,acc,anchor=west] at (axis cs:1.02,0.78) {five groups};
+\end{axis}
+\end{tikzpicture}
+\caption{The curve of B on very many groups and on five of them, if B gives each group a single score. The integral of the squared distance is $\frac1{12\cdot5^2}$.}\label{fig}
+\end{figure}
+
+\begin{theorem}\label{thm:law}
+For calibrated scores, suppose that A never loses on a blend of at most $k$ groups. Then on any blend of any number of groups it loses by at most $\frac1{3k^2}$ in AUROC. For every $k$ there are examples with a loss of order $\frac1{k^2}$.
+\end{theorem}
+
+For $k=10$ this is $\frac1{300}$. The proof is in the paper \cite{paper}. For scores with finitely many values this theorem and Theorem~\ref{thm:rev} are also verified in the proof assistant Lean~4.
+
+Without calibration the scores and the outcome can move separately. Then the law is slower, $\frac1k$ in place of $\frac1{k^2}$. Between the two there is a sliding scale: if the calibration is off by $\varepsilon$, the order is $\frac1{k^2}+\frac\varepsilon k$. So calibration, which is usually asked for because we want to read the scores as probabilities, also makes audits by groups far more reliable.
+
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lll}
+\toprule
+Score & Built from & Win that can hide from all blends of $k$ groups\\
+\midrule
+Mean error & averages & none from $k=1$\\
+Precision, F1, balanced accuracy & ratios of averages & none from $k=2$\\
+AUROC, calibrated scores & comparisons of two people & order $\frac1{k^2}$, never zero\\
+AUROC, any scores & comparisons of two people & order $\frac1k$, never zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What to do in practice}
+
+\begin{enumerate}
+\item For F1, precision and balanced accuracy check all pairs of groups. For one pair the difference is a function of a single weight, so this is quick. It settles all blends of these groups.
+\item For the AUROC the same check of pairs leaves a possible win of up to $\frac1{12}$ for calibrated scores, so by itself it proves little. In data from the 50 US states and the District of Columbia pairs did come within $0.0006$ of the best blend in every comparison that we made. The worst case is real, but it was not met there.
+\item With the data at hand there is a better way than counting groups. A program can look for the best blend and return a proof that no other blend is much better. The project has such a program, and a second, much shorter one that tests the proof in whole numbers.
+\end{enumerate}
+
+All of this is about the people in the data and the blends of the groups that were seen. It says nothing about a group that is missing.
+
+\begin{thebibliography}{9}\small
+\bibitem{paper} B.~I. Bayrakci. \emph{Calibration Buys a Derivative: how many groups must an audit blend?} Working draft, 2026.
+\end{thebibliography}
+\end{document}

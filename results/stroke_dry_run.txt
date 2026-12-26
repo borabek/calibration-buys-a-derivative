@@ -1,0 +1,25 @@
+patients: 19435; known outcome: 19243; known hospital: 19243
+dead: 0.227 of the patients; AUROC published 0.676, age 0.569, bedside 0.706, logistic 0.712, naive-bayes 0.709, forest 0.710, boosting 0.704
+dead, hospitals
+  48 groups of 55 to 720 people, 7678 people, 1869 events
+  loss above 0.001 in 0 of 84, median 0.00001, largest 0.00057, bound minus best blend at most 2.0e-05; groups in the best blend: median 1, most 3
+  carried to the other half: mean -0.00019; share of the win that is kept -0.05; criterion at most 0.001 in 78; slowest 0.6 s
+dead, countries
+  36 groups of 154 to 1265 people, 19243 people, 4364 events
+  loss above 0.001 in 0 of 84, median 0.00000, largest 0.00002, bound minus best blend at most 1.9e-05; groups in the best blend: median 1, most 2
+  carried to the other half: mean +0.00000; share of the win that is kept -0.05; criterion at most 0.001 in 84; slowest 0.2 s
+dead or dependent: 0.620 of the patients; AUROC published 0.677, age 0.566, bedside 0.689, logistic 0.699, naive-bayes 0.696, forest 0.696, boosting 0.691
+dead or dependent, hospitals
+  89 groups of 48 to 720 people, 11007 people, 6735 events
+  loss above 0.001 in 0 of 84, median 0.00001, largest 0.00044, bound minus best blend at most 1.9e-05; groups in the best blend: median 1, most 3
+  carried to the other half: mean -0.00079; share of the win that is kept +0.11; criterion at most 0.001 in 61; slowest 2.2 s
+dead or dependent, countries
+  36 groups of 154 to 1265 people, 19243 people, 11925 events
+  loss above 0.001 in 0 of 84, median 0.00000, largest 0.00002, bound minus best blend at most 2.0e-05; groups in the best blend: median 1, most 2
+  carried to the other half: mean +0.00007; share of the win that is kept -0.15; criterion at most 0.001 in 84; slowest 0.3 s
+prediction 1, hospitals: a loss above 0.001 in at most 8 of 168: 0, HOLDS
+prediction 2, countries: a loss above 0.001 in at most 4 of 168: 0, HOLDS
+prediction 3, the mean of carried is between -0.001 and 0.001 in all four parts: -0.000785251, HOLDS
+prediction 4, hospitals: less than one half of the win is kept: 0.0327439, HOLDS
+prediction 5, the criterion shows an extra win of at most 0.001 in at least 250 of 336: 307, HOLDS
+60 s

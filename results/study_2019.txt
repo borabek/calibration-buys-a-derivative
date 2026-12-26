@@ -1,0 +1,23 @@
+1672300 people, 51 groups, smallest 3154, prevalence 0.396
+    {'A': 'naive-bayes', 'B': 'extra-trees', 'w': {11: 0.486, 30: 0.514}, 'blend': 0.12446436390157989, 'extra': 0.03598369727133144, 'extra_2018': 0.02900363130941963, 'z': 10.16969838625393, 'p': 1.3537286497055108e-24, 'holm': 4.061185949116532e-24}
+    {'A': 'naive-bayes', 'B': 'boosting', 'w': {11: 0.458, 30: 0.542}, 'blend': 0.13679651027700357, 'extra': 0.04261006412091717, 'extra_2018': 0.03502841943902302, 'z': 10.546546758112076, 'p': 2.634924081148946e-26, 'holm': 1.3174620405744729e-25}
+    {'A': 'naive-bayes', 'B': 'forest', 'w': {11: 0.456, 30: 0.544}, 'blend': 0.12980415029781622, 'extra': 0.03750836385257106, 'extra_2018': 0.029193794924091465, 'z': 9.327431812764791, 'p': 5.423359317260014e-21, 'holm': 5.423359317260014e-21}
+    {'A': 'naive-bayes', 'B': 'neural-net', 'w': {11: 0.423, 30: 0.577}, 'blend': 0.1343494155652769, 'extra': 0.04698973841024623, 'extra_2018': 0.03842270189783137, 'z': 10.383554200481047, 'p': 1.4729947817344775e-25, 'holm': 5.89197912693791e-25}
+    {'A': 'naive-bayes', 'B': 'tree-6', 'w': {11: 0.511, 30: 0.489}, 'blend': 0.10298901788343029, 'extra': 0.03598298161116975, 'extra_2018': 0.03244611770815542, 'z': 9.407762432447166, 'p': 2.5340537242447328e-21, 'holm': 5.0681074484894655e-21}
+Q1 HOLDS | 5 of 5 blends beat each of their own states again (needs 4)
+    {'A': 'logistic-3|global', 'B': 'logistic-2|local', 'w': {11: 0.5, 46: 0.5}, 'states_won': 51, 'min_margin': 0.02017476843877475, 'median_margin': 0.031173205119660263, 'z_states': 6.289904604720743, 'blend': np.float64(0.008646974703765964), 'se': 0.0035607723790300307, 'z_blend': np.float64(2.4283986122475585), 'p': 0.00758283237582624, 'holm': 0.03033132950330496}
+    {'A': 'logistic-3|global', 'B': 'logistic-2-state|global', 'w': {11: 0.5, 46: 0.5}, 'states_won': 51, 'min_margin': 0.02196607335191647, 'median_margin': 0.033314469654139645, 'z_states': 6.896071266223145, 'blend': np.float64(0.0005214867719585126), 'se': 0.0035814361937861307, 'z_blend': np.float64(0.14560828219229577), 'p': 0.4421153147153722, 'holm': 0.4421153147153722}
+    {'A': 'logistic-3|global', 'B': 'logistic-2-state|local', 'w': {11: 0.5, 46: 0.5}, 'states_won': 51, 'min_margin': 0.02196607335191647, 'median_margin': 0.033314469654139645, 'z_states': 6.896071266223145, 'blend': np.float64(0.004668337349457707), 'se': 0.0036037798946151464, 'z_blend': np.float64(1.2954002425157118), 'p': 0.09759109721702841, 'holm': 0.29277329165108523}
+    {'A': 'boosting-3|global', 'B': 'logistic-3|local', 'w': {11: 0.4, 28: 0.6}, 'states_won': 51, 'min_margin': 0.015529291395310119, 'median_margin': 0.021490378845096636, 'z_states': 5.91207409804083, 'blend': np.float64(0.007013389515406643), 'se': 0.0020428233799684083, 'z_blend': np.float64(3.4331844760436914), 'p': 0.0002982680349311444, 'holm': 0.0014913401746557218}
+    {'A': 'extra-trees|global', 'B': 'boosting-no-job|local', 'w': {11: 0.5, 46: 0.5}, 'states_won': 51, 'min_margin': 0.008390025706766169, 'median_margin': 0.016715595955424156, 'z_states': 3.838212789882225, 'blend': np.float64(0.0025221653539569955), 'se': 0.0024003335399141435, 'z_blend': np.float64(1.0507562020098298), 'p': 0.14668528805185743, 'holm': 0.29337057610371486}
+Q2 FAILS | 2 of 5 reversals significant (needs 3)
+    50000 global: hidden(1) sum 0.269, above 1e-3 in 18, largest 0.0365; hidden(2) certified 2.0e-05; A at least as good everywhere 22, reversed 1
+    50000 local: hidden(1) sum 0.050, above 1e-3 in 11, largest 0.0091; hidden(2) certified 1.0e-04; A at least as good everywhere 22, reversed 0
+    200000 global: hidden(1) sum 0.137, above 1e-3 in 8, largest 0.0263; hidden(2) certified 2.0e-05; A at least as good everywhere 14, reversed 0
+    200000 local: hidden(1) sum 0.028, above 1e-3 in 9, largest 0.0042; hidden(2) certified 8.1e-04; A at least as good everywhere 14, reversed 0
+Q3 HOLDS | largest win hidden from pairs, common outcome, both versions: 1.0e-04 (needs < 1e-3)
+Q4 HOLDS | certificate(4) below 1e-3 for 100% of pairs with global scores (needs 80%); larger with local scores for 8 of 8 models (needs 8)
+Q5 FAILS | common outcome: local/global sum of hidden(1) 0.19 (needs <= 0.5); rare outcome: local 0.028 against global 0.137 (needs larger)
+    open: ('logistic', 'tree-6', -0.005840298262864709, 0.0009318353311891072)
+Q6 HOLDS | 17 of 18 comparisons settled for every blend at 95% each (needs 16)
+29s, wrote results/study_2019.json

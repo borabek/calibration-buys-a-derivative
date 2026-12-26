@@ -1,0 +1,3 @@
+2022 households 1039186 working adults 1714239 heaviest household 5154
+2023 households 1052048 working adults 1742867 heaviest household 4745
+2024 households 1054327 working adults 1751541 heaviest household 4533

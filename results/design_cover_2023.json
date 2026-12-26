@@ -1,0 +1,182 @@
+[
+ {
+  "metric": "auroc",
+  "sets": "regions",
+  "tau": 1000,
+  "bound": -0.078,
+  "largest": 0.03827,
+  "above": [
+   0.02125,
+   0.02125
+  ],
+  "full": -0.0336
+ },
+ {
+  "metric": "auroc",
+  "sets": "divisions",
+  "tau": 1000,
+  "bound": -0.064,
+  "largest": 0.0315,
+  "above": [
+   0.02583,
+   0.02583
+  ],
+  "full": -0.0111
+ },
+ {
+  "metric": "auroc",
+  "sets": "large:20000",
+  "tau": 1000,
+  "bound": -0.049,
+  "largest": 0.02421,
+  "above": [
+   0.02404,
+   0.02404
+  ],
+  "full": -0.0003
+ },
+ {
+  "metric": "auroc",
+  "sets": "large:10000",
+  "tau": 1000,
+  "bound": -0.031,
+  "largest": 0.01538,
+  "above": [
+   0.04477,
+   0.04477
+  ],
+  "full": 0.0555
+ },
+ {
+  "metric": "ap",
+  "sets": "regions",
+  "tau": 1000,
+  "bound": -0.095,
+  "largest": 0.00607,
+  "above": [
+   0.01183,
+   0.03889
+  ],
+  "full": 0.109
+ },
+ {
+  "metric": "ap",
+  "sets": "divisions",
+  "tau": 1000,
+  "bound": -0.062,
+  "largest": 0.00327,
+  "above": [
+   0.01479,
+   0.04758
+  ],
+  "full": 0.1773
+ },
+ {
+  "metric": "ap",
+  "sets": "large:30000",
+  "tau": 1000,
+  "bound": -0.065,
+  "largest": 0.00367,
+  "above": [
+   0.01219,
+   0.043
+  ],
+  "full": 0.1504
+ },
+ {
+  "metric": "ap",
+  "sets": "large:20000",
+  "tau": 1000,
+  "bound": -0.003,
+  "largest": 0.0001,
+  "above": [
+   0.01219,
+   0.043
+  ],
+  "full": 0.2124
+ },
+ {
+  "metric": "auroc",
+  "sets": "regions",
+  "tau": 2000,
+  "bound": -0.079,
+  "largest": 0.03875,
+  "above": [
+   0.00132,
+   0.00132
+  ],
+  "full": -0.0762
+ },
+ {
+  "metric": "auroc",
+  "sets": "divisions",
+  "tau": 2000,
+  "bound": -0.064,
+  "largest": 0.0315,
+  "above": [
+   0.00188,
+   0.00188
+  ],
+  "full": -0.06
+ },
+ {
+  "metric": "auroc",
+  "sets": "large:20000",
+  "tau": 2000,
+  "bound": -0.05,
+  "largest": 0.0247,
+  "above": [
+   0.00174,
+   0.00174
+  ],
+  "full": -0.0463
+ },
+ {
+  "metric": "auroc",
+  "sets": "large:10000",
+  "tau": 2000,
+  "bound": -0.025,
+  "largest": 0.01242,
+  "above": [
+   0.00371,
+   0.00371
+  ],
+  "full": -0.0174
+ },
+ {
+  "metric": "ap",
+  "sets": "regions",
+  "tau": 2000,
+  "bound": -0.097,
+  "largest": 0.00621,
+  "above": [
+   0.00084,
+   0.00244
+  ],
+  "full": -0.0747
+ },
+ {
+  "metric": "ap",
+  "sets": "divisions",
+  "tau": 2000,
+  "bound": -0.064,
+  "largest": 0.00339,
+  "above": [
+   0.00085,
+   0.0035
+  ],
+  "full": -0.0364
+ },
+ {
+  "metric": "ap",
+  "sets": "large:30000",
+  "tau": 2000,
+  "bound": -0.061,
+  "largest": 0.00338,
+  "above": [
+   0.00174,
+   0.00252
+  ],
+  "full": -0.0314
+ }
+]

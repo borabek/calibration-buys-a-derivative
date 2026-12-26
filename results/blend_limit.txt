@@ -1,0 +1,26 @@
+r=0.25 lam=0.5: lam W_k, k=1..8: 0.649 0.665 0.668 0.668 0.668 0.669 0.669 0.670 | pair / eight 0.993 | weights for k=4 [0.84 0.09 0.07 0.  ]
+r=0.25 lam=1: lam W_k, k=1..8: 0.665 0.718 0.729 0.733 0.736 0.736 0.736 0.737 | pair / eight 0.974 | weights for k=4 [0.76 0.09 0.08 0.07]
+r=0.25 lam=1.5: lam W_k, k=1..8: 0.636 0.738 0.760 0.770 0.775 0.775 0.778 0.780 | pair / eight 0.946 | weights for k=4 [0.72 0.11 0.09 0.08]
+r=0.25 lam=2: lam W_k, k=1..8: 0.575 0.738 0.776 0.792 0.800 0.805 0.809 0.811 | pair / eight 0.910 | weights for k=4 [0.68 0.13 0.11 0.09]
+r=0.25 lam=3: lam W_k, k=1..8: 0.389 0.702 0.778 0.809 0.825 0.836 0.843 0.848 | pair / eight 0.828 | weights for k=4 [0.62 0.15 0.12 0.11]
+r=0.25 lam=4: lam W_k, k=1..8: 0.138 0.631 0.753 0.804 0.831 0.847 0.858 0.866 | pair / eight 0.729 | weights for k=4 [0.58 0.17 0.14 0.12]
+r=0.25 lam=8: lam W_k, k=1..8: -1.245 0.148 0.517 0.672 0.754 0.805 0.838 0.862 | pair / eight 0.172 | weights for k=4 [0.48 0.2  0.17 0.14]
+r=0.5 lam=0.5: lam W_k, k=1..8: 1.442 1.442 1.442 1.442 1.442 1.442 1.442 1.442 | pair / eight 1.000 | weights for k=4 [1. 0. 0. 0.]
+r=0.5 lam=1: lam W_k, k=1..8: 1.646 1.647 1.647 1.647 1.648 1.648 1.648 1.648 | pair / eight 1.000 | weights for k=4 [0.98 0.02 0.   0.  ]
+r=0.5 lam=1.5: lam W_k, k=1..8: 1.780 1.788 1.789 1.790 1.790 1.790 1.790 1.790 | pair / eight 0.999 | weights for k=4 [0.92 0.03 0.03 0.02]
+r=0.5 lam=2: lam W_k, k=1..8: 1.871 1.893 1.897 1.899 1.899 1.899 1.899 1.899 | pair / eight 0.996 | weights for k=4 [0.89 0.04 0.04 0.04]
+r=0.5 lam=3: lam W_k, k=1..8: 1.972 2.038 2.052 2.057 2.060 2.060 2.062 2.063 | pair / eight 0.988 | weights for k=4 [0.83 0.06 0.06 0.05]
+r=0.5 lam=4: lam W_k, k=1..8: 2.000 2.130 2.157 2.168 2.174 2.178 2.180 2.180 | pair / eight 0.977 | weights for k=4 [0.79 0.08 0.07 0.06]
+r=0.5 lam=8: lam W_k, k=1..8: 1.710 2.224 2.341 2.390 2.416 2.432 2.443 2.450 | pair / eight 0.908 | weights for k=4 [0.68 0.12 0.11 0.1 ]
+r=0.25 lam=1: lam times the typical best single win for log n = 10, 100, 1000, 10000: 0.482 0.639 0.662 0.665, limit 0.665
+r=0.25 lam=2: lam times the typical best single win for log n = 10, 100, 1000, 10000: 0.360 0.544 0.572 0.575, limit 0.575
+r=0.5 lam=2: lam times the typical best single win for log n = 10, 100, 1000, 10000: 1.455 1.811 1.864 1.870, limit 1.871
+random model r=0.25 n=100 m=5: lam times best single 0.467 (limit 0.665), best pair 0.548 (limit 0.718)
+random model r=0.25 n=1000 m=7: lam times best single 0.503 (limit 0.665), best pair 0.574 (limit 0.718)
+random model r=0.25 n=8000 m=9: lam times best single 0.484 (limit 0.665), best pair 0.587 (limit 0.718)
+random model r=0.25 n=100 m=9: lam times best single 0.227 (limit 0.575), best pair 0.497 (limit 0.738)
+random model r=0.25 n=1000 m=14: lam times best single 0.321 (limit 0.575), best pair 0.567 (limit 0.738)
+random model r=0.25 n=8000 m=18: lam times best single 0.338 (limit 0.575), best pair 0.557 (limit 0.738)
+random model r=0.5 n=100 m=9: lam times best single 1.290 (limit 1.871), best pair 1.305 (limit 1.893)
+random model r=0.5 n=1000 m=14: lam times best single 1.399 (limit 1.871), best pair 1.511 (limit 1.893)
+random model r=0.5 n=8000 m=18: lam times best single 1.453 (limit 1.871), best pair 1.540 (limit 1.893)

@@ -1,0 +1,75 @@
+bunch   auroc regions         45  bound -0.035
+bunch   auroc regions         60  bound -0.018
+bunch   auroc regions         80  bound none  (no certificate)
+bunch   auroc regions        100  bound none  (no certificate)
+bunch   auroc divisions       10  bound -0.031
+bunch   auroc divisions       14  bound -0.014
+bunch   auroc divisions       20  bound none  (no certificate)
+bunch   auroc large:20000      3  bound -0.033
+bunch   auroc large:20000      4  bound -0.021
+bunch   auroc large:20000      5  bound -0.01
+bunch   auroc large:10000      2  bound -0.021
+bunch   auroc large:10000      3  bound none  (no certificate)
+bunch   ap    regions         14  bound -0.049
+bunch   ap    regions         20  bound -0.025
+bunch   ap    regions         30  bound none  (the test of a flagged share fails)
+bunch   ap    divisions        3  bound -0.029
+bunch   ap    divisions        4  bound -0.01
+bunch   ap    divisions        5  bound none  (no certificate)
+bunch   ap    large:30000      2  bound -0.038
+bunch   ap    large:30000      3  bound -0.004
+bunch   ap    large:30000      4  bound none  (the test of a flagged share fails)
+weight  auroc regions       1/10  bound -0.042
+weight  auroc regions        1/8  bound -0.032
+weight  auroc regions        1/7  bound -0.024
+weight  auroc regions        1/6  bound -0.014
+weight  auroc divisions     1/10  bound -0.027
+weight  auroc divisions      1/8  bound -0.014
+weight  auroc divisions      1/7  bound -0.005
+weight  auroc divisions      1/6  bound none  (no certificate)
+weight  auroc large:20000   1/14  bound -0.025
+weight  auroc large:20000   1/10  bound -0.01
+weight  auroc large:20000    1/8  bound none  (no certificate)
+weight  auroc large:10000   1/33  bound -0.029
+weight  auroc large:10000   1/20  bound -0.019
+weight  auroc large:10000   1/14  bound -0.006
+weight  ap    regions       1/33  bound -0.068
+weight  ap    regions       1/20  bound -0.05
+weight  ap    regions       1/14  bound -0.024
+weight  ap    divisions     1/50  bound -0.043
+weight  ap    divisions     1/33  bound -0.021
+weight  ap    divisions     1/20  bound none  (no certificate)
+weight  ap    large:30000   1/50  bound -0.04
+weight  ap    large:30000   1/33  bound -0.021
+weight  ap    large:30000   1/20  bound none  (no certificate)
+cap     auroc regions       8000  bound -0.078
+cap     auroc divisions     8000  bound -0.054
+cap     auroc large:20000   8000  bound -0.014
+cap     auroc large:10000   8000  bound none  (no certificate)
+cap     ap    regions       8000  bound -0.086
+cap     ap    divisions     8000  bound -0.003
+cap     ap    large:30000   8000  bound none  (no certificate)
+missing ap    regions      1/100  bound -0.0392
+missing ap    regions      3/200  bound -0.01244
+missing ap    regions       1/50  bound 0.01422
+missing ap    divisions    1/200  bound -0.03205
+missing ap    divisions    1/100  bound -0.0052
+missing ap    divisions    3/200  bound 0.02156
+missing ap    large:30000  1/200  bound -0.03405
+missing ap    large:30000  1/100  bound -0.0062
+missing ap    large:30000  3/200  bound 0.02156
+joint   auroc regions          5  bound -0.053
+joint   auroc regions         10  bound -0.023
+joint   auroc regions         20  bound none  (no certificate)
+joint   auroc regions         30  bound none  (no certificate)
+joint   auroc divisions        2  bound -0.026
+joint   auroc divisions        3  bound -0.002
+joint   auroc divisions        5  bound none  (no certificate)
+joint   auroc divisions        7  bound none  (no certificate)
+joint   auroc large:20000      1  bound none  (no certificate)
+joint   auroc large:20000      2  bound none  (no certificate)
+joint   ap    regions          1  bound -0.064
+joint   ap    regions          2  bound -0.052
+joint   ap    regions          3  bound -0.033
+joint   ap    regions          5  bound none  (no certificate)
+joint   ap    regions          7  bound none  (no certificate)

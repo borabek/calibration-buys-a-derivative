@@ -1,0 +1,327 @@
+{
+ "double": [
+  {
+   "A": "boost:3|global",
+   "B": "boost:age-hours|local",
+   "groups_won": 23,
+   "min_margin": 0.014354522033377282,
+   "win": 0.007917219866146685,
+   "p": 5.841910293577011e-14,
+   "holm": 1.1683820587154022e-13
+  },
+  {
+   "A": "logit:occ-hours|global",
+   "B": "logit:occ-edu|local",
+   "groups_won": 10,
+   "min_margin": 0.0111824366318507,
+   "win": 0.014005207336543868,
+   "p": 1.6084205494000692e-57,
+   "holm": 4.825261648200208e-57
+  },
+  {
+   "A": "boost:occ-hours|global",
+   "B": "boost:occ-sex|local",
+   "groups_won": 10,
+   "min_margin": 0.020998867033021784,
+   "win": 0.007654160274890409,
+   "p": 1.995949729112024e-68,
+   "holm": 7.983798916448097e-68
+  },
+  {
+   "A": "boost:age-edu|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 8,
+   "min_margin": 0.045098878918954255,
+   "win": 0.012529371283193758,
+   "p": 8.61285418936975e-191,
+   "holm": 4.306427094684875e-190
+  },
+  {
+   "A": "boost:edu-hours|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 5,
+   "min_margin": 0.008853050391933182,
+   "win": 0.012473322345248672,
+   "p": 4.4819854294180676e-10,
+   "holm": 4.4819854294180676e-10
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 51,
+   "min_margin": 0.0222257200333984,
+   "win": 0.007613947254057951,
+   "p": 0.07193738767678926,
+   "holm": 0.1438747753535785
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "boost:age-edu|local",
+   "groups_won": 51,
+   "min_margin": 0.02182353725584696,
+   "win": 0.007447345977671271,
+   "p": 0.10516589658446118,
+   "holm": 0.1438747753535785
+  }
+ ],
+ "single": [
+  {
+   "A": "boost:3|global",
+   "B": "boost:age-hours|local",
+   "groups_won": 23,
+   "min_margin": 0.014807414902342386,
+   "win": 0.007917963237984993,
+   "p": 1.5820726657415655e-14,
+   "holm": 3.164145331483131e-14
+  },
+  {
+   "A": "logit:occ-hours|global",
+   "B": "logit:occ-edu|local",
+   "groups_won": 10,
+   "min_margin": 0.01121905512970467,
+   "win": 0.01401848704006925,
+   "p": 1.1165487526913795e-57,
+   "holm": 3.3496462580741385e-57
+  },
+  {
+   "A": "boost:occ-hours|global",
+   "B": "boost:occ-sex|local",
+   "groups_won": 10,
+   "min_margin": 0.020781914403879664,
+   "win": 0.007633473302096738,
+   "p": 2.3770437997919485e-67,
+   "holm": 9.508175199167794e-67
+  },
+  {
+   "A": "boost:age-edu|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 8,
+   "min_margin": 0.045630691933779666,
+   "win": 0.01252710922332223,
+   "p": 9.68493692129867e-191,
+   "holm": 4.842468460649335e-190
+  },
+  {
+   "A": "boost:edu-hours|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 5,
+   "min_margin": 0.008631908134610566,
+   "win": 0.01252258833669273,
+   "p": 7.218462865541253e-10,
+   "holm": 7.218462865541253e-10
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 51,
+   "min_margin": 0.01919932909356692,
+   "win": 0.008634648051416005,
+   "p": 0.04799734339811375,
+   "holm": 0.0959946867962275
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "boost:age-edu|local",
+   "groups_won": 51,
+   "min_margin": 0.02170728878846806,
+   "win": 0.007251441626761945,
+   "p": 0.11122605005243663,
+   "holm": 0.11122605005243663
+  }
+ ],
+ "8 digits": [
+  {
+   "A": "boost:3|global",
+   "B": "boost:age-hours|local",
+   "groups_won": 23,
+   "min_margin": 0.014354522033377282,
+   "win": 0.007917222691583015,
+   "p": 5.841910293577011e-14,
+   "holm": 1.1683820587154022e-13
+  },
+  {
+   "A": "logit:occ-hours|global",
+   "B": "logit:occ-edu|local",
+   "groups_won": 10,
+   "min_margin": 0.0111824366318507,
+   "win": 0.014005207336543868,
+   "p": 1.6084205494000692e-57,
+   "holm": 4.825261648200208e-57
+  },
+  {
+   "A": "boost:occ-hours|global",
+   "B": "boost:occ-sex|local",
+   "groups_won": 10,
+   "min_margin": 0.020998867033021784,
+   "win": 0.007654160274890409,
+   "p": 1.995949729112024e-68,
+   "holm": 7.983798916448097e-68
+  },
+  {
+   "A": "boost:age-edu|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 8,
+   "min_margin": 0.045098878918954255,
+   "win": 0.012529371283193758,
+   "p": 8.61285418936975e-191,
+   "holm": 4.306427094684875e-190
+  },
+  {
+   "A": "boost:edu-hours|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 5,
+   "min_margin": 0.008853050391933182,
+   "win": 0.012473321945804305,
+   "p": 4.4819854294180676e-10,
+   "holm": 4.4819854294180676e-10
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 51,
+   "min_margin": 0.0222257200333984,
+   "win": 0.007613947254057951,
+   "p": 0.07193738767678926,
+   "holm": 0.1438747753535785
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "boost:age-edu|local",
+   "groups_won": 51,
+   "min_margin": 0.02182353725584696,
+   "win": 0.007447345977671271,
+   "p": 0.10516589658446118,
+   "holm": 0.1438747753535785
+  }
+ ],
+ "6 digits": [
+  {
+   "A": "boost:3|global",
+   "B": "boost:age-hours|local",
+   "groups_won": 23,
+   "min_margin": 0.014354522033377282,
+   "win": 0.007917283592380198,
+   "p": 5.841910293577011e-14,
+   "holm": 1.1683820587154022e-13
+  },
+  {
+   "A": "logit:occ-hours|global",
+   "B": "logit:occ-edu|local",
+   "groups_won": 10,
+   "min_margin": 0.0111824366318507,
+   "win": 0.014005202687147,
+   "p": 1.6084205494000692e-57,
+   "holm": 4.825261648200208e-57
+  },
+  {
+   "A": "boost:occ-hours|global",
+   "B": "boost:occ-sex|local",
+   "groups_won": 10,
+   "min_margin": 0.020998867033021784,
+   "win": 0.007654160274890409,
+   "p": 1.995949729112024e-68,
+   "holm": 7.983798916448097e-68
+  },
+  {
+   "A": "boost:age-edu|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 8,
+   "min_margin": 0.045098878918954255,
+   "win": 0.012529371283193758,
+   "p": 8.61285418936975e-191,
+   "holm": 4.306427094684875e-190
+  },
+  {
+   "A": "boost:edu-hours|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 5,
+   "min_margin": 0.008853050391933182,
+   "win": 0.012473321945804305,
+   "p": 4.4819854294180676e-10,
+   "holm": 4.4819854294180676e-10
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 51,
+   "min_margin": 0.0222257200333984,
+   "win": 0.007613947254057951,
+   "p": 0.07193738767678926,
+   "holm": 0.1438747753535785
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "boost:age-edu|local",
+   "groups_won": 51,
+   "min_margin": 0.02182353725584696,
+   "win": 0.007447345977671271,
+   "p": 0.10516589658446118,
+   "holm": 0.1438747753535785
+  }
+ ],
+ "4 digits": [
+  {
+   "A": "boost:3|global",
+   "B": "boost:age-hours|local",
+   "groups_won": 23,
+   "min_margin": 0.014783494440913314,
+   "win": 0.007915734042934552,
+   "p": 1.1660198077998944e-14,
+   "holm": 2.3320396155997888e-14
+  },
+  {
+   "A": "logit:occ-hours|global",
+   "B": "logit:occ-edu|local",
+   "groups_won": 10,
+   "min_margin": 0.011167663821211149,
+   "win": 0.014009873448716958,
+   "p": 1.7159746660293337e-57,
+   "holm": 5.147923998088001e-57
+  },
+  {
+   "A": "boost:occ-hours|global",
+   "B": "boost:occ-sex|local",
+   "groups_won": 10,
+   "min_margin": 0.021102678508720052,
+   "win": 0.007648357331121569,
+   "p": 3.9835128518996944e-69,
+   "holm": 1.5934051407598777e-68
+  },
+  {
+   "A": "boost:age-edu|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 8,
+   "min_margin": 0.0450514485411323,
+   "win": 0.012532281682315127,
+   "p": 8.405369761838205e-191,
+   "holm": 4.202684880919103e-190
+  },
+  {
+   "A": "boost:edu-hours|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 5,
+   "min_margin": 0.008867461878777072,
+   "win": 0.012481798520432297,
+   "p": 4.356516611039644e-10,
+   "holm": 4.356516611039644e-10
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "logit:edu-hours|local",
+   "groups_won": 51,
+   "min_margin": 0.022213314843450238,
+   "win": 0.007614177225953256,
+   "p": 0.07193324991230357,
+   "holm": 0.14386649982460714
+  },
+  {
+   "A": "logit:3+mar|global",
+   "B": "boost:age-edu|local",
+   "groups_won": 51,
+   "min_margin": 0.021659711296562856,
+   "win": 0.007429244666148471,
+   "p": 0.1058690826780983,
+   "holm": 0.14386649982460714
+  }
+ ]
+}

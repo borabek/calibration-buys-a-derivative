@@ -1,0 +1,15 @@
+cut at 1000, auroc regions     bound -0.081: below zero up to a missing share of 0.0397; weight above the cut 0.0232, 0.0232; bound for the full weights -0.0326
+cut at 1000, auroc divisions   bound -0.064: below zero up to a missing share of 0.0315; weight above the cut 0.0286, 0.0286; bound for the full weights -0.0056
+cut at 1000, auroc large:20000 bound -0.051: below zero up to a missing share of 0.0252; weight above the cut 0.0276, 0.0276; bound for the full weights +0.0046
+cut at 1000, auroc large:10000 bound -0.037: below zero up to a missing share of 0.0183; weight above the cut 0.0513, 0.0513; bound for the full weights +0.0617
+cut at 1000, ap    regions     bound -0.091: below zero up to a missing share of 0.0060; weight above the cut 0.0132, 0.0399; bound for the full weights +0.1224
+cut at 1000, ap    divisions   bound -0.056: below zero up to a missing share of 0.0030; weight above the cut 0.0164, 0.0499; bound for the full weights +0.1963
+cut at 1000, ap    large:30000 bound -0.056: below zero up to a missing share of 0.0032; weight above the cut 0.0147, 0.0513; bound for the full weights +0.1905
+cut at 1000, ap    large:20000 bound -0.009: below zero up to a missing share of 0.0004; weight above the cut 0.0147, 0.0513; bound for the full weights +0.2375
+cut at 2000, auroc regions     bound -0.082: below zero up to a missing share of 0.0402; weight above the cut 0.0022, 0.0022; bound for the full weights -0.0773
+cut at 2000, auroc divisions   bound -0.064: below zero up to a missing share of 0.0315; weight above the cut 0.0029, 0.0029; bound for the full weights -0.0578
+cut at 2000, auroc large:20000 bound -0.051: below zero up to a missing share of 0.0252; weight above the cut 0.0032, 0.0032; bound for the full weights -0.0443
+cut at 2000, auroc large:10000 bound -0.031: below zero up to a missing share of 0.0154; weight above the cut 0.0081, 0.0081; bound for the full weights -0.0146
+cut at 2000, ap    regions     bound -0.092: below zero up to a missing share of 0.0060; weight above the cut 0.0010, 0.0038; bound for the full weights -0.0616
+cut at 2000, ap    divisions   bound -0.056: below zero up to a missing share of 0.0030; weight above the cut 0.0013, 0.0052; bound for the full weights -0.0175
+cut at 2000, ap    large:30000 bound -0.049: below zero up to a missing share of 0.0027; weight above the cut 0.0019, 0.0061; bound for the full weights -0.0026

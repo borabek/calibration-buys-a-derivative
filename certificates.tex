@@ -1,0 +1,591 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{libertinus}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,titlesec}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}\definecolor{soft}{HTML}{EEF3F7}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Certificates for Every Blend of a Survey},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt,leftmargin=1.6em}
+\newtheoremstyle{pl}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{pl}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{problem}{Open problem}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AUC}{\mathrm{AUROC}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cS}{\mathcal S}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nrm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Certificates for Every Blend of a Survey\par}\vspace{1.5mm}
+{\large Finite-sample guarantees for AUROC and average precision\par}\vspace{3mm}
+{Bora Ilban Bayrakci\par}\vspace{1mm}
+{\small Working draft, 26 December 2026. Not peer reviewed.\par}
+\end{center}
+
+\begin{abstract}\noindent
+A survey samples many groups, and one risk model ranks people better than another in each of them. Does it also do so on every blend of the populations behind the groups? We give finite-sample certificates for this claim, for the AUROC and for average precision, without assuming calibration. A certificate bounds a quadratic form for each pair of groups by its observed variance and closes with one semidefinite matrix. It pays nothing for the number of blends. The theorems cover households whose members depend on each other, survey weights with a cap, stratified samples without replacement, households drawn in bunches, errors in the weights, and people whom the survey misses. We also show what no method can do: if a single random start with a long step selects the whole sample, every valid bound can be nearly trivial. On the US survey of 2024, with code and plan locked before the download, gradient boosting beats naive Bayes on every blend of the nine census divisions by at least $0.064$ in AUROC and $0.056$ in average precision. This holds with 95\% confidence if the survey draws households like stratified sampling without replacement, for weights cut at a fixed number. The theorems and all registered certificates are machine-checked.
+\end{abstract}
+
+\section{Introduction}
+
+Model A ranks people better than model B in each of many groups. On a population that blends the groups B may still rank better, because a ranking compares people of different groups. How much can be hidden from an audit that looks at few groups at a time is the subject of the companion paper \cite{theory}. Here the blend is arbitrary, the scores need not be calibrated, and only a sample is available. We ask for a number $t$ such that, with a stated confidence, the advantage of B is at most $t$ on \emph{every} blend of the \emph{populations}.
+
+Four things make this harder than a confidence interval for one AUROC. The claim is about infinitely many blends. The members of a household resemble each other. Survey weights vary widely, and the heaviest household of the population is unknown. And the draws of a survey are not independent.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{lLLl}
+\toprule
+Certificate & Draws & Weights & Metric\\
+\midrule
+Theorem~\ref{thm:popcert} & independent people & none & AUROC\\
+Theorem~\ref{thm:varcert} & independent people, variance-based & none & AUROC\\
+Theorem~\ref{thm:hhcert}, Corollary~\ref{cor:weights} & independent households & known, with a cap & AUROC\\
+Theorem~\ref{thm:survey} & households, joint law at most $C$ times a product & off by a share $\eta$, cut & both\\
+Theorem~\ref{thm:design} & without replacement inside strata & off by a share $\eta$, cut & both\\
+Theorem~\ref{thm:bunch} & bunches of at most $D$ households each with its own start & off by a share $\eta$, cut & both\\
+Theorem~\ref{thm:guard} & as in Theorem~\ref{thm:design}, some people missing & as there & average precision\\
+\bottomrule
+\end{tabularx}
+\caption{The certificates, from the simplest to the most general.}\label{tab:certs}
+\end{table}
+
+Section~\ref{sec:cert} proves the theorems, first for independent draws and then for survey designs. Section~\ref{sec:apply} applies them to the American Community Survey of 2019, 2022, 2023 and 2024, with constants from 2018 on. The two analyses on new data were fixed in advance with an outside time stamp, but not entered in a public registry.
+
+\section{Setting}\label{sec:setting}
+
+There are $K$ groups. A person has an outcome $Y\in\{0,1\}$ and two scores in $[0,1]$. Group $g$ has a population, and $p_g$ is its share of positives. A blend is a weight vector $w$ in the simplex, and $p_w=\sum_gw_gp_g$. For a score, the \emph{credit} of a positive against a negative is $1$ if the positive has the higher score, $\frac12$ for a tie and $0$ otherwise. The AUROC on a blend is the mean credit of a random positive of the blend against a random negative. Average precision is the mean, over the positives of the blend, of the precision among the people with at least their score. Then $\Delta(w)$ is the value of B minus the value of A.
+
+For the AUROC, $\Delta(w)=w^\top Uw/w^\top Pw$ exactly. Here $P_{gh}$ is the probability that a random person of group $g$ is positive and one of group $h$ negative, and $U_{gh}$ is the mean credit of B minus that of A on such pairs, counted as $0$ otherwise. So if $t(P+P^\top)-(U+U^\top)$ is a positive semidefinite matrix plus one with nonnegative entries, then $\Delta\le t$ on every blend. Such a pair of matrices is a certificate, and it is found by convex optimisation. For more than four groups it need not exist for the best $t$. Exact auditing is coNP-hard \cite{theory}.
+
+\section{Certificates}\label{sec:cert}
+
+\subsection{Independent people, households and weights}
+
+The certificate above speaks about the people in the sample if $P$ and $U$ are computed from it. The first result makes it speak about the populations. Fix a sample of $n_g\ge2$ labelled people from each group. Among the pairs of different people with the first from group $g$ and the second from group $h$, let $\hat P_{gh}$ be the share with a positive first and a negative second. Let $\hat U_{gh}$ be the average over the same pairs of the credit of B minus the credit of A, counted as $0$ unless the first is a positive and the second a negative. Put
+\[
+v_{gh}=\frac4{n_g}+\frac4{n_h}\ \ (g\ne h),\qquad v_{gg}=\frac{16}{n_g}.
+\]
+
+\begin{theorem}[Certificate for the populations]\label{thm:popcert}
+Let all people be drawn independently, and let $0<\delta\le1$. With probability at least $1-\delta$ the following holds. Whenever $t\in[-1,1]$, a positive semidefinite matrix $S$ and a matrix $N$ satisfy
+\[
+t\,(\hat P+\hat P^\top)-(\hat U+\hat U^\top)=S+N,\qquad N_{gh}\ \ge\ \sqrt{\tfrac12\,v_{gh}\log\frac{K(K+1)}\delta}\quad\text{for all }g,h,
+\]
+the population AUROCs satisfy $\Delta(w)\le t$ on every blend with $0<p_w<1$. The numbers $t,S,N$ may be chosen after looking at the data.
+\end{theorem}
+\begin{proof}
+For two people $x,y$ let $m(x,y)=1$ if $x$ is a positive and $y$ a negative, and $0$ otherwise. Let $f(x,y)$ be $m(x,y)$ times the credit of B minus the credit of A. Put $k_t(x,y)=f(x,y)-t\,m(x,y)+f(y,x)-t\,m(y,x)$. For $g$ and $h$ let $W_{gh}(t)$ be the mean of $k_t$ for independent people from the two groups, and $\hat W_{gh}(t)$ its average over pairs of different people in the sample. Then $\hat W(t)=\hat U+\hat U^\top-t(\hat P+\hat P^\top)$ and
+\[
+\sum_{g,h}w_gw_hW_{gh}(t)=2\,p_w(1-p_w)\big(\Delta(w)-t\big).
+\]
+
+The average is unbiased, because no person is paired with themselves. For $\abs t\le1$ all values of $k_t$ lie in $[-1-t,1-t]$, an interval of length $2$ that contains $0$. So one person from group $g$ moves $\hat W_{gh}$ by at most $2/n_g$ if $g\ne h$, and by at most $4/n_g$ if $g=h$. The squares of these influences sum to $v_{gh}$. By McDiarmid's inequality \cite{mcdi}, $W_{gh}(t)$ exceeds $\hat W_{gh}(t)$ by $\sqrt{v_{gh}L/2}$ or more with probability at most $e^{-L}$. Take $L=\log(K(K+1)/\delta)$. There are $\frac12K(K+1)$ unordered pairs of groups. A union bound over them and over $t=\pm1$ costs exactly $\delta$. Both $W$ and $\hat W$ are affine in $t$, so the bound then holds for every $t\in[-1,1]$ at once.
+
+On this event $W(t)\le\hat W(t)+N=-S$ in every entry. Hence $\sum w_gw_hW_{gh}(t)\le-w^\top Sw\le0$, which is $\Delta(w)\le t$.
+\end{proof}
+
+A certificate for the sample needs only $N\ge0$. So the passage to the populations costs exactly the sampling error of each pair of groups, and nothing for the number of blends or for the search for $t$. Unlike in the bound for samples in \cite{theory}, no factor $1/(p_w(1-p_w))$ enters the condition, and the groups may have different sizes. The price is set by the smallest groups, since a single group is a blend too.
+
+That sampling error is computed from the range of the values, and in our data it is several times too large. The next theorem uses the variance. Cut every group at random into two halves. For a pair $g<h$ let $x_1,\dots,x_n$ be the sample from $g$ and $y_1,\dots,y_m$ the one from $h$. For $g=h$ let them be the two halves of the group. With $k_t$ as in the proof above, put
+\begin{gather*}
+\hat W=\frac1{nm}\sum_{i,j}k_t(x_i,y_j),\qquad Q=\frac1{nm}\sum_{i,j}k_t(x_i,y_j)^2,\\
+V=\frac1n\sum_i\Big(\frac1m\sum_jk_t(x_i,y_j)\Big)^2,\qquad V'=\frac1m\sum_j\Big(\frac1n\sum_ik_t(x_i,y_j)\Big)^2 .
+\end{gather*}
+Let $c(a)=\frac12+\frac a3+\frac{a^2}{4(1-a)}$ and $b=1+\abs t$. A \emph{tuning} for $(n,m,t)$ consists of numbers $\theta,\zeta,\alpha,s>0$, $\beta,\kappa\ge0$ and $a,a'\in[0,1)$ with
+\begin{equation}\label{eq:tuned}
+\begin{gathered}
+\theta b+2\beta b^2\le an,\qquad \theta b\le a'm,\qquad c(a)(1+\zeta)\theta^2\le\alpha n,\\
+4c(a)\beta(1+1/\zeta)s\le\kappa n,\qquad c(a')\theta^2\le\beta(1-\kappa)m .
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Certificate from the variance]\label{thm:varcert}
+Let all people be drawn independently. Fix two values $t_0<t_1$, and for each of them and each pair $g\le h$ a tuning and a number $\ell>0$, such that all the $e^{-\ell}$ together sum to at most $\delta$. These choices must not depend on the sample. Put
+\[
+R_{gh}(t)=R_{hg}(t)=\hat W+\frac{\alpha V+\beta V'+\ell}\theta .
+\]
+With probability at least $1-\delta$ the following holds. Whenever $Q\le s$ for each pair and both values of $t$, and for some $r\in[0,1]$
+\[
+-\big((1-r)R(t_0)+r\,R(t_1)\big)=S+N
+\]
+with $S$ positive semidefinite and $N\ge0$ in every entry, the population AUROCs satisfy $\Delta(w)\le(1-r)t_0+r\,t_1$ on every blend with $0<p_w<1$. The numbers $r,S,N$ may be chosen after looking at the data.
+\end{theorem}
+\begin{proof}
+\emph{One variable.} For $0\le a<1$ and $x\ge-a$ we have $e^{x-c(a)x^2}\le1+x$. If $x\ge0$, this follows from $\log(1+x)\ge x-\frac{x^2}2$. If $x=-y$ with $0\le y\le a$, then $-\log(1-y)\le y+\frac{y^2}2+\frac{y^3}3+\frac{y^4}{4(1-y)}\le y+c(a)y^2$.
+
+\emph{One pair.} Fix $t$ and $g\le h$. Write $k=-k_t$, so $\abs k\le b$, and let $\omega=-W_{gh}(t)$ be its mean for independent $x$ and $y$. Let $G=-\theta\hat W-\alpha V-\beta V'$. We show that $\E\big[e^G;\,Q\le s\big]\le e^{\theta\omega}$. Let $q_j$ be the mean of $k(x,y_j)$ over $x$ with $y_j$ fixed, and $\hat q_j=\frac1n\sum_ik(x_i,y_j)$. Since $-\hat q_j^2\le q_j^2-2q_j\hat q_j$,
+\[
+G\le\frac\beta m\sum_jq_j^2+\sum_iz_i-\alpha V,\qquad z_i=\frac1{nm}\sum_j(\theta-2\beta q_j)k(x_i,y_j).
+\]
+By \eqref{eq:tuned}, $\abs{z_i}\le a$. By Young's inequality and that of Cauchy and Schwarz,
+\[
+c(a)z_i^2\le\frac{c(a)(1+\zeta)\theta^2}{n^2}\Big(\frac1m\sum_jk(x_i,y_j)\Big)^2+\frac{4c(a)(1+1/\zeta)\beta^2}{n^2}\cdot\frac1m\sum_jq_j^2\cdot\frac1m\sum_jk(x_i,y_j)^2 .
+\]
+Summed over $i$, the first part is at most $\alpha V$. If $Q\le s$, the second is at most $\kappa\beta\cdot\frac1m\sum_jq_j^2$. So on this event
+\[
+G\le\frac{\beta(1+\kappa)}m\sum_jq_j^2+\sum_i\big(z_i-c(a)z_i^2\big).
+\]
+Given $y_1,\dots,y_m$, the $z_i$ are independent with mean $\frac1{nm}\sum_j(\theta-2\beta q_j)q_j$. The inequality in one variable and $1+x\le e^x$ bound the conditional mean of $e^{\sum_i(z_i-c(a)z_i^2)}$ by $\exp\big(\frac1m\sum_j(\theta q_j-2\beta q_j^2)\big)$. What remains is the mean over the $y_j$ of
+\[
+\prod_j\exp\Big(\frac{\theta q_j}m-\frac{\beta(1-\kappa)}mq_j^2\Big)\le\prod_j\exp\Big(\frac{\theta q_j}m-c(a')\frac{\theta^2q_j^2}{m^2}\Big)\le\prod_j\Big(1+\frac{\theta q_j}m\Big),
+\]
+where $\abs{\theta q_j/m}\le a'$. Its mean is $(1+\theta\omega/m)^m\le e^{\theta\omega}$.
+
+By Markov's inequality, $Q\le s$ and $G\ge\theta\omega+\ell$ hold together with probability at most $e^{-\ell}$. The second event is $W_{gh}(t)\ge R_{gh}(t)$.
+
+\emph{All pairs.} With probability at least $1-\delta$, no pair and neither value of $t$ has both $Q\le s$ and $W_{gh}(t)\ge R_{gh}(t)$. Let $t=(1-r)t_0+rt_1$. Since $W$ is affine in $t$, in every entry $W(t)\le(1-r)R(t_0)+rR(t_1)=-S-N\le-S$. The proof ends as before.
+\end{proof}
+
+The best choice of $\theta$ makes the error of a pair about $\sqrt{2\ell\,(V/n+V'/m)}$. These are the two terms of first order in the variance of $\hat W$, so nothing of first order is lost, apart from the use of second moments in place of variances. Cutting a group into halves costs nothing of first order either. The numbers $\ell$ may differ between pairs, and small groups can receive a larger part of $\delta$. Empirical Bernstein bounds for averages over pairs are known \cite{peel,nguyen}. We use the form above because its constants are explicit, it treats two samples of different sizes, and its proof is short enough to be machine-checked.
+
+Members of one household are not independent, so Theorem~\ref{thm:varcert} can use only one person from each. The next version draws whole households and uses everyone in them. A household $H$ is a finite list of people, with no assumption on how they depend on each other. Each member of a household with $j$ people gets a weight $\varpi_j\ge0$. The population of group $g$ is then the law of a person drawn from the households of $g$ in proportion to weight. Weight $1$ gives all people, and weight $1/j$ gives a random member of a random household. Let $\sigma(H)=\varpi_{\abs H}\abs H$, assume $\sigma\le\tau$ for every household, and put
+\[
+k_t(H,v)=\varpi_{\abs H}\sum_{u\in H}k_t(u,v),\qquad k_t(H,H')=\varpi_{\abs{H'}}\sum_{v\in H'}k_t(H,v).
+\]
+Large households make the range of $k_t(H,H')$ large, so two things change. The weights of the squares depend on the size of the household. And the range $b$ is replaced where possible by a bound $\mu_g$ on the true averages $\E k_t(H,v)$, with $H$ from group $g$. This $\mu_g$ is fixed in advance and tested on the sample.
+
+For households $x_1,\dots,x_n$ and $y_1,\dots,y_m$ from two groups, $x$ from group $g$, a tuning now consists of $\theta,\zeta,s,\Lambda>0$, $\kappa<1$ and $a,a'\ge0$ with $a\tau,a'\tau<1$ and
+\begin{equation}\label{eq:sized}
+\Lambda\le an,\qquad \theta\mu_g\le a'm,\qquad 4c(a\tau)(1+1/\zeta)s\le\kappa n .
+\end{equation}
+Put $\alpha(H)=c(a\sigma(H))\,(1+\zeta)\theta^2/n$ and $\beta(H)=c(a'\sigma(H))\,\theta^2/((1-\kappa)m)$, and
+\begin{gather*}
+\hat W=\frac1{nm}\sum_{i,j}k_t(x_i,y_j),\qquad Q=\frac1{nm}\sum_{i,j}\beta(y_j)k_t(x_i,y_j)^2,\qquad F=\max_v\Big|\frac1m\sum_jk_t(y_j,v)\Big|,\\
+V=\frac1n\sum_i\alpha(x_i)\Big(\frac1m\sum_jk_t(x_i,y_j)\Big)^2,\qquad V'=\frac1m\sum_j\beta(y_j)\Big(\frac1n\sum_ik_t(x_i,y_j)\Big)^2 .
+\end{gather*}
+The tuning \emph{fits the sample} if $Q\le s$ and $\theta F+2b\mu_g\cdot\frac1m\sum_j\beta(y_j)\sigma(y_j)^2\le\Lambda$. The \emph{test} of $\mu_g$ uses all $n_g$ households $x_i$ of the group, and constants $\theta_0>0$, $a_0\ge0$ and $\ell_0>0$ with $\theta_0b\le a_0n_g$ and $a_0\tau<1$. It is passed if for every person $v$
+\[
+\Big|\frac1{n_g}\sum_ik_t(x_i,v)\Big|+\frac1{\theta_0}\Big(\ell_0+\frac{c(a_0\tau)\theta_0^2}{n_g}\cdot\frac1{n_g}\sum_ik_t(x_i,v)^2\Big)\le\mu_g .
+\]
+
+\begin{theorem}[Certificate from households]\label{thm:hhcert}
+Let all households be drawn independently. Fix in advance two values $t_0<t_1$, for each of them and each group a test, and for each of them and each pair $g\le h$ a tuning and a number $\ell>0$, such that all the $e^{-\ell}$ and $e^{-\ell_0}$ together sum to at most $\delta$. Put $R_{gh}(t)=R_{hg}(t)=\hat W+(V+V'+\ell)/\theta$. With probability at least $1-\delta$ the following holds. Whenever all tests are passed, all tunings fit the sample, and for some $r\in[0,1]$
+\[
+-\big((1-r)R(t_0)+r\,R(t_1)\big)=S+N
+\]
+with $S$ positive semidefinite and $N\ge0$ in every entry, the population AUROCs satisfy $\Delta(w)\le(1-r)t_0+r\,t_1$ on every blend with $0<p_w<1$.
+\end{theorem}
+\begin{proof}
+\emph{One pair.} Suppose that $\abs{\E k_t(H,v)}\le\mu_g$ for every $v$. Write $k=-k_t$, $\sigma_i=\sigma(x_i)$, $\sigma_j'=\sigma(y_j)$, $\beta_j=\beta(y_j)$, and $\omega$ for the mean of $k(x,y)$. Let $q_j$ be the mean of $k(x,y_j)$ over $x$, so $\abs{q_j}\le\mu_g\sigma_j'$. As in the last proof, $G=-\theta\hat W-V-V'$ is at most $\frac1m\sum_j\beta_jq_j^2+\sum_iz_i-V$ with $z_i=\frac1{nm}\sum_j(\theta-2\beta_jq_j)k(x_i,y_j)$. Since $\abs{k(x_i,y_j)}\le b\sigma_i\sigma_j'$, a fitting tuning gives
+\[
+\abs{z_i}\le\frac{\sigma_i}n\Big(\theta F+\frac{2b\mu_g}m\sum_j\beta_j\sigma_j'^2\Big)\le\frac{\Lambda\sigma_i}n\le a\sigma_i .
+\]
+The bound on $c(a\sigma_i)z_i^2$ has the same two parts as before. The first sums to at most $V$. By Cauchy and Schwarz with the weights $\beta_j$, the second sums to at most $\frac{4c(a\tau)(1+1/\zeta)}n\,Q\cdot\frac1m\sum_j\beta_jq_j^2$, which is at most $\kappa\cdot\frac1m\sum_j\beta_jq_j^2$ when $Q\le s$. The condition with $F$ depends only on the $y_j$. So we may average over the $x_i$ first, and what remains is the mean over the $y_j$ of
+\[
+\prod_j\exp\Big(\frac{\theta q_j}m-\frac{(1-\kappa)\beta_j}mq_j^2\Big)=\prod_j\exp\Big(\frac{\theta q_j}m-c(a'\sigma_j')\frac{\theta^2q_j^2}{m^2}\Big),\qquad\Big|\frac{\theta q_j}m\Big|\le\frac{\theta\mu_g\sigma_j'}m\le a'\sigma_j' .
+\]
+As before it is at most $e^{\theta\omega}$. So the tuning fits and $\E k_t(x,y)\ge R_{gh}(t)$ with probability at most $e^{-\ell}$.
+
+\emph{The tests.} Suppose that the assumption on $\mu_g$ is false. Then there is one person $v^*$ with $\abs{\E k_t(H,v^*)}>\mu_g$, and $v^*$ does not depend on the sample. If the test is passed, the inequality at $v^*$ says that the average of $k_t(x_i,v^*)$ is far from its mean. The inequality in one variable, for $\theta_0k_t(x_i,v^*)/n_g$ or its negative, bounds the probability of this by $e^{-\ell_0}$. So one event for each group and each value of $t$ is enough, however many kinds of people there are.
+
+\emph{All pairs.} Let $\bar\sigma_g>0$ be the mean of $\sigma$ in group $g$. By independence, $\E k_t(x,y)=\bar\sigma_g\bar\sigma_hW_{gh}(t)$ for $x$ from $g$ and $y$ from $h$. With probability at least $1-\delta$ we get, for $t=(1-r)t_0+rt_1$, that $\bar\sigma_g\bar\sigma_hW_{gh}(t)\le-S_{gh}$ in every entry. The matrix with entries $S_{gh}/(\bar\sigma_g\bar\sigma_h)$ is positive semidefinite too. So the unknown mean sizes drop out, and the proof ends as before.
+\end{proof}
+
+\paragraph{Survey weights.} In a survey a person of weight $w$ stands for $w$ people. Let every person in a household carry a positive weight that belongs to the household like its other data. The \emph{weighted population} of a group gives a kind of person the mass that is proportional to the mean total weight of that kind in a household.
+
+\begin{corollary}[Certificate with survey weights]\label{cor:weights}
+Let no household have a total weight above $\tau$. Then Theorem~\ref{thm:hhcert} holds for the weighted populations, with
+\[
+\sigma(H)=\sum_{u\in H}w_u,\qquad k_t(H,v)=\sum_{u\in H}w_uk_t(u,v),\qquad k_t(H,H')=\sum_{v\in H'}w_vk_t(H,v).
+\]
+It stays true if $\sigma$ is replaced by a larger number of at most $\tau$ inside $c(\cdot)$, for each household.
+\end{corollary}
+\begin{proof}
+The proof of the theorem uses three facts about $k_t$ and $\sigma$: $\abs{k_t(H,v)}\le b\,\sigma(H)$, additivity over the members, and that the mean of $k_t(H,H')$ over two groups is $\bar\sigma_g\bar\sigma_hW_{gh}(t)$. All three hold here. For whole weights one can also read a person of weight $w$ as $w$ equal members with $\varpi=1$, since the theorem allows any dependence inside a household. Since $c$ is increasing, a larger number in it raises $V$, $V'$, $Q$, the left side of the second condition and that of the test. So whatever passes with the larger numbers passes with $\sigma$, for a bound that is no larger.
+\end{proof}
+
+The cap $\tau$ is an assumption about households that the sample may not contain. Without such an assumption nothing useful can be certified, and with it there is a price that no method avoids.
+
+\begin{proposition}[The price of the cap]\label{prop:floor}
+Fix two scores and $n$ households per sample from group $g$. Let $U$ be computed from the samples, and suppose that with probability at least $1-\delta$ it is an upper bound for $\Delta$ on group $g$, for all populations of households with total weight at most $\tau$. For the actual population of the group let $\bar\sigma$ be the mean weight of a household, $\pi\in(0,1)$ the weighted outcome rate, $D$ the difference on the group, and $e$ the difference between the shares of negatives that B and A rank below a positive person of some fixed kind $z$, with ties counted one half. Then for every $q\in[0,1)$, with probability at least $1-\delta/(1-q)^n$,
+\[
+U\;\ge\;\frac{(1-q)\bar\sigma\pi D+q\tau e}{(1-q)\bar\sigma\pi+q\tau}.
+\]
+\end{proposition}
+\begin{proof}
+Replace each household of the group with probability $q$ by one that has total weight $\tau$ and only positives of kind $z$. In the new population the positives consist of the old ones, with mass $(1-q)\bar\sigma\pi$, and new ones with mass $q\tau$. The law of the negatives is unchanged. So the difference on the group becomes the right side, and $U$ is below it with probability at most $\delta$. The new law of a household is at least $1-q$ times the old one. So every event has at least $(1-q)^n$ times its old probability, and under the old law $U$ is below the right side with probability at most $\delta/(1-q)^n$.
+\end{proof}
+
+With $(1-q)^n=2\delta$ the right side is a \emph{floor}: in at least half of all samples no valid method gives less. For small $D<0$ and $q\approx\log(1/2\delta)/n$, it is positive as soon as $\tau e\log(1/2\delta)>n\bar\sigma\pi\abs D$, up to a factor close to one. So a group needs about $\tau/\bar\sigma$ times as many households when the heaviest one weighs $\tau$ and not $\bar\sigma$.
+
+\subsection{Surveys}\label{sec:survey}
+
+Theorem~\ref{thm:hhcert} and Corollary~\ref{cor:weights} still ask for three things that a survey does not give: draws with one law in each group, exact weights, and a cap on weights that nobody has seen. The next theorem replaces them by weaker conditions, with constants that can be chosen for a survey, and it covers any symmetric pair function. It works with sums in place of averages, so the numbers of draws disappear.
+
+A household $H$ now has a true weight $d_v(H)\ge0$ for each kind of person $v$, with $\sigma(H)=\sum_vd_v(H)\le\tau$. Each group $g$ has a population $\nu_g$ and two halves of draws, and the draws may all have different laws. We only ask that the expected total weight vector of each half is a positive multiple of $\nu_g$, with an unknown factor. The sample shows weights $w_v(H)$ with $\abs{w_v(H)-d_v(H)}\le\eta\,w_v(H)$. For a symmetric $k$ with $\abs k\le b$ let $k(H,v)=\sum_ud_u(H)k(u,v)$ and $k(H,H')=\sum_vd_v(H')k(H,v)$. For two lists of draws $x_i$, $y_j$ and constants as in \eqref{eq:sized} with $n=m=1$, put $\alpha(H)=c(a\sigma(H))(1+\zeta)\theta^2$, $\beta(H)=c(a'\sigma(H))\theta^2/(1-\kappa)$ and
+\[
+R=\sum_{i,j}k(x_i,y_j)+\frac1\theta\Big(\sum_i\alpha(x_i)\Big(\sum_jk(x_i,y_j)\Big)^2+\sum_j\beta(y_j)\Big(\sum_ik(x_i,y_j)\Big)^2+\ell\Big).
+\]
+Fits and tests are those of Theorem~\ref{thm:hhcert} with sums, and $\mu_g$ bounds $\abs{\sum_i\E k(x_i,v)}$. Let $R_{gh}$ be this number for all draws of $g$ against all draws of $h$ if $g\ne h$, and $R_{gg}$ four times this number for the two halves of $g$. If $\eta>0$, every $R$, fit and test is replaced by an upper bound over all true weights that the reported ones allow. A linear function $f$ of the kinds is \emph{passed} in $g$ if $\sum_if(x_i)+\frac1{\theta}\big(\ell+c(a\tau)\theta^2\sum_if(x_i)^2\big)\le0$ in the same sense, where $f(H)=\sum_vd_v(H)f(v)$, $\abs f\le1$ and $\theta\le a<1/\tau$.
+
+\begin{theorem}[Certificate from a survey]\label{thm:survey}
+Let the joint law of all draws be at most $C$ times the product of their single laws. Fix two pair functions $k_0,k_1$, linear functions $f_1,\dots,f_J$ and all constants in advance, with all $e^{-\ell}$ together at most $\delta$. With probability at least $1-C\delta$ the following holds. Whenever all tests are passed, all tunings fit, all $f_j$ are passed in all groups, and for some $r\in[0,1]$ the matrix $-((1-r)R(k_0)+rR(k_1))$ is a positive semidefinite matrix plus one with entries $\ge0$, then $\iint\big((1-r)k_0+rk_1\big)\dd\nu_w\dd\nu_w\le0$ on every blend $\nu_w=\sum_gw_g\nu_g$, and $\int f_j\dd\nu_g\le0$ for all $j$ and $g$.
+\end{theorem}
+\begin{proof}
+Let the draws be independent first. The proof of Theorem~\ref{thm:hhcert} bounds an exponential moment one draw at a time, by $\E e^{z-c(a)z^2}\le1+\E z\le e^{\E z}$. The factors need not be equal, and their product depends only on the sum of the means. That sum is $S_{g}S_{h}\iint k\dd\nu_g\dd\nu_h$ for the unknown factors $S_g,S_h$ of the two lists. So a pair, a test and a linear function fail with probability at most $e^{-\ell}$ each, for the true weights. An upper bound over all true weights that are allowed is at least as large as the value at the actual ones, whatever pattern the errors have. On a diagonal entry let $S,S'$ be the factors of the halves and $m=\iint k\dd\nu_g\dd\nu_g$ for the mixed function $k$. The certificate gives $4SS'm\le R_{gg}\le0$. So $m\le0$, and $(S+S')^2m\le4SS'm$. Hence all entries are bounded as in Theorem~\ref{thm:hhcert}, and the factors drop out as the mean sizes did. If the joint law is at most $C$ times the product, every event has at most $C$ times its probability under the product.
+\end{proof}
+
+For the AUROC, $k_0$ and $k_1$ are the functions $k_t$ at $t_0$ and $t_1$. Average precision is not a quadratic form on blends, but it lies below one. Let $e$ be the total mass of a blend, not normalised, and $p$ the mass of positives. For a value $s$ of a score let $P$ be the mass of the positives with this value, $U$ that of the positives with value at least $s$, and $N$ that of all people with value at least $s$. With tied people flagged together, average precision is $\frac1p\sum_sPU/N$.
+
+\begin{lemma}[A quadratic form above average precision]\label{lem:apform}
+Let $N\ge fe$ with $f>0$. For all real $\rho,\sigma$ and $c>0$
+\[
+-\frac{\big((P-\sigma N)-c(U-\rho N)\big)^2}{4cf}\;\le\;e\,\frac{PU}N-e\big(\rho P+\sigma U-\rho\sigma N\big)\;\le\;\frac{\big((P-\sigma N)+c(U-\rho N)\big)^2}{4cf}.
+\]
+Both bounds are equalities if $\rho=U/N$ and $\sigma=P/N$.
+\end{lemma}
+\begin{proof}
+The middle is $\frac eN(P-\sigma N)(U-\rho N)$. Use $-(x-cy)^2\le4cxy\le(x+cy)^2$ and $0<\frac eN\le\frac1f$.
+\end{proof}
+Sum the upper bound over the values of B and the lower one over those of A, and subtract $t\,ep$. The result is a quadratic form in the blend, given by a symmetric pair function, which is at least $ep\,(\Delta-t)$ for the difference $\Delta$ in average precision. The condition $N\ge fe$ is linear in the blend, so it holds on all blends if it holds in every group. These are the linear functions in Theorem~\ref{thm:survey}. The references $\rho,\sigma$ and the numbers $c,f$ are fixed in advance, and a poor choice only makes the bound weaker.
+
+\paragraph{How the conditions are met.} \emph{Constants.} A random fifth of the households of the survey itself, the pilot, fixes them all, and the certificate uses the other households. So no allowance for a change between years is needed. \emph{Cap.} We cut the total weight of a household at $\tau$, the members in proportion, and certify the population with these weights. This is a definition and not an assumption. Proposition~\ref{prop:floor} shows what the full weights would cost. \emph{Laws.} The two halves are balanced inside every cell of year, state and small area, so only the draws of one cell need the same law. \emph{Dependence.} A joint law with factor $C$ costs $\log C$ in each $\ell$. This covers, for example, independent draws under a condition of probability $1/C$. It does not cover drawing without replacement at a useful price if a large part of a population is drawn.
+
+\subsection{Samples without replacement}\label{sec:design}
+
+Theorem~\ref{thm:survey} needs a joint law close to a product. A survey draws households without replacement, at different rates in different places, and the factor $C$ of such a design is far too large to be useful. The next result removes the product. The inequality that takes its place is the one that the proofs above really use.
+
+\begin{definition}\label{def:tame}
+Let $Q$ be a law of finitely many draws $x_1,\dots,x_n$ from a finite set $V$, and for $v\in V$ let $M_v$ be the expected number of draws equal to $v$. The law is \emph{tame} if for every $\varphi:V\to[0,\infty)$
+\[
+\E_Q\prod_i\varphi(x_i)\;\le\;\exp\Big(\sum_{v\in V}M_v\,(\varphi(v)-1)\Big).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:tame}
+The following laws are tame: independent draws with any single laws; a simple random sample without replacement of $n$ from a list of $N\ge n$ units; and all draws of finitely many independent tame samples together. So a stratified sample is tame, whatever the strata and their rates are.
+\end{lemma}
+\begin{proof}
+For independent draws use $\E\varphi(x_i)\le e^{\E\varphi(x_i)-1}$. For independent samples multiply the inequalities; the $M_v$ add up. Now let $x$ be a sample without replacement from a list $h$, and $a_j=\varphi(h_j)$. The left side is the average of $\prod_{j\in I}a_j$ over the sets $I$ of $n$ places. By Maclaurin's inequality it is at most $\big(\frac1N\sum_ja_j\big)^n\le\exp\big(\frac nN\sum_j(a_j-1)\big)$, and $M_v=\frac nN\#\{j:h_j=v\}$.
+\end{proof}
+Systematic sampling with one random start is not tame in general. In a list that alternates between two types, all draws can be equal.
+
+Now let every group have one tame sample, all of them independent, whose expected total weight vector is a positive multiple of $\nu_g$ with an unknown factor. For two different groups the proof of Theorem~\ref{thm:survey} goes through without change, because it only uses exponential moments of products over the draws. But a tame sample cannot be split into two independent halves, so the entries inside a group need another idea. We bound the pair function by squares of linear functions.
+
+Let $F_1,\dots,F_m$ be functions of the kinds with $\abs{F_i}\le1$, and $\lambda_1,\dots,\lambda_m$ real numbers with $k(u,v)\le\sum_i\lambda_iF_i(u)F_i(v)$ for all $u,v$. Let $z_i$ be the expected total of $F_i$ over the sample of a group. For all references $r_i$ and all $c$,
+\begin{equation}\label{eq:mirror}
+\sum_i\lambda_iz_i^2=c\sum_i2\lambda_ir_iz_i-c^2\sum_i\lambda_ir_i^2+\sum_i\lambda_i(z_i-cr_i)^2 .
+\end{equation}
+The first sum on the right is the expected total of one linear function, $T=\sum_i2\lambda_ir_iF_i$. The last one is small if $cr$ is close to $z$. So a bound needs only expected totals of linear functions, that is, sums over single households. Let $\overline T$ be an upper bound for the total of $T$, and $\underline z_i\le z_i\le\overline z_i$ bounds for the others, each computed as in the definition of a passed function, with its own $\ell$ and $\theta$. Then put
+\[
+R_{gg}=c\overline T-c^2\sum_i\lambda_ir_i^2+\sum_{\lambda_i>0}\lambda_i\max\big(\overline z_i-cr_i,\;cr_i-\underline z_i\big)^2,\qquad c>0 .
+\]
+The number $c$ may depend on the sample, since the bounds hold for all $c$ at once. The references may not. We take them, like all constants, from an earlier year. No part of the sample is lost to halves or to a pilot.
+
+\begin{theorem}[Certificate from a tame sample]\label{thm:design}
+Let the samples of the groups be independent and tame, and let the joint law of all draws be at most $C$ times this one. Take $R_{gh}$ as in Theorem~\ref{thm:survey} for $g\ne h$ and $R_{gg}$ as above, with all constants fixed in advance and all $e^{-\ell}$ together at most $\delta$. Then the conclusion of Theorem~\ref{thm:survey} holds with probability at least $1-C\delta$.
+\end{theorem}
+\begin{proof}
+Let $C=1$. For a function $f$ of a household put $\varphi=e^{-\theta f-c(a)\theta^2f^2}\le1-\theta f$. Tameness gives $\E\prod_i\varphi(x_i)\le e^{-\theta\sum_vM_vf(v)}$, so the bound for the expected total of $f$ fails with probability at most $e^{-\ell}$. For two groups fix the sample of one of them and apply this to the other, then integrate; this is the proof of Theorem~\ref{thm:hhcert} with the product replaced by the definition. On the event that no bound fails, \eqref{eq:mirror} shows that $R_{gg}$ is at least $\iint k\dd M_g\dd M_g$, where $M_g$ is the expected total weight vector of the sample of $g$. This is linear in $k$ for fixed bounds, so the same holds for $(1-r)k_0+rk_1$. The rest is as before.
+\end{proof}
+
+In a group with $N$ households in the sample the last sum in \eqref{eq:mirror} is of order $1/N$ relative to the entry, and the other errors are of order $1/\sqrt N$. We find the functions $F_i$ from the eigenvectors of the pair function in the metric of the earlier sample, and close the remaining gap, including all rounding, with one constant function.
+
+\begin{proposition}[People outside the survey]\label{prop:cover}
+Let $\Delta\le t\le1$ for the AUROC on every blend of the $\nu_g$. Let further people $\kappa_g$ add at most the share $\eps$ to the positives and at most the share $\eps$ to the negatives of each group, with any scores. Then
+\[
+\Delta\;\le\;1-\frac{1-t}{(1+\eps)^2}
+\]
+on every blend of the $\nu_g+\kappa_g$. For $t<0$ this is negative as long as $\eps<\sqrt{1-t}-1$.
+\end{proposition}
+\begin{proof}
+On a blend let $P,N$ be the masses of positives and negatives without the additional people, and $P'\le(1+\eps)P$, $N'\le(1+\eps)N$ with them. The difference in AUROC is an average over pairs of a number that is at most $1$. The old pairs contribute at most $tPN$, all others at most $P'N'-PN$. So $\Delta\le1-(1-t)PN/(P'N')$.
+\end{proof}
+For average precision a few new people at the top of a list can cost more than their share. Let $\Lambda(x)=x\log(1+1/x)$.
+
+\begin{proposition}[The same for average precision]\label{prop:coverap}
+Let $\Delta\le t$ for average precision on every blend of the $\nu_g$, with tied people flagged together. Let further people add at most the share $\eps$ to the positives of each group, and negatives of mass at most $\eta$ times these positives, with any scores and $\eps,\eta>0$. Then $\Delta\le t+2\eps+\Lambda(\eps)+\Lambda(\eta)$ on every blend of all people.
+\end{proposition}
+\begin{proof}
+On a blend let $p$ be the old mass of positives, $P_s$ that with value $s$, and $U_s,V_s$ the old masses of positives and negatives with value at least $s$. If new people of masses $a\le\eps p$ and $b\le\eta p$ are among those with value at least $s$, then
+\[
+\frac{U_s+a}{U_s+a+V_s+b}-\frac{U_s}{U_s+V_s}\le\frac{\eps p}{U_s+\eps p},\qquad\frac{U_s}{U_s+V_s}-\frac{U_s+a}{U_s+a+V_s+b}\le\frac{\eta p}{U_s+\eta p}.
+\]
+Since $1-1/y\le\log y$, the sum $\sum_sP_s/(U_s+xp)$ telescopes to at most $\log(1+1/x)$. So $\sum_sP_s\,xp/(U_s+xp)\le p\,\Lambda(x)$. For B the new positives add at most $\eps p$ to the sum, and the division by a larger number of positives does not raise it. For A that division costs at most $\eps$, since average precision is at most one.
+\end{proof}
+Both bounds also cover the weight above the cut, with its shares of the positives and negatives in each group.
+
+\subsection{Households drawn together, and what one random start can prove}\label{sec:bunch}
+
+Many surveys walk through a sorted list with a fixed step. One random start then selects many households at once, and nothing is known about how they depend on each other. Such a sample is not tame. The next condition says how far it may be from it.
+
+\begin{definition}\label{def:loose}
+Let $D\ge1$ be a whole number. In the setting of Definition~\ref{def:tame} the law $Q$ is \emph{$D$-tame} if for every $\varphi:V\to[0,\infty)$
+\[
+\E_Q\prod_i\varphi(x_i)\;\le\;\exp\Big(\frac1D\sum_{v\in V}M_v\,\big(\varphi(v)^D-1\big)\Big).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:loose}
+Let a sample consist of bunches of at most $D$ units, with any dependence inside a bunch, and let the sample of the bunches be tame. Then it is $D$-tame. Independent $D$-tame samples together are $D$-tame. So a systematic sample is $D$-tame if every segment of the list that gives at most $D$ units has its own independent random start, for any order of the list, any steps and any strata.
+\end{lemma}
+\begin{proof}
+Fill up short bunches with an empty unit on which $\varphi=1$. By the inequality of the arithmetic and geometric means, a bunch $a$ with units $u_1,\dots,u_D$ has $\psi(a)=\prod_j\varphi(u_j)\le\frac1D\sum_j\varphi(u_j)^D$. Apply Definition~\ref{def:tame} to $\psi$ and the sample of bunches. Its exponent is at most $\sum_aM_a\frac1D\sum_j(\varphi(u_j)^D-1)$, and the expected number of draws of a unit is the sum over the bunches that contain it. For a systematic sample a bunch is the set of units that one start selects. These bunches are drawn independently, one per segment.
+\end{proof}
+
+\begin{theorem}[Certificate from a sample in bunches]\label{thm:bunch}
+In Theorem~\ref{thm:design} let the samples of the groups be $D$-tame instead of tame, and let all $e^{-\ell/D}$ together be at most $\delta$. Then its conclusion holds with probability at least $1-C\delta$.
+\end{theorem}
+\begin{proof}
+For a function $f$ of a household put $\varphi=e^{-(\theta f+c(a)\theta^2f^2)/D}$. Then $\varphi^D\le1-\theta f$, so $\E\prod_i\varphi(x_i)\le e^{-\theta\sum_vM_vf(v)/D}$. This is the inequality in the proof of Theorem~\ref{thm:design} with every exponent divided by $D$. The same holds for two groups, where the inequality is used twice. So each bound fails with probability at most $e^{-\ell/D}$.
+\end{proof}
+The sample has to pay for its bunches. The numbers $\ell$ grow by the factor $D$, and the widths by about $\sqrt D$, as if only every $D$-th household counted. The condition on the number of starts cannot be dropped, as the next result shows.
+
+\begin{proposition}[What a few random starts can prove]\label{prop:start}
+Each of $T$ segments of a list has $s$ possible starts, chosen independently with equal chances, so there are $s^T$ choices. A choice shows the kinds of its units. Let $\theta(h)$ be any quantity that depends on the whole list $h$. Call a rule $U$ valid if it is computed from what is shown and $U\ge\theta(h)$ with probability at least $1-\delta$ for every list $h$. Let $m=\lfloor\delta s^T\rfloor$.
+\begin{enumerate}[label=(\alph*)]
+\item Let there be finitely many lists, and fix a list $h$ and a number $c$. Every valid rule returns at least $c$ on all but at most $m$ choices if and only if for every $m+1$ choices there is a list $h'$ that shows the same units as $h$ under all of them and has $\theta(h')\ge c$.
+\item Let $h'$ differ from $h$ only in the segments of a set $J$, and there only outside the units that the starts $r_J$ show. Given the starts $r_J$ on $J$, $U<\theta(h')$ has probability at most $\delta s^{\abs J}$ when the list is $h$ and $U$ is valid.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Suppose the condition holds and some valid rule returns less than $c$ on $m+1$ choices. Take $h'$ for them. Under $h'$ the rule sees the same units on these choices and returns less than $c\le\theta(h')$. That is a failure on $m+1$ choices, which is not allowed. Now suppose the condition fails for a set $R$ of $m+1$ choices. Let $b$ be the largest $\theta(h')$ over the lists that agree with $h$ on what $R$ shows, so $b<c$. The rule returns $b$ if the choice is in $R$ and the units shown are those of $h$, and the maximum of $\theta$ otherwise. It never fails on a list that agrees with $h$ on $R$. On any other list at least one choice of $R$ shows something different, so it fails on at most $m$ choices. It is valid and returns less than $c$ on $m+1$ choices.
+
+(b) If the starts on $J$ are $r_J$, then $h$ and $h'$ show the same units, whatever the other starts are. So $U<\theta(h')$ has the same conditional probability under both lists. Under $h'$ its probability is at most $\delta$, and the condition has probability $s^{-\abs J}$.
+\end{proof}
+Take one start, a step of $s=100$ and $\delta=\frac1{20}$. Then $m=5$, and $94\%$ of the list may be anything. Suppose that every start has the same numbers of positives and of negatives. In $h'$ let B order all pairs of units outside the six starts correctly and let A order none of them correctly. The difference in AUROC is at least $2\cdot0.94^2-1>0.76$. So with probability at least $95\%$ every valid bound is above $0.76$, however long the list is and whatever it shows. A certificate from a single start must therefore assume something about the order of the list. Theorem~\ref{thm:bunch} assumes nothing about the order, but it needs many independent starts with at most $D$ units each.
+
+\subsection{Missing people inside the certificate}\label{sec:guard}
+
+Proposition~\ref{prop:coverap} is safe but wasteful, because it adds the worst case after the certificate. The worst places for missing people are known before. For the difference of B and A they are positives at the highest score of B and negatives at the highest score of A. So we put such people into every household and certify the enlarged sample.
+
+Give both scores one new value below all others. For a population $\nu$ with mass $p$ of positives and $n$ of negatives let $\nu^\eps$ be $\nu$ with mass $\eps p$ of positives at the highest value of B and the new value of A, and mass $\eps n$ of negatives at the highest value of A and the new value of B. This map is linear, so it can be applied to each household, and blends of the $\nu_g^\eps$ are the enlarged blends of the $\nu_g$.
+
+\begin{theorem}[Average precision with missing people]\label{thm:guard}
+Let $\kappa_g\ge0$ have at most $\eps$ times the positives and at most $\eps$ times the negatives of $\nu_g$, with any scores among the old values, and flag tied people together. If the difference in average precision is at most $t$ on every blend of the $\nu_g^\eps$, then on every blend of the $\nu_g+\kappa_g$
+\[
+\Delta\;\le\;t+\frac{2\eps}{1+\eps}.
+\]
+So if a certificate of Theorem~\ref{thm:design} accepts $t$ for the households with their additional members, this holds with probability at least $1-C\delta$, for all $\kappa_g$ at once.
+\end{theorem}
+\begin{proof}
+On a blend let $P_s,U_s,V_s$ be as in the proof of Proposition~\ref{prop:coverap}, for each score, let $x=\eps p$ and $c=\eps n$, and let $a\le x$ be the mass of the new positives. Put
+\[
+X=\sum_sP^B_s\,\frac{U^B_s+x}{U^B_s+x+V^B_s},\qquad Y=\sum_sP^A_s\,\frac{U^A_s}{U^A_s+V^A_s+c}.
+\]
+With the people of $\kappa$ the sum in the average precision of B is at most $X+a$, and that of A is at least $Y$. So $\Delta\le(X-Y+a)/(p+a)\le(X-Y+x)/(p+x)$, since $X-Y\le p$. In the enlarged population the sum of B is at least $X$. The sum of A is $Y$ plus the term of the new value, which is at most $x$. So $X-Y\le(p+x)t+x$, and $2x/(p+x)=2\eps/(1+\eps)$.
+\end{proof}
+
+\section{The American Community Survey}\label{sec:apply}
+
+The two models are gradient boosting (A) and naive Bayes (B). They predict whether a working adult earns more than \$50{,}000 and were trained and calibrated on the survey of 2018, as described in \cite{theory}. There a certificate for the sample is accepted for all 51 groups. Here we ask about the populations.
+
+\subsection{First certificates, on the survey of 2019}\label{sec:y2019}
+
+\paragraph{Without survey weights.} Both scores are grouped into 12 levels with cut points from 2018. For Theorems~\ref{thm:popcert} and~\ref{thm:varcert} we keep one adult per household, chosen at random, because members of one household are not independent. This leaves $1{,}010{,}624$ of the $1{,}672{,}300$ adults. Theorem~\ref{thm:hhcert} uses them all. This analysis was not registered. Each row holds at the 95\% level on its own.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Smallest & Bound for & \multicolumn{3}{c}{One adult per household} & All adults\\
+Groups & group & the sample & Thm.~\ref{thm:popcert} & Thm.~\ref{thm:varcert} & Thm.~\ref{thm:hhcert} & Thm.~\ref{thm:hhcert}\\
+\midrule
+4 census regions & 181{,}577 & $-0.076$ & $-0.045$ & $-0.073$ & $-0.073$ & $-0.074$\\
+9 census divisions & 50{,}961 & $-0.068$ & $0.005$ & $-0.061$ & $-0.064$ & $-0.062$\\
+51 states & 1{,}964 & $-0.053$ & $0.36$ & $-0.016$ & $-0.019$ & $-0.006$\rlap{$^*$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The smallest group is counted in households. The last four columns are bounds for the populations. In the first three of these the population is a random adult of a random household, in the last it is all adults. $^*$Households with at most four working adults, which hold 98.1\% of them.
+
+With the range alone, boosting is better by at least $0.045$ on every blend of the four regions. For the divisions that theorem excludes only that naive Bayes is better by more than $0.005$, and for the states it says almost nothing. The variance decides all three rows. With whole households, boosting is better by at least $0.019$ on every blend of the 51 state populations, although the smallest state has fewer than 2000 households. All bounds for the populations except $0.36$, which comes from a numerical search alone, were checked in exact fractions by the formal checker.
+
+For Theorems~\ref{thm:varcert} and~\ref{thm:hhcert} we took $t_0=-0.08$ and $t_1=0$. The tunings and the split of $\delta$ were computed from the 2018 data and the sizes of the 2019 groups. The methods were developed after the 2019 data had been used for the column with Theorem~\ref{thm:popcert}. The draw of one adult per household and the halves are random. Two other draws gave $-0.015$ and $-0.020$ for the states, $-0.061$ and $-0.060$ for the divisions, and $-0.073$ twice for the regions. The table shows the first draw. With whole households only the halves are random. Two other splits gave the same bounds for regions and divisions in both columns. For the states and one adult per household, one split gave $-0.019$ again, and in the other the sample left the ranges of the plan, so there was no certificate. For all adults in the states, the two splits gave $-0.006$ and $-0.007$.
+
+The limit of four adults per household was chosen after we had seen the 2019 results. On the first split, a limit of five also gives $-0.006$ and a limit of six gives $0$, while eight and twenty give no certificate, because one large household can then move the smallest states too much. On another split a limit of five gives none. With limits of two and three a test of some $\mu_g$ fails. So using every adult pays off for large groups only. For the states it is better to average over the members of a household, which is what the weights $1/j$ do.
+
+In this table a population is the one that the survey draws from in a group, without its weights, and the draws are treated as independent.
+
+\paragraph{With survey weights.} Corollary~\ref{cor:weights} turns this into statements about the working adults of the country. It uses all households, with the person weights of the survey. We assume that no household has a total weight above $\tau=6000$. The largest in the data is 4744 in 2018 and 5243 in 2019, and the mean in 2019 is 171. The floor is the largest one over the groups, for a population that looks like the 2019 sample.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Smallest & Share of & Weighted & Certified & \\
+Groups & group & the weight & sample & bound & Floor\\
+\midrule
+4 census regions & 181{,}577 & 100\% & $-0.077$ & $-0.073$ & $-0.076$\\
+9 census divisions & 50{,}961 & 100\% & $-0.069$ & $-0.054$ & $-0.064$\\
+10 states, at least 30{,}000 households & 30{,}931 & 54\% & $-0.068$ & $-0.041$ & $-0.062$\\
+17 states, at least 20{,}000 & 21{,}052 & 70\% & $-0.066$ & $-0.022$ & $-0.053$\\
+23 states, at least 15{,}000 & 16{,}048 & 81\% & $-0.066$ & $-0.006$ & $-0.053$\\
+30 states, at least 10{,}000 & 10{,}883 & 90\% & $-0.064$ & none & $-0.041$\\
+39 states, at least 5{,}000 & 5{,}130 & 96\% & $-0.063$ & none & $-0.015$\\
+51 states & 1{,}964 & 100\% & $-0.062$ & none & $0.029$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So boosting is better by at least $0.054$ on every blend of the nine divisions, now with people counted as the survey counts them. For the 51 states there is no certificate, and there cannot be a useful one. In four states (North Dakota, South Dakota, Vermont and Wyoming, with 0.9\% of the weight) the floor is positive. If the populations look like the sample, no valid method can show under this cap that boosting is better in all four, except in at most half of all samples. A cap of 4000 would bring the floor just below zero, but the 2019 data already contains six heavier households. Between the floor and our bounds there is room, most of all for the 30 and the 39 states, where we do not know whether a better method would succeed.
+
+The five certified bounds were accepted by the formal checker. Tunings come from the 2018 data and the sizes of the 2019 groups. This analysis was not registered, and three choices were made after seeing 2019. The cap was chosen with both years in view. In first estimates we also tried 3000, which both years violate. The limits on the number of households in the table were chosen on the 2019 results, and all limits that we tried are shown. The plan allows for a change of the mean squared weight from 2018 to 2019. We first allowed 3\%, and the 2019 sample left the ranges of the plan by up to 8\% of one constant. We then allowed 10\%. Other random halves gave the same bounds: three for regions and divisions, and two for each set of states with a certificate. The draws are treated as independent, and the weight of a person as a fixed property of the household. The survey draws by area and adjusts its weights afterwards, so both are simplifications. Section~\ref{sec:s5} repeats the analysis without these weak points, on new data and with a plan fixed in advance.
+
+\subsection{Population certificates fixed in advance, 2022 and 2023}\label{sec:s5}
+
+The certificates of Section~\ref{sec:y2019} were computed after we had seen the data, and their first plan had failed. So we wrote down a new analysis on 2018 and 2019, with Theorem~\ref{thm:survey} in place of the earlier ones, locked it with an outside time stamp, and ran it once on the surveys of 2022 and 2023 together. These files had been used before only for a test of reversals between other models \cite{theory}. The two scores are again gradient boosting (A) and naive Bayes (B), trained on 2018 and grouped into 12 levels. There are $2{,}091{,}234$ households with $3{,}457{,}106$ working adults, in $4924$ cells of year, state and small area. The cut at $\tau=1000$ keeps $98.6\%$ of the weight.
+
+The main family has eight certificates with error probability $1/160$ each. So all of them hold together with probability at least $95\%$, under the conditions of the theorem with $C=1$ and exact weights. The states are those with at least 10{,}000, 20{,}000 or 30{,}000 sampled households in 2019. Five variants, each at $5\%$, show what other conditions cost.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Weighted & Certified & Weights off & Joint law & Cut at & 2022 & 2023\\
+Groups & sample & bound & by $1/50$ & $C=10^8$ & $2000$ & alone & alone\\
+\midrule
+\multicolumn{8}{l}{\emph{AUROC}}\\
+4 census regions & $-0.083$ & $\mathbf{-0.079}$ & $-0.073$ & $-0.076$ & $-0.079$ & $-0.078$ & $-0.079$\\
+9 census divisions & $-0.073$ & $\mathbf{-0.063}$ & $-0.057$ & $-0.055$ & $-0.063$ & $-0.061$ & $-0.063$\\
+17 states & $-0.074$ & $\mathbf{-0.055}$ & $-0.051$ & $-0.026$ & $-0.050$ & $-0.043$ & $-0.041$\\
+30 states & $-0.068$ & $\mathbf{-0.035}$ & $-0.033$ & none & $-0.031$ & $-0.020$ & $-0.010$\\
+\midrule
+\multicolumn{8}{l}{\emph{Average precision}}\\
+4 census regions & $-0.105$ & $\mathbf{-0.099}$ & $-0.077$ & $-0.091$ & $-0.099$ & $-0.097$ & $-0.095$\\
+9 census divisions & $-0.097$ & $\mathbf{-0.067}$ & $-0.046$ & $-0.032$ & $-0.065$ & $-0.059$ & $-0.058$\\
+10 states & $-0.102$ & $\mathbf{-0.063}$ & $-0.043$ & none & $-0.062$ & $-0.038$ & $-0.050$\\
+17 states & $-0.088$ & $\mathbf{-0.022}$ & $-0.006$ & none & $-0.008$ & none & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All eight certificates of the main family exist, and all are below zero. On the working population of these years, with weights cut as described, boosting ranks better than naive Bayes on every blend of the nine divisions, by at least $0.063$ in AUROC and $0.067$ in average precision. For the 30 states, where the analysis with survey weights of Section~\ref{sec:y2019} gave no certificate, the margin in AUROC is at least $0.035$. With weights that are off by up to $2\%$, in any pattern, the bounds in AUROC are weaker by at most $0.006$ and those in average precision by at most $0.022$. This compares a variant at $5\%$ with the main family at $1/160$, so the pure cost of the errors is somewhat larger. With the factor $10^8$ five of the eight remain, and on 2022 or 2023 alone seven. The formal checker accepted all 43 certificates.
+
+We had registered six predictions, and five hold. The fourth was that average precision on 17 states would give no certificate, and it does. We had estimated the results from the 2019 sample counted twice. The later samples show a larger distance between the two models.
+
+\paragraph{How far from independent are the draws?} The survey publishes 80 replicate weights that reproduce the error of its actual design. On the 2019 file we compared them with independent households, with one law in each group or in each cell, for the averages over pairs of groups that enter the certificates. The ratio of the two standard errors has a median between $0.97$ and $1.06$ over regions, divisions and the 17 states and both metrics, and single ratios lie between $0.71$ and $1.22$. So independence is a fair description on the whole, and a little optimistic for some pairs. This is a check on standard errors and not a proof about the joint law.
+
+\paragraph{Limits.} The statements are about blends of the sampled groups with the cut weights. People whom the survey does not reach are not covered. The time stamp proves when the plan existed, but it is not an entry in a public registry. Section~\ref{sec:s6} replaces independent draws by draws without replacement inside strata.
+
+\subsection{Samples without replacement, on the survey of 2024}\label{sec:s6}
+
+Three limits of the last analysis can be removed. It treats the draws inside each group as independent, it spends a fifth of the sample on constants, and its files had been used before. Theorem~\ref{thm:design} covers a survey that draws households without replacement inside strata, with any rates and without knowing the strata. All constants come from an earlier year, so every household of the new year counts. We built the method on the files of 2019, 2022 and 2023. Then we locked the code, the plan and seven predictions with an outside time stamp (\texttt{study/prereg\_design.md}), downloaded the survey of 2024, and ran the analysis once, with constants from 2023. The file has $1{,}054{,}327$ households with $1{,}751{,}541$ working adults. No code was changed after the lock.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Weighted & Predicted & \textbf{Certified} & Weights off & Joint law & Cut at & Rehearsal\\
+Groups & sample & at most & \textbf{bound} & by $1/50$ & $C=10^8$ & $2000$ & on 2023\\
+\midrule
+\multicolumn{8}{l}{\emph{AUROC}}\\
+4 census regions & $-0.086$ & $-0.070$ & $\mathbf{-0.081}$ & $-0.076$ & $-0.076$ & $-0.082$ & $-0.078$\\
+9 census divisions & $-0.075$ & $-0.055$ & $\mathbf{-0.064}$ & $-0.060$ & $-0.054$ & $-0.064$ & $-0.064$\\
+17 states & $-0.070$ & $-0.040$ & $\mathbf{-0.051}$ & $-0.048$ & $-0.026$ & $-0.051$ & $-0.049$\\
+30 states & $-0.070$ & $-0.020$ & $\mathbf{-0.037}$ & $-0.034$ & none & $-0.031$ & $-0.031$\\
+\midrule
+\multicolumn{8}{l}{\emph{Average precision}}\\
+4 census regions & $-0.104$ & $-0.085$ & $\mathbf{-0.091}$ & $-0.076$ & $-0.082$ & $-0.092$ & $-0.095$\\
+9 census divisions & $-0.094$ & $-0.055$ & $\mathbf{-0.056}$ & $-0.043$ & $-0.024$ & $-0.056$ & $-0.062$\\
+10 states & $-0.098$ & $-0.050$ & $\mathbf{-0.056}$ & $-0.040$ & $-0.005$ & $-0.049$ & $-0.065$\\
+17 states & $-0.087$ & below $0$ & $\mathbf{-0.009}$ & none & none & none & $-0.003$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main column has error probability $1/160$ for each bound, so all eight hold together with probability at least $95\%$, for samples without replacement, exact weights and a cut at $1000$ that keeps $98.4\%$ of the weight. The variants have $1/20$ each. On the working population of 2024, with weights cut as described, boosting ranks better than naive Bayes on every blend of the nine divisions, by at least $0.064$ in AUROC and $0.056$ in average precision, and on every blend of the 30 states by at least $0.037$ in AUROC. The formal checker accepted all 28 certificates.
+
+\paragraph{The predictions.} All seven held: the levels in the table, the variants with and without a certificate, the shares of weight below the two cuts ($98.4\%$ and $99.9\%$), and the bounds for the full weights below. The one for average precision on divisions held by $0.001$ only. The predictions were made from the plan for 2023 and the rehearsal, and rounded towards zero, so they were meant to be safe.
+
+\paragraph{What the new theorem gains.} On 2023 alone, Theorem~\ref{thm:survey} had given $-0.041$ for the AUROC on 17 states and $-0.010$ on 30 states, at error probability $1/20$ each. The rehearsal on the same file gave $-0.049$ and $-0.031$ at $1/160$ each, with a weaker condition on the draws. For the AUROC on regions and divisions the two agree up to $0.001$. The likely reason is that all households are used, and not four fifths of them in two halves.
+
+\paragraph{People who are left out.} By Proposition~\ref{prop:cover} the bounds for the AUROC stay below zero if people outside the certified population add up to $3.9\%$ to the positives and to the negatives of each region, $3.1\%$ for divisions, $2.5\%$ for the 17 states and $1.8\%$ for the 30 states. Average precision is much more sensitive. There the limits from Proposition~\ref{prop:coverap} are $0.6\%$ for regions and $0.3\%$ for divisions and the 10 states, and nothing useful for the 17 states. They use the ratio of negatives to positives in the sample, which is an estimate. The same results remove most of the cut. In the sample the weight above a cut at $2000$ is less than $1\%$ of the rest in every one of these groups and for both outcomes. If the population is like the sample in this, the bounds in AUROC for the full weights are $-0.077$, $-0.057$, $-0.044$ and $-0.014$, and those in average precision $-0.061$, $-0.017$ and $-0.002$. The share above the cut is an estimate here and not a certified number, in line with Proposition~\ref{prop:floor}.
+
+\paragraph{Change between years.} The plan allows sums of the new year to exceed those of the old one by $10\%$ and five standard errors. As a harder test before the lock we used a plan from 2019 on 2022, three years later. For the AUROC all four certificates came out. For average precision none did, because one margin for flagged shares was too small. We raised it from $3\%$ to $8\%$. A plan that does not fit gives no certificate, never a false one.
+
+\paragraph{Limits.} The registered analysis has four: the draws are tame, weights are cut, average precision survives only small shares of missing people, and the published weights, which are also adjusted for people who do not answer, may be off by at most $\eta$. The next subsection moves each of them. The plan has an outside time stamp but no entry in a public registry.
+
+\subsection{How far the conditions can be moved}\label{sec:s7}
+
+After the result was known we asked how much each condition can be weakened before the bound reaches zero. This uses the same files, so it describes the method and is not a new test. Plans come from 2023, each bound has error probability $1/20$, and for each condition we searched a short grid that is fixed in the script (\texttt{study/limits\_run.py}). The formal checker accepted all 25 certificates behind the table and the last paragraph.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & Bunches of & Weights off & No household cut, & Missing people,\\
+Groups & at most $D$ & by a share $\eta$ & cap $8000$ & share $\eps$ of each outcome\\
+\midrule
+\multicolumn{5}{l}{\emph{AUROC}}\\
+4 census regions & $60$ & $\ge1/6$ & $-0.078$ & $3.9\%$ (Prop.~\ref{prop:cover})\\
+9 census divisions & $14$ & $1/7$ & $-0.054$ & $3.1\%$\\
+17 states & $\ge5$ & $1/10$ & $-0.014$ & $2.5\%$\\
+30 states & $2$ & $\ge1/14$ & none & $1.8\%$\\
+\midrule
+\multicolumn{5}{l}{\emph{Average precision}}\\
+4 census regions & $20$ & $\ge1/14$ & $-0.086$ & $1.5\%$ (Thm~\ref{thm:guard})\\
+9 census divisions & $4$ & $1/33$ & $-0.003$ & $1.0\%$\\
+10 states & $3$ & $1/33$ & none & $1.0\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the columns for $D$, $\eta$ and $\eps$ the table gives the largest value on the grid with a bound below zero. The sign $\ge$ marks the end of the grid. The shares $\eps$ for the AUROC need no new certificate. They follow from the registered bounds, with error probability $1/160$ each. In the column for the cap it gives the bound.
+
+\paragraph{Households drawn together.} Boosting stays ahead on every blend of the nine divisions in AUROC even if every random start picks $14$ households with any dependence among them. This is a condition and not a description of the survey. The Census Bureau sorts the addresses of each county by sampling stratum and selects them systematically \cite{acsdm}. The chapter does not mention separate starts for short runs. If a whole county shares one start, a bunch can hold hundreds of households, which is more than the table allows. Proposition~\ref{prop:start} rules out every method only for a few starts. For thousands of independent starts with long bunches we do not know what is possible. So for this survey the certificates remain conditional: they hold if the systematic selection behaves like draws from strata, or like bunches of the stated size.
+
+\paragraph{No cut.} The estimate of the weight above the cut is no longer needed. The heaviest households in the samples of 2022, 2023 and 2024 weigh $5154$, $4745$ and $4533$. If no household in the population weighs more than $8000$, the bounds hold for the full weights. The heavier cap costs little for regions and divisions and much for single states, as Proposition~\ref{prop:floor} predicts.
+
+\paragraph{Missing people.} With the additional members inside the certificate, average precision survives $1.5\%$ of missing people in regions and $1.0\%$ in divisions and the 10 states. Proposition~\ref{prop:coverap} had given $0.6\%$, $0.3\%$ and $0.3\%$, although at a smaller error probability.
+
+\paragraph{All together.} With bunches of $10$, weights off by $1/50$ and the cap $8000$ at once, the bound for the AUROC on regions is $-0.023$. By Proposition~\ref{prop:cover} it then stays below zero for up to $1.1\%$ of missing people. With bunches of $3$ the bound on divisions is $-0.002$, and that for average precision on regions is $-0.033$. For the 17 states we tried bunches of $1$ and $2$ with both other changes, and neither gave a certificate.
+
+\paragraph{The next test.} The same analysis with 26 certificates and 26 predictions, among them bunches, larger errors in the weights, no cut and missing people, was locked with an outside time stamp on 24 December 2026, before the survey file of 2025 was published (\texttt{study/prereg\_2025.md}).
+
+\section{Related work}
+
+\textbf{Blends.} Movahhedrad and others \cite{mov} study when an AUROC comparison survives a change of mix. They also give finite-sample envelopes. What we add are variance-based certificates for households, weights and survey designs, average precision, and limits that hold for every method.
+
+\textbf{Surveys and averages over pairs.} Replicate weights give confidence intervals and tests for the AUROC of one population under a real survey design \cite{ipar}. They are justified by large samples and simulations. Theorem~\ref{thm:survey} holds for finite samples and all blends at once, but asks for more about the draws. For averages over pairs drawn without replacement there are recent bounds of Hoeffding, Bennett and Bernstein type \cite{ai}. We need exponential moments of products over two samples and not of one average, and Theorem~\ref{thm:design} gets them from Maclaurin's inequality. That a sample without replacement has smaller exponential moments than one with replacement goes back to Hoeffding. The step from bunches to powers in Lemma~\ref{lem:loose} is close to Janson's method for partly dependent variables \cite{janson}, which loses the same factor $D$. It is well known that one random start allows no unbiased estimate of the variance of a systematic sample \cite{wolter}. Proposition~\ref{prop:start} is the version for confidence bounds, and it holds for any quantity.
+
+\section{Limitations}
+
+The certificates for the survey are conditional. Theorem~\ref{thm:design} needs independent groups and samples that are tame, for example drawn without replacement inside strata. The Census Bureau draws systematically from sorted lists. Theorem~\ref{thm:bunch} covers this only if few households share a random start, and by Proposition~\ref{prop:start} a single start cannot be repaired without knowledge of the list. For many starts with long bunches the question is open. The registered bounds hold for weights cut at a fixed number. Weights that are wrong by more than the shares in Section~\ref{sec:s7}, or more missing people, leave no certificate, and average precision is far more sensitive to both than the AUROC. The certificates of Section~\ref{sec:y2019} were not registered. The data is one survey in one country with one outcome, and one pair of models that are far apart. Small groups remain the bottleneck: no certificate covers all 51 states under survey weights, and Proposition~\ref{prop:floor} shows why. The proofs have not been checked by another person, apart from the formal verification.
+
+\appendix
+
+\section{What is machine-checked}\label{sec:formal}
+
+The following is verified in Lean 4 with the library Mathlib, for finite sets of kinds of people. No step is left open, and only the three standard axioms of the system are used. Where a program is proved to be correct, we mean its decision procedure. It runs in the interpreter of Lean, and the short code that reads the files is not verified.
+\begin{itemize}
+\item A checker for the certificates of Section~\ref{sec:setting} for samples. It reads counts by group and score level, a bound $t$, and matrices $L,d,N$ with $d,N\ge0$. If $t(P+P^\top)-(U+U^\top)=L\,\mathrm{diag}(d)L^\top+N$ in exact fractions, then $\Delta\le t$ on every blend.
+\item Theorem~\ref{thm:popcert} for scores with finitely many levels, together with its check in exact fractions. The check replaces the logarithm by a rational upper bound. For $\delta=0.05$ the values $6$ for four groups and $\frac{15}2$ for nine are proved to be large enough.
+\item Theorem~\ref{thm:varcert} for scores with finitely many levels and whole numbers $\ell$, with a program that checks the tunings, the error budget and the certificate in exact fractions. The program is proved to be correct.
+\item Theorem~\ref{thm:hhcert} in the same setting, for households with any dependence between their members. The program reads the households of the sample as lists of members, works in whole numbers, and is proved to be correct.
+\item Corollary~\ref{cor:weights} for whole weights, with a program that is proved to be correct. It puts households into classes by total weight and uses the upper end of the class. Proposition~\ref{prop:floor} for scores with finitely many levels, for every bound $U$ that is a function of the samples.
+\item Theorem~\ref{thm:survey} and Lemma~\ref{lem:apform} for finite sets of kinds, with the result for the AUROC and for average precision, and a program that is proved to be correct. It builds the pair functions itself from the plan.
+\item Lemma~\ref{lem:tame}, Theorem~\ref{thm:design} and Propositions~\ref{prop:cover} and~\ref{prop:coverap} for finite sets of kinds, with the results for the AUROC and for average precision, and a program that is proved to be correct. Maclaurin's step is proved for random permutations of a list.
+\item Lemma~\ref{lem:loose}, Theorem~\ref{thm:bunch}, Proposition~\ref{prop:start}, in both directions, and Theorem~\ref{thm:guard} for finite sets of kinds. Theorem~\ref{thm:bunch} comes with the results for the AUROC and for average precision and a program that is proved to be correct. Theorem~\ref{thm:guard} includes the step from the households to the enlarged households, and uses the program of Theorem~\ref{thm:design}.
+\end{itemize}
+
+\section{Numerical tests of the theorems}\label{sec:num}
+
+On 60 random problems with 2 to 5 groups of 300 to 300{,}000 people we knew the true AUROC difference on every blend. For 57 a bound below $1$ could be certified. It was never below the largest true difference found on more than 8000 blends, and lay above it by $0.267$ in the median and by $0.025$ at least. So here too the guarantee is conservative. All 114 damaged certificates were refused: one entry of $N$ changed by $10^{-6}$, or $t$ lowered by $0.01$. In 20{,}000 random changes of one person the largest influence reached the bound in the proof exactly, so that step is tight.
+
+For Theorem~\ref{thm:varcert} we enumerated all samples in 187 small cases with at most four people on each side. The exponential moment in the proof never exceeded its bound, and came within $10^{-4}$ of it. On 60 further random problems, with halves of 500 to 200{,}000 people and tunings chosen from a separate small sample, every problem received a certificate. The bound was never below the largest true difference found, and lay above it by $0.059$ in the median and by $0.013$ at least. These problems are not the ones above, so the two medians are not directly comparable. The formal checker refused all four damaged copies of the certificate for the regions, and a plan that spends more than its error budget.
+
+For Theorem~\ref{thm:hhcert} we enumerated all samples in 606 small cases with units of size one to three. On the event that the tuning fits, the exponential moment never exceeded its bound. The same holds for the test of $\mu_g$. On 48 random problems with households of up to three people, whose members share a type, 47 received a certificate. None was below the largest true difference found. They lay above it by $0.054$ in the median and by $0.021$ at least. The formal checker refused three damaged copies for the divisions: a bound lowered by $0.002$, a negative multiplier, and a group in which the two scores of many people were exchanged. A copy with one household too many was reported as not matching the plan, and so was a plan with too small an error budget.
+
+For Corollary~\ref{cor:weights} we drew 48 random problems with one to three people per household, unequal weights and a separate early sample in which 40\% of the people were scored. In 16 of them each group also had a household of the largest allowed weight that a sample contains about once. A certificate was found for 47. None was below the largest true difference found or below the floor. They lay above the truth by $0.042$ in the median and by $0.014$ at least. The formula of Proposition~\ref{prop:floor} agreed with a direct computation in 2000 random cases, and the inequality between the two probabilities held for a random event in each, by enumerating all samples. The formal checker refused copies of the certificate for the divisions with a bound lowered by $0.004$, with too low an edge for a class, and with a cap below the largest edge. It reported an extra household and too small an error budget as before.
+
+For Theorem~\ref{thm:survey} we drew 64 random surveys with known populations, half for each metric. Each group consists of four cells with their own laws, and the members of a household resemble each other. There are four kinds of problems: plain ones, weights that are off by up to $1/50$ in the direction that favours B on this very sample, the most misleading of ten samples with $C=10$, and a household 50 times above the cut that a sample contains about once per cell. A certificate was found for 62, and none was below the truth. For the AUROC the least distance was $0.021$, for average precision $0.012$. On random blends in twelve settings the form of Lemma~\ref{lem:apform} was never below the difference in average precision, and at its own reference point it agreed up to the rounding of the tables. The formal checker accepted the two sound certificates for four large states and refused all twelve damaged copies: among them a bound lowered by $0.01$, a weight above the cut, a missing household, a tenth of the error probability, a claim of weight errors that the plan does not cover, and a flagged share that is too large.
+
+For Theorem~\ref{thm:design} we drew 64 surveys without replacement from finite populations with known answers, half for each metric. Each group consists of four strata that the program does not know, with rates between $5\%$ and $60\%$, and the plan comes from an earlier year with a slightly different population. The four kinds of problems are: plain ones, weights that are off by up to $1/50$ in the direction that favours B on this very sample, the most misleading of ten samples with $C=10$, and a rate of $60\%$ in all strata. All 64 gave a certificate, and none was below the truth. The least distance was $0.017$ for the AUROC and $0.009$ for average precision. We also listed all samples of 300 small designs, and the inequality of Definition~\ref{def:tame} held in each. Propositions~\ref{prop:cover} and~\ref{prop:coverap} held on 1500 random populations with 12 choices of new people each. The search came close to the first bound and used at most two thirds of the allowance in the second. For a systematic sample from a list with two alternating types the left side was $8.0$ and the right side $1.2$. The formal checker accepted the two sound files and refused all 19 damaged copies.
+
+For Theorem~\ref{thm:bunch} we listed all samples of 400 small systematic designs with a start for every segment, and the inequality of Definition~\ref{def:loose} held in each. Then we drew 40 systematic surveys from populations with known answers, with bunches of $3$ and of $10$. The lists were the worst ones, in which a bunch holds households of a single type. All 40 gave a certificate and none was below the truth; the least distance was $0.048$. The certificate that ignores the bunches was never below the truth on these samples either, but came as close as $0.013$. So these surveys show that the theorem is safe, not that the factor $D$ is needed. The formal checker accepted both intact certificates that we gave it. It refused all ten changed copies: files that understate the bunches or their square root, use other tunings, claim a bound lower by a hundredth, or do not fit together. Theorem~\ref{thm:guard} held on 4000 random populations with 14 choices of missing people each. Its allowance was $0.35$ of that of Proposition~\ref{prop:coverap} in the median and $0.64$ at most.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{mov} Movahhedrad, Hasani Balyani, Mousavi Davoudi. When Does an AUROC Comparison Survive a Change in Population Mix? \href{https://arxiv.org/abs/2611.19762}{arXiv:2611.19762}, 2026.
+\bibitem{peel} Peel, Anthoine, Ralaivola. Empirical Bernstein Inequalities for U-Statistics. NIPS, 2010.
+\bibitem{nguyen} Nguyen. Concentration-based Confidence Intervals for U-statistics. \href{https://arxiv.org/abs/1903.01679}{arXiv:1903.01679}, 2019.
+\bibitem{ipar} Iparragirre, Lumley, Barrio. Design-Based Inference for the AUC with Complex Survey Data. \href{https://arxiv.org/abs/2603.28320}{arXiv:2603.28320}, 2026.
+\bibitem{ai} Ai, Chen, Ku\v zelka, Wang. Removing the Floor from Hoeffding and Bernstein Inequalities for Finite-population U-statistics. \href{https://arxiv.org/abs/2611.10551}{arXiv:2611.10551}, 2026.
+\bibitem{mcdi} McDiarmid. On the Method of Bounded Differences. Surveys in Combinatorics, 1989.
+\bibitem{janson} Janson. Large Deviations for Sums of Partly Dependent Random Variables. Random Structures \& Algorithms 24(3), 2004.
+\bibitem{wolter} Wolter. An Investigation of Some Estimators of Variance for Systematic Sampling. Research Report 84/02, US Bureau of the Census, 1984.
+\bibitem{acsdm} US Census Bureau. American Community Survey Design and Methodology, Chapter 4: Sample Design and Selection. 2010.
+\bibitem{theory} Bayrakci. Calibration Buys a Derivative. Working draft, 2026.
+\end{thebibliography}
+\end{document}

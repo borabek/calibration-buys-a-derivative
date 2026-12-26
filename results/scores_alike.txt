@@ -1,0 +1,11 @@
+identity on 200 random blends: largest error 1.3e-15
+r=0.8 c=0.5 lam=2: r'=0.773; groups for 90%, median 1.0 against 1.0; best win 1.14966 against 1.11519
+r=0.8 c=0.5 lam=6: r'=0.773; groups for 90%, median 1.0 against 1.0; best win 0.54583 against 0.57917
+r=0.8 c=0.9 lam=2: r'=0.602; groups for 90%, median 1.0 against 2.0; best win 0.49839 against 0.44004
+r=0.8 c=0.9 lam=6: r'=0.602; groups for 90%, median 1.0 against 1.0; best win 0.20869 against 0.20658
+r=0.9 c=0.98 lam=2: r'=0.592; groups for 90%, median 1.0 against 2.0; best win 0.23402 against 0.20981
+r=0.9 c=0.98 lam=6: r'=0.592; groups for 90%, median 2.0 against 2.0; best win 0.10191 against 0.09820
+50000 global: r' median 1.26, quartiles 0.38 and 3.30; r' < 1 in 25 of 56, there equal parts at the best win of the model: median 0.49, at most 2 in 25, largest 1.7
+50000 local : r' median 1.23, quartiles 0.56 and 2.28; r' < 1 in 22 of 56, there equal parts at the best win of the model: median 0.85, at most 2 in 14, largest 3.4
+200000 global: r' median 1.09, quartiles 0.66 and 1.81; r' < 1 in 23 of 56, there equal parts at the best win of the model: median 0.21, at most 2 in 23, largest 0.9
+200000 local : r' median 1.03, quartiles 0.71 and 1.53; r' < 1 in 27 of 56, there equal parts at the best win of the model: median 0.17, at most 2 in 27, largest 0.5

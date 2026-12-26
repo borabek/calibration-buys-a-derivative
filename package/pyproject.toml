@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blendaudit"
+version = "0.1.0"
+description = "Does the better risk score stay better when the mix of groups changes?"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["numpy"]
+authors = [{ name = "Bora Ilban Bayrakci" }]
+
+[project.scripts]
+blendaudit = "blendaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+blendaudit = ["page.html", "example.csv"]

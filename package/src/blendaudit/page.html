@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>Blend audit</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2430;--soft:#5b6573;--line:#d9d6cd;--card:#fff;--accent:#1f5f8b;--bad:#a3341f;--good:#2b6b3f}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--ink:#e8e6e1;--soft:#a3acb8;--line:#333b45;--card:#1b2027;--accent:#7db8de;--bad:#ee9680;--good:#8fcfa3}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:1.9rem;line-height:1.2;margin:0 0 .4rem}h2{font-size:1.2rem;margin:2rem 0 .5rem}p{margin:.4rem 0;max-width:66ch}.soft{color:var(--soft)}
+label,button,select,input,th,.tag{font-family:system-ui,sans-serif;font-size:.9rem}.row{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:end;margin:1rem 0}.row label{display:grid;gap:.25rem}
+select,input[type=number]{padding:.45rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:9rem}input[type=range]{width:14rem;accent-color:var(--accent)}
+button{padding:.55rem 1rem;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--bg);cursor:pointer}button.quiet{background:none;color:var(--accent)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem;margin:0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}legend{font:.9rem system-ui,sans-serif}fieldset label{display:flex;gap:.4rem;align-items:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{text-align:right;padding:.45rem .7rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:600}
+.pair{border-top:1px solid var(--line);padding:.9rem 0}.pair p{margin:.15rem 0}.lead{font-size:1.05rem}.bad{color:var(--bad)}.good{color:var(--good)}#message{min-height:1.5rem;color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Does the better score stay better when the mix of groups changes?</h1>
+<p>Load a table with one row per person: a group, an outcome that is 0 or 1, and two or more risk scores. Higher scores must mean higher risk. The page compares the scores by AUROC on every mix in which each group keeps its share up to a factor you choose.</p>
+<p class="soft">All calculations run in this browser. The page is not allowed to open any connection, so the table stays on this computer.</p>
+<div class="row"><label>Table (CSV)<input type="file" id="file" accept=".csv,text/csv,text/plain"></label><button class="quiet" id="example" type="button">Use a made-up example</button></div>
+<div id="setup" hidden>
+<div class="row"><label>Group<select id="group"></select></label><label>Outcome<select id="outcome"></select></label></div>
+<fieldset><legend>Scores</legend><div id="scores" style="display:contents"></div></fieldset>
+<div class="row"><label><span>Each share may change by a factor of up to <b id="shown">1.5</b></span><input type="range" id="factor" min="1.05" max="4" step="0.05" value="1.5"></label><button id="go" type="button">Compare</button></div>
+</div>
+<p id="message" role="status"></p>
+<div id="result"></div>
+</main>
+<script id="core">
+'use strict';
+const Core=(()=>{
+const mul=(M,v)=>M.map(r=>{let s=0;for(let i=0;i<v.length;i++)s+=r[i]*v[i];return s});
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+const form=(M,v)=>dot(v,mul(M,v)), value=(U,P,v)=>form(U,v)/form(P,v);
+function cross(s,y,g,K){                       // pairs (outcome in i, none in j) in the right order, ties one half
+  const o=[...s.keys()].sort((a,b)=>s[a]-s[b]), n=Array(K).fill(0), below=Array(K).fill(0), X=Array.from({length:K},()=>Array(K).fill(0)); for(const i of g)n[i]++;
+  for(let a=0;a<o.length;){let b=a;const pos=Array(K).fill(0),neg=Array(K).fill(0);while(b<o.length&&s[o[b]]===s[o[a]]){(y[o[b]]?pos:neg)[g[o[b]]]++;b++}
+    for(let i=0;i<K;i++)if(pos[i])for(let j=0;j<K;j++)X[i][j]+=pos[i]*(below[j]+neg[j]/2);for(let j=0;j<K;j++)below[j]+=neg[j];a=b}
+  return X.map((r,i)=>r.map((x,j)=>x/n[i]/n[j]))}
+function fill(c,lo,hi){const v=lo.slice();let left=1-v.reduce((a,b)=>a+b,0);for(const i of [...c.keys()].sort((a,b)=>c[b]-c[a])){const t=Math.min(hi[i]-lo[i],left);v[i]+=t;left-=t}return v}
+function climb(M,v,lo,hi){v=v.slice();const g=mul(M,v),K=v.length;
+  for(let s=0;s<3000;s++){let i=-1,j=-1;for(let h=0;h<K;h++){if(v[h]<hi[h]-1e-13&&(i<0||g[h]>g[i]))i=h;if(v[h]>lo[h]+1e-13&&(j<0||g[h]<g[j]))j=h}
+    if(i<0||j<0||!(g[i]-g[j]>1e-15))break;const q=M[i][i]+M[j][j]-2*M[i][j];let t=Math.min(hi[i]-v[i],v[j]-lo[j]);if(q<0)t=Math.min(t,-(g[i]-g[j])/q);v[i]+=t;v[j]-=t;for(let h=0;h<K;h++)g[h]+=t*(M[h][i]-M[h][j])}
+  return v}
+const minus=(U,t,P)=>U.map((r,i)=>r.map((x,j)=>x-t*P[i][j]));
+function improve(U,P,v,lo,hi){let best=value(U,P,v);for(let k=0;k<30;k++){const w=climb(minus(U,best,P),v,lo,hi),b=value(U,P,w);if(b<=best+1e-13)break;best=b;v=w}return[best,v]}
+function largest(A){                           // largest eigenvalue of a symmetric matrix, rotations, plus what is left beside the diagonal
+  A=A.map(r=>r.slice());const n=A.length;let off=0;for(let sweep=0;sweep<60;sweep++){off=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)off+=A[i][j]**2;if(off<1e-30)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const h=(A[q][q]-A[p][p])/(2*A[p][q]),t=(h>=0?1:-1)/(Math.abs(h)+Math.sqrt(h*h+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const a=A[k][p],b=A[k][q];A[k][p]=c*a-s*b;A[k][q]=s*a+c*b}for(let k=0;k<n;k++){const a=A[p][k],b=A[q][k];A[p][k]=c*a-s*b;A[q][k]=s*a+c*b}}}
+  let m=-Infinity;for(let i=0;i<n;i++)m=Math.max(m,A[i][i]);return m+Math.sqrt(off)}
+function ceiling(M,b,lo,hi){                   // upper bound: squares replaced by chords, the rest concave, then a tangent
+  const K=b.length,R=hi.map((h,i)=>h-lo[i]),rr=dot(R,R),B=M.map((r,i)=>r.map((x,j)=>x*R[i]*R[j])),Br=mul(B,R),rBr=dot(R,Br),C=B.map((r,i)=>r.map((x,j)=>x-(R[i]*Br[j]+Br[i]*R[j])/rr+R[i]*R[j]*rBr/rr/rr));
+  const lam=Math.max(largest(C),0)*(1+1e-9)+1e-18,d=R.map(r=>lam/r/r),N=M.map((r,i)=>r.map((x,j)=>i===j?x-d[i]:x)),c=d.map((x,i)=>x*(lo[i]+hi[i])),v=b.slice(),g=mul(N,v).map((x,i)=>2*x+c[i]);
+  for(let s=0;s<20000;s++){let i=-1,j=-1;for(let h=0;h<K;h++){if(v[h]<hi[h]-1e-13&&(i<0||g[h]>g[i]))i=h;if(v[h]>lo[h]+1e-13&&(j<0||g[h]<g[j]))j=h}
+    if(i<0||j<0||!(g[i]-g[j]>1e-12))break;const q=N[i][i]+N[j][j]-2*N[i][j],t=Math.min(hi[i]-v[i],v[j]-lo[j],(g[i]-g[j])/Math.max(-2*q,1e-300));v[i]+=t;v[j]-=t;for(let h=0;h<K;h++)g[h]+=2*t*(N[h][i]-N[h][j])}
+  let k=0;for(let i=0;i<K;i++)k+=d[i]*lo[i]*hi[i];const f=fill(g,lo,hi);return form(N,v)+dot(c,v)-k+dot(g,f.map((x,i)=>x-v[i]))}
+function random(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function near(U,P,p,w,lo,hi){const r=random(1);let[best,b]=improve(U,P,w,lo,hi);for(let s=0;s<60;s++){const[x,v]=improve(U,P,fill(w.map(()=>r()-.5),lo,hi),lo,hi);if(x>best){best=x;b=v}}
+  const e=[dot(p,fill(p,lo,hi)),dot(p,fill(p.map(x=>-x),lo,hi))],least=Math.min(...e.map(x=>x*(1-x)));return{win:best,blend:b,bound:best+Math.max(ceiling(minus(U,best,P),b,lo,hi),0)/least}}
+function compare(y,group,scores,factor){
+  const names=[...new Set(group)].sort(),at=new Map(names.map((m,i)=>[m,i])),g=group.map(m=>at.get(m)),K=names.length,n=Array(K).fill(0),pos=Array(K).fill(0);g.forEach((i,k)=>{n[i]++;pos[i]+=y[k]});
+  const bad=names.filter((m,i)=>pos[i]===0||pos[i]===n[i]);if(bad.length)throw Error('Every group needs people with and without the outcome. Merge or leave out: '+bad.slice(0,12).join(', ')+(bad.length>12?' and others':''));if(K<2)throw Error('The table has only one group.');
+  const w=n.map(x=>x/g.length),p=pos.map((x,i)=>x/n[i]),lo=w.map(x=>x/factor),hi=w.map(x=>Math.min(x*factor,1)),P=p.map((a,i)=>p.map((b,j)=>(a*(1-b)+b*(1-a))/2)),X={},auroc={};for(const m in scores){X[m]=cross(scores[m],y,g,K);auroc[m]=form(X[m],w)/form(P,w)}
+  const runs=[];for(const A in scores)for(const B in scores)if(A!==B){const D=X[B].map((r,i)=>r.map((x,j)=>x-X[A][i][j])),U=D.map((r,i)=>r.map((x,j)=>(x+D[j][i])/2));runs.push({A,B,today:auroc[B]-auroc[A],...near(U,P,p,w,lo,hi)})}
+  return{names,people:g.length,share:w,auroc,runs}}
+return{compare}})();
+if(typeof module!=='undefined')module.exports=Core;
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let head=[],rows=[];
+function parse(text){const out=[];let r=[],f='',q=false;text=text.replace(/^\uFEFF/,'');const sep=(text.split('\n')[0].match(/;/g)||[]).length>(text.split('\n')[0].match(/,/g)||[]).length?';':',';
+  for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===sep){r.push(f);f=''}else if(c==='\n'){r.push(f);out.push(r);r=[];f=''}else if(c!=='\r')f+=c}
+  if(f||r.length){r.push(f);out.push(r)}return out.filter(r=>r.length>1||r[0]!=='')}
+const numeric=k=>rows.slice(0,200).every(r=>r[k]!==undefined&&r[k].trim()!==''&&isFinite(r[k])),binary=k=>numeric(k)&&rows.every(r=>Number(r[k])===0||Number(r[k])===1);
+function load(text){$('result').replaceChildren();$('message').textContent='';const t=parse(text);if(t.length<3){$('setup').hidden=true;$('message').textContent='The file needs a line with column names and at least two rows.';return}
+  head=t[0];rows=t.slice(1);const bin=head.map((_,k)=>binary(k)),num=head.map((_,k)=>numeric(k)),y=Math.max(bin.indexOf(true),0),g=Math.max(num.indexOf(false),0);
+  for(const id of ['group','outcome'])$(id).replaceChildren(...head.map((m,k)=>new Option(m,k,false,k===(id==='group'?g:y))));
+  $('scores').replaceChildren(...head.map((m,k)=>[m,k]).filter(([,k])=>num[k]&&!bin[k]).map(([m,k])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=k;i.checked=k!==g;l.append(i,m);return l}));$('setup').hidden=false}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function table(headers,body){const d=el('div',undefined,'scroll'),t=el('table'),h=el('tr');headers.forEach(x=>h.append(el('th',x)));t.append(h);body.forEach(r=>{const l=el('tr');r.forEach(x=>l.append(el('td',x)));t.append(l)});d.append(t);return d}
+function show(R,factor){const out=$('result'),f=x=>x.toFixed(4),order=Object.keys(R.auroc).sort((a,b)=>R.auroc[b]-R.auroc[a]),loss=m=>[Math.max(0,...R.runs.filter(r=>r.A===m).map(r=>r.win)),Math.max(0,...R.runs.filter(r=>r.A===m).map(r=>r.bound))];
+  out.replaceChildren(el('h2',`Scores on ${R.people.toLocaleString('en')} people in ${R.names.length} groups`),table(['Score','AUROC on the table','Largest loss found','Loss is at most'],order.map(m=>[m,f(R.auroc[m]),...loss(m).map(f)])),el('p','Loss: how far another score on the list can get ahead on an allowed mix.','soft'),el('h2','Each pair'));
+  for(const r of R.runs){if(r.today>0||(r.today===0&&r.A>r.B))continue;const safe=r.bound<=0,flips=r.win>1e-9,d=el('div',undefined,'pair'),l=el('p',undefined,'lead');l.append(`${r.A} is ahead of ${r.B} by ${f(-r.today)} and `,el('b',safe?'stays ahead on every allowed mix':flips?'falls behind on some allowed mix':'is not known to stay ahead',safe?'good':flips?'bad':''),'.');d.append(l);
+    if(flips){d.append(el('p',`${r.B} gets ahead by ${f(r.win)}, and by no more than ${f(r.bound)} on any allowed mix. The largest changes on that mix:`));const o=[...r.blend.keys()].sort((a,b)=>Math.abs(r.blend[b]-R.share[b])-Math.abs(r.blend[a]-R.share[a])).slice(0,6);d.append(table(['Group','Share now','Share on the mix'],o.map(i=>[R.names[i],...[R.share[i],r.blend[i]].map(x=>(100*x).toFixed(1)+' %')])))}
+    else d.append(el('p',`On every allowed mix the lead of ${r.A} is at least ${f(Math.max(0,-r.bound))}${safe?'':'. The bound does not decide this pair'}. The smallest lead found is ${f(-r.win)}.`));out.append(d)}
+  out.append(el('p',`Factor ${factor}. These statements are about the people in the table. They do not include the uncertainty of a sample.`,'soft'))}
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text())};$('factor').oninput=e=>{$('shown').textContent=Number(e.target.value)};
+$('example').onclick=()=>{let s=7;const u=()=>(s=(s*16807)%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u()),n=['Coast','Hills','Lakes','North','Plain','South','Valley','West'],t=['region,sick,score_a,score_b'];
+  n.forEach((m,g)=>{for(let i=0;i<220+30*g;i++){const y=+(u()<.2+.06*g);t.push([m,y,(.95*y+z()).toFixed(3),(1.02*y+.55*((g*5%8)/3.5-1)+z()).toFixed(3)])}});load(t.join('\n'));$('go').click()};
+$('go').onclick=()=>{const ks=[...$('scores').querySelectorAll('input:checked')].map(i=>+i.value),g=+$('group').value,o=+$('outcome').value,say=m=>{$('message').textContent=m};$('result').replaceChildren();if(ks.length<2)return say('Choose at least two scores.');if(!binary(o))return say('The outcome must be 0 or 1 in every row.');
+  const S={};for(const k of ks){const v=rows.map(r=>r[k]===undefined||r[k].trim()===''?NaN:Number(r[k])),b=v.findIndex(x=>!isFinite(x));if(b>=0)return say(`Row ${b+2}: ${head[k]} is not a number.`);S[head[k]]=v}
+  if(Object.keys(S).length<ks.length)return say('Two score columns have the same name.');say('Calculating…');$('go').disabled=true;setTimeout(()=>{try{const f=+$('factor').value;show(Core.compare(rows.map(r=>Number(r[o])),rows.map(r=>r[g]),S,f),f);say('')}catch(e){say(e.message)}$('go').disabled=false},30)};
+</script>
+</body>
+</html>

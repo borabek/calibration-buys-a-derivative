@@ -1,0 +1,7 @@
+1000 random problems: 0 disagree with the exact maximum or with the direct count; largest gap of the upper bound 0.03435, 25 s
+2000 random forms: the upper bound lies below the exact maximum in 0
+planted error, multipliers of the bound halved: noticed
+planted error, positives and negatives exchanged: noticed
+planted error, ties counted as won: noticed
+planted error, no search: noticed
+planted error, wrong factor: noticed

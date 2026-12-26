@@ -1,0 +1,14 @@
+independent
+  m= 2 r=0.5: n=50: single 0.000 pair 0.0000 bound 0.41 win/log n 0.426 | n=500: single 0.001 pair 0.0000 bound 0.13 win/log n 0.465 | n=3000: single 0.000 pair 0.0000 bound 0.13 win/log n 0.486
+  m= 2 r=2.0: n=50: single 0.000 pair 0.0000 bound 0.09 win/log n 2.089 | n=500: single 0.000 pair 0.0000 bound 0.08 win/log n 1.985 | n=3000: single 0.000 pair 0.0000 bound 0.03 win/log n 1.985
+  m= 5 r=0.5: n=50: single 0.024 pair 0.0000 bound 0.60 win/log n 0.227 | n=500: single 0.011 pair 0.0000 bound 0.72 win/log n 0.238 | n=3000: single 0.004 pair 0.0000 bound 0.27 win/log n 0.238
+  m=20 r=0.5: n=50: single 0.307 pair 0.0316 bound 1.03 win/log n 0.070 | n=500: single 0.112 pair 0.0116 bound 0.90 win/log n 0.077 | n=3000: single 0.024 pair 0.0001 bound 0.76 win/log n 0.083
+correlation 0.8 between a and b, split by eigenvalues
+  m= 2 r=0.5: n=50: single 0.051 pair 0.0000 bound 0.49 win/log n 0.207 | n=500: single 0.055 pair 0.0000 bound 0.50 win/log n 0.213 | n=3000: single 0.000 pair 0.0000 bound 0.30 win/log n 0.229
+  m= 2 r=2.0: n=50: single 0.000 pair 0.0000 bound 0.09 win/log n 1.344 | n=500: single 0.000 pair 0.0000 bound 0.04 win/log n 1.534 | n=3000: single 0.000 pair 0.0000 bound 0.02 win/log n 1.501
+  m= 5 r=0.5: n=50: single 0.309 pair 0.0000 bound 0.80 win/log n 0.103 | n=500: single 0.059 pair 0.0000 bound 0.78 win/log n 0.100 | n=3000: single 0.069 pair 0.0000 bound 0.87 win/log n 0.099
+  m=20 r=0.5: n=50: single 1.224 pair 0.1689 bound 1.72 win/log n 0.029 | n=500: single 0.618 pair 0.0579 bound 1.40 win/log n 0.031 | n=3000: single 0.326 pair 0.0262 bound 1.22 win/log n 0.033
+50000 global: loss of the best single state, median 0.00000, largest 0.0482; bound, median 0.00683, largest 0.0790; bound holds True
+50000 local : loss of the best single state, median 0.00000, largest 0.0122; bound, median 0.00103, largest 0.0420; bound holds True
+200000 global: loss of the best single state, median 0.00000, largest 0.0047; bound, median 0.00000, largest 0.0319; bound holds True
+200000 local : loss of the best single state, median 0.00000, largest 0.0181; bound, median 0.01497, largest 0.0659; bound holds True

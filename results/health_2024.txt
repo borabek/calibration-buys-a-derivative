@@ -1,0 +1,12 @@
+2023: 433323 people, 52 states and territories, read in 5 s
+diabetes: 456636 people, rate 0.144, by state 0.098 to 0.215, smallest state 1344
+  global  loss above 0.0002: 0 of 56, largest 0.000020; most groups used 2; three beat two in 0.08%; two beat one in 31; criterion at most 0.0002 in 46
+  local   loss above 0.0002: 2 of 56, largest 0.000593; most groups used 4; three beat two in 0.98%; two beat one in 32; criterion at most 0.0002 in 41
+poor health: 456360 people, rate 0.197, by state 0.132 to 0.338, smallest state 1337
+  global  loss above 0.0002: 0 of 56, largest 0.000046; most groups used 2; three beat two in 0.06%; two beat one in 22; criterion at most 0.0002 in 51
+  local   loss above 0.0002: 3 of 56, largest 0.000286; most groups used 4; three beat two in 1.52%; two beat one in 30; criterion at most 0.0002 in 45
+prediction 1, a loss above 0.0002 in at most 10 of 224: 5, HOLDS
+prediction 2, no loss above 0.001: 0.000592876, HOLDS
+prediction 3, three beat two in at most 1.5% of the triples in every part: 0.0152486, FAILS
+prediction 4, the criterion shows an extra win of at most 0.0002 in at least 170 of 224: 183, HOLDS
+60 s

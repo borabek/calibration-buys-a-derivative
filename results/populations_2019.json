@@ -1,0 +1,401 @@
+[
+ {
+  "family": "P",
+  "grouping": "occupation",
+  "model": null,
+  "A": "boost:3|global",
+  "B": "boost:age-hours|local",
+  "blend": "everybody",
+  "share": null,
+  "groups": 23,
+  "smallest_group": 11815,
+  "groups_won": 23,
+  "min_margin": 0.01480741490234272,
+  "median_margin": 0.036751673507063876,
+  "z_groups": 7.5914216258118365,
+  "auroc_A": 0.8392195500696313,
+  "auroc_B": 0.8471375133076161,
+  "win": 0.00791796323798477,
+  "se_households": 0.0003220898599797443,
+  "se_replicates": 0.0002990163323820168,
+  "z_blend": 24.583087584572574,
+  "p": 1.5820726657394797e-14,
+  "largest_mean_error_in_a_group": [
+   0.24351472109956612,
+   0.03668879124080134
+  ],
+  "holm": 3.1641453314789594e-14
+ },
+ {
+  "family": "P",
+  "grouping": "age",
+  "model": null,
+  "A": "logit:occ-hours|global",
+  "B": "logit:occ-edu|local",
+  "blend": "everybody",
+  "share": null,
+  "groups": 10,
+  "smallest_group": 148624,
+  "groups_won": 10,
+  "min_margin": 0.011219055129704336,
+  "median_margin": 0.014086848752531411,
+  "z_groups": 15.965204173816051,
+  "auroc_A": 0.8416311653038816,
+  "auroc_B": 0.855649652343951,
+  "win": 0.01401848704006936,
+  "se_households": 0.0002846502925475772,
+  "se_replicates": 0.00024467895891588584,
+  "z_blend": 49.24810339945909,
+  "p": 1.1165487526998695e-57,
+  "largest_mean_error_in_a_group": [
+   0.17193242062073255,
+   0.021837857138520475
+  ],
+  "holm": 3.3496462580996087e-57
+ },
+ {
+  "family": "P",
+  "grouping": "age",
+  "model": null,
+  "A": "boost:occ-hours|global",
+  "B": "boost:occ-sex|local",
+  "blend": "everybody",
+  "share": null,
+  "groups": 10,
+  "smallest_group": 148624,
+  "groups_won": 10,
+  "min_margin": 0.020781914403877888,
+  "median_margin": 0.02585223533162584,
+  "z_groups": 17.299388423873435,
+  "auroc_A": 0.8365479624676347,
+  "auroc_B": 0.8441814357697323,
+  "win": 0.007633473302097515,
+  "se_households": 0.0003145113605770685,
+  "se_replicates": 0.0002593239049632897,
+  "z_blend": 24.270898475945494,
+  "p": 2.3770437998528867e-67,
+  "largest_mean_error_in_a_group": [
+   0.19264944220794677,
+   0.02194804563594103
+  ],
+  "holm": 9.508175199411547e-67
+ },
+ {
+  "family": "P",
+  "grouping": "hours",
+  "model": null,
+  "A": "boost:age-edu|global",
+  "B": "logit:edu-hours|local",
+  "blend": "everybody",
+  "share": null,
+  "groups": 8,
+  "smallest_group": 104741,
+  "groups_won": 8,
+  "min_margin": 0.045630691933779,
+  "median_margin": 0.06488148702575564,
+  "z_groups": 31.337231762564333,
+  "auroc_A": 0.7868184252411484,
+  "auroc_B": 0.799345534464471,
+  "win": 0.012527109223322563,
+  "se_households": 0.00042557995960532054,
+  "se_replicates": 0.00039438094139412796,
+  "z_blend": 29.43538327072568,
+  "p": 9.684936921076006e-191,
+  "largest_mean_error_in_a_group": [
+   0.20874528401056236,
+   0.028760278825523452
+  ],
+  "holm": 4.842468460538003e-190
+ },
+ {
+  "family": "P",
+  "grouping": "marital",
+  "model": null,
+  "A": "boost:edu-hours|global",
+  "B": "logit:edu-hours|local",
+  "blend": "everybody",
+  "share": null,
+  "groups": 5,
+  "smallest_group": 26885,
+  "groups_won": 5,
+  "min_margin": 0.008631908134610455,
+  "median_margin": 0.011192166641234347,
+  "z_groups": 6.050530911372705,
+  "auroc_A": 0.8018331777984293,
+  "auroc_B": 0.814355766135122,
+  "win": 0.01252258833669262,
+  "se_households": 0.00026190806265123136,
+  "se_replicates": 0.0002745125271985279,
+  "z_blend": 45.61754782009005,
+  "p": 7.218462865544699e-10,
+  "largest_mean_error_in_a_group": [
+   0.1120208162163347,
+   0.028577025607723894
+  ],
+  "holm": 7.218462865544699e-10
+ },
+ {
+  "family": "S",
+  "grouping": "state",
+  "model": null,
+  "A": "logit:3+mar|global",
+  "B": "logit:edu-hours|local",
+  "blend": [
+   11,
+   46
+  ],
+  "share": [
+   0.464,
+   0.536
+  ],
+  "groups": 51,
+  "smallest_group": 3154,
+  "groups_won": 51,
+  "min_margin": 0.01919932909356603,
+  "median_margin": 0.04050643291975353,
+  "z_groups": 3.757506088994229,
+  "auroc_A": 0.8038278549554218,
+  "auroc_B": 0.8124625030068376,
+  "win": 0.008634648051415894,
+  "se_households": 0.005187253786076468,
+  "se_replicates": 0.005202180902310202,
+  "z_blend": 1.6598131079181406,
+  "p": 0.048476027978794314,
+  "largest_mean_error_in_a_group": [
+   0.17823972733486856,
+   0.05663505669708162
+  ],
+  "holm": 0.09695205595758863
+ },
+ {
+  "family": "S",
+  "grouping": "state",
+  "model": null,
+  "A": "logit:3+mar|global",
+  "B": "boost:age-edu|local",
+  "blend": [
+   11,
+   46
+  ],
+  "share": [
+   0.464,
+   0.536
+  ],
+  "groups": 51,
+  "smallest_group": 3154,
+  "groups_won": 51,
+  "min_margin": 0.021707288788467283,
+  "median_margin": 0.044294447913836965,
+  "z_groups": 3.3649062072450313,
+  "auroc_A": 0.8038278549554218,
+  "auroc_B": 0.8110792965821834,
+  "win": 0.007251441626761612,
+  "se_households": 0.00594364043321031,
+  "se_replicates": 0.005134399926378738,
+  "z_blend": 1.2200336995898868,
+  "p": 0.11122605005244723,
+  "largest_mean_error_in_a_group": [
+   0.17823972733486856,
+   0.05157425123157313
+  ],
+  "holm": 0.11122605005244723
+ },
+ {
+  "family": "C",
+  "grouping": "employer",
+  "model": "boost:3",
+  "A": [
+   0.1,
+   0.9
+  ],
+  "B": [
+   0.8,
+   0.9
+  ],
+  "blend": [
+   4,
+   7
+  ],
+  "share": [
+   0.53,
+   0.47
+  ],
+  "groups": 7,
+  "smallest_group": 54350,
+  "groups_won": 7,
+  "min_margin": 0.020433270352595678,
+  "median_margin": 0.06501213386950166,
+  "z_groups": 11.458182708074112,
+  "auroc_A": 0.6139752876829137,
+  "auroc_B": 0.6050291465603503,
+  "win": -0.008946141122563311,
+  "se_households": 0.0012893450066378033,
+  "se_replicates": 0.001357798626983882,
+  "z_blend": -6.588709801861884,
+  "p": 0.9999999999778167,
+  "largest_mean_error_in_a_group": [
+   1.611134698587945e-15,
+   4.700331937497514e-16
+  ],
+  "holm": 1.0
+ },
+ {
+  "family": "C",
+  "grouping": "employer",
+  "model": "boost:3",
+  "A": [
+   0.6,
+   0.7,
+   0.8
+  ],
+  "B": [
+   0.05,
+   0.8
+  ],
+  "blend": [
+   2,
+   6
+  ],
+  "share": [
+   0.579,
+   0.421
+  ],
+  "groups": 7,
+  "smallest_group": 54350,
+  "groups_won": 6,
+  "min_margin": -0.018530126514467726,
+  "median_margin": 0.01855010587990291,
+  "z_groups": -9.535054847814727,
+  "auroc_A": 0.6626367629444239,
+  "auroc_B": 0.6806252002397306,
+  "win": 0.017988437295306747,
+  "se_households": 0.0010757003480785403,
+  "se_replicates": 0.0009972403943158013,
+  "z_blend": 16.722535534583052,
+  "p": 1.0,
+  "largest_mean_error_in_a_group": [
+   7.634259249208542e-16,
+   7.643396617127048e-16
+  ],
+  "holm": 1.0
+ },
+ {
+  "family": "C",
+  "grouping": "age",
+  "model": "logit:all",
+  "A": [
+   0.05,
+   0.3,
+   0.8
+  ],
+  "B": [
+   0.2,
+   0.3,
+   0.4
+  ],
+  "blend": [
+   1,
+   9
+  ],
+  "share": [
+   0.63,
+   0.37
+  ],
+  "groups": 10,
+  "smallest_group": 148624,
+  "groups_won": 10,
+  "min_margin": 0.005253095587613665,
+  "median_margin": 0.014382755928177504,
+  "z_groups": 5.740104868724803,
+  "auroc_A": 0.8151191956838875,
+  "auroc_B": 0.8191448584586166,
+  "win": 0.004025662774729155,
+  "se_households": 0.0004734787853019152,
+  "se_replicates": 0.00041113705092932955,
+  "z_blend": 8.502308656051357,
+  "p": 4.730897032347833e-09,
+  "largest_mean_error_in_a_group": [
+   2.0265093856469685e-16,
+   2.9903428823717165e-16
+  ],
+  "holm": 2.3654485161739165e-08
+ },
+ {
+  "family": "C",
+  "grouping": "age",
+  "model": "logit:all",
+  "A": [
+   0.05,
+   0.4
+  ],
+  "B": [
+   0.2,
+   0.3
+  ],
+  "blend": [
+   1,
+   6
+  ],
+  "share": [
+   0.545,
+   0.455
+  ],
+  "groups": 10,
+  "smallest_group": 148624,
+  "groups_won": 10,
+  "min_margin": 0.0048172091694619334,
+  "median_margin": 0.011474879267380556,
+  "z_groups": 6.450186254882146,
+  "auroc_A": 0.8220611845520852,
+  "auroc_B": 0.8244857361241136,
+  "win": 0.002424551572028366,
+  "se_households": 0.0007375240320833052,
+  "se_replicates": 0.0006904709059428929,
+  "z_blend": 3.28742043181924,
+  "p": 0.0005055487866615244,
+  "largest_mean_error_in_a_group": [
+   8.967484873022074e-16,
+   5.085680047730201e-16
+  ],
+  "holm": 0.0015166463599845734
+ },
+ {
+  "family": "C",
+  "grouping": "age",
+  "model": "logit:all",
+  "A": [
+   0.05,
+   0.1,
+   0.7
+  ],
+  "B": [
+   0.3
+  ],
+  "blend": [
+   1,
+   3
+  ],
+  "share": [
+   0.519,
+   0.481
+  ],
+  "groups": 10,
+  "smallest_group": 148624,
+  "groups_won": 10,
+  "min_margin": 0.004664105575257871,
+  "median_margin": 0.022066093192882497,
+  "z_groups": 3.651679932671016,
+  "auroc_A": 0.7986756299696299,
+  "auroc_B": 0.8041698730134502,
+  "win": 0.0054942430438202905,
+  "se_households": 0.0008596078285185504,
+  "se_replicates": 0.0006338062898104513,
+  "z_blend": 6.391569343067848,
+  "p": 0.00013026523180175632,
+  "largest_mean_error_in_a_group": [
+   2.4739037180572174e-16,
+   2.4567936525226805e-16
+  ],
+  "holm": 0.0005210609272070253
+ }
+]

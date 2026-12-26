@@ -1,0 +1,16 @@
+the same criterion on later surveys (private_variation.py YEAR)
+2022 50000 global extra win of any blend at most 0.0002 by the criterion in 51 of 56, exactly 0 in 21; largest bound 0.0014; largest extra win found 0.000000
+2022 50000 local extra win of any blend at most 0.0002 by the criterion in 52 of 56, exactly 0 in 38; largest bound 0.0012; largest extra win found 0.000000
+2022 200000 global extra win of any blend at most 0.0002 by the criterion in 52 of 56, exactly 0 in 40; largest bound 0.0013; largest extra win found 0.000000
+2022 200000 local extra win of any blend at most 0.0002 by the criterion in 48 of 56, exactly 0 in 30; largest bound 0.0221; largest extra win found 0.000582
+2022, all four parts: 203 of 224
+2023 50000 global extra win of any blend at most 0.0002 by the criterion in 49 of 56, exactly 0 in 16; largest bound 0.0040; largest extra win found 0.000000
+2023 50000 local extra win of any blend at most 0.0002 by the criterion in 51 of 56, exactly 0 in 32; largest bound 0.0011; largest extra win found 0.000035
+2023 200000 global extra win of any blend at most 0.0002 by the criterion in 52 of 56, exactly 0 in 40; largest bound 0.0046; largest extra win found 0.000240
+2023 200000 local extra win of any blend at most 0.0002 by the criterion in 34 of 56, exactly 0 in 29; largest bound 0.0148; largest extra win found 0.000461
+2023, all four parts: 186 of 224
+2024 50000 global extra win of any blend at most 0.0002 by the criterion in 44 of 56, exactly 0 in 20; largest bound 0.0026; largest extra win found 0.000002
+2024 50000 local extra win of any blend at most 0.0002 by the criterion in 50 of 56, exactly 0 in 35; largest bound 0.0017; largest extra win found 0.000079
+2024 200000 global extra win of any blend at most 0.0002 by the criterion in 52 of 56, exactly 0 in 34; largest bound 0.0010; largest extra win found 0.000000
+2024 200000 local extra win of any blend at most 0.0002 by the criterion in 40 of 56, exactly 0 in 33; largest bound 0.0070; largest extra win found 0.000093
+2024, all four parts: 186 of 224

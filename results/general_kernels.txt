@@ -1,0 +1,9 @@
+1 - exp(-|z|)            q = 1: loss k=2..7 7.09e-07 2.81e-07 1.48e-07 9.11e-08 6.15e-08 4.43e-08 | loss k^(1+q) 2.83e-06 2.53e-06 2.37e-06 2.28e-06 2.21e-06 2.17e-06 | slope of the last three 2.14, predicted 2
+                         every second group, k = 8, 16, 32, 64: slopes 2.085 2.044 2.022
+1 - (1+|z|) exp(-|z|)    q = 3: loss k=2..7 6.71e-12 1.21e-12 3.12e-13 1.16e-13 5.12e-14 2.59e-14 | loss k^(1+q) 1.07e-10 9.81e-11 8.00e-11 7.24e-11 6.64e-11 6.22e-11 | slope of the last three 4.45, predicted 4
+|z| + z^2 exp(-|z|)/9    q = 1: loss k=2..7 7.08e-07 2.81e-07 1.48e-07 9.11e-08 6.15e-08 4.43e-08 | loss k^(1+q) 2.83e-06 2.53e-06 2.37e-06 2.28e-06 2.21e-06 2.17e-06 | slope of the last three 2.14, predicted 2
+                         every second group, k = 8, 16, 32, 64: slopes 2.084 2.043 2.022
+1 - exp(-sqrt|z|)        q = 0.5: loss k=2..7 1.23e-05 6.36e-06 4.02e-06 2.82e-06 2.12e-06 1.67e-06 | loss k^(1+q) 3.48e-05 3.30e-05 3.21e-05 3.16e-05 3.12e-05 3.10e-05 | slope of the last three 1.56, predicted 1.5
+                         every second group, k = 8, 16, 32, 64: slopes 1.562 1.523 1.509
+1 - exp(-|z|^1.5)        q = 1.5: loss k=2..7 2.90e-08 8.95e-09 3.97e-09 2.14e-09 1.30e-09 8.54e-10 | loss k^(1+q) 1.64e-07 1.40e-07 1.27e-07 1.19e-07 1.14e-07 1.11e-07 | slope of the last three 2.72, predicted 2.5
+                         every second group, k = 8, 16, 32, 64: slopes 2.636 2.576 2.541

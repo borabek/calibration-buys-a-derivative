@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{libertinus}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,titlesec}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}\definecolor{soft}{HTML}{EEF3F7}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Why Calibrated Risk Scores Are Cheap to Audit},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}[.]
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt,leftmargin=1.6em}
+\newtheoremstyle{pl}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{pl}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{problem}{Open problem}
+\newcommand{\cS}{\mathcal S}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\E}{\mathbb E}\newcommand{\eps}{\varepsilon}\newcommand{\AUC}{\mathrm{AUROC}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\nrm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Why Calibrated Risk Scores Are Cheap to Audit\par}\vspace{1.5mm}
+{\large One derivative, one power of the number of groups\par}\vspace{3mm}
+{Bora Ilban Bayrakci\par}\vspace{1mm}
+{\small 26 December 2026. The full account, with all proofs, is \cite{full}.\par}
+\end{center}
+
+\begin{abstract}\noindent
+Model A beats model B in every hospital of a study, and in every blend of at most $k$ hospitals. Can B still win on the population that matters, an unknown blend of all of them? For the mean error the answer is no once $k=1$, and for precision or F1 once $k=2$. For the AUROC no finite $k$ is enough. But the danger shrinks with $k$, and how fast depends on calibration: the hidden win is of order $k^{-1}$ in general and of order $k^{-2}$, at most $\frac1{3k^2}$, if both scores are calibrated in every hospital. The reason is a single identity. For a calibrated score the AUROC is a quadratic functional of the distribution function, so the hidden win becomes the error of imitating one distribution function by blends of $k$ groups, a quantisation error. We show that the order is attained by reversals with a one-line formula, that only the expected calibration error buys the gain, while the distance to calibration and the smooth calibration error buy nothing at any positive value, and that small shifts of the population make the danger quadratically smaller. The upper bounds and the reversals are verified in Lean 4. In studies on income, loans, road casualties and hospital patients, with predictions locked and time-stamped in advance, models that are ahead in every single group do fall behind on blends in new years, in the newest study less often than predicted. On loans, roads and hospitals, certificates for realistic shifts settle the order of most pairs of models.
+\end{abstract}
+
+\section{The question}
+
+There are $K$ groups, such as hospitals, regions or years. A \emph{blend} is a weight vector $w$ with $w_g\ge0$ and $\sum_gw_g=1$. It describes a population made of the groups in these proportions. Two models give every person a score in $[0,1]$, and some metric compares them. Let $\Delta(w)$ be the advantage of model B over model A on the blend $w$.
+
+A careful auditor cannot check every population, because there are infinitely many. She can check all blends of at most $k$ groups. The \emph{audit complexity} of the metric is the largest win that such an audit can miss: the most by which the advantage of B on some blend can exceed its largest advantage on the blends of at most $k$ groups, over all problems with any number of groups. In particular, if B wins on no blend of at most $k$ groups, this number bounds its win everywhere.
+
+For a metric that is an average over people, such as the mean error, the advantage on a blend is the blend of the advantages, and $k=1$ is enough. Precision, F1 and balanced accuracy are ratios of averages. For them $k=2$ is enough, by a short argument.
+
+\begin{theorem}[Ratios need pairs]\label{thm:pairs}
+If $\Delta(w)=N(w)/D(w)$ with $N$ and $D$ linear and $D>0$ on all groups, then every blend $w$ has a blend $v$ of at most two groups with $\Delta(v)\ge\Delta(w)$. For a difference of two such ratios, as for F1, the same holds with two groups, since the score of A can be held fixed by one equation.
+\end{theorem}
+\begin{proof}
+For the first claim, the set $\{v\ge0:\sum v_g=1,\ N(v)-\Delta(w)D(v)\ge0\}$ contains $w$. Maximise the linear function $N(v)-\Delta(w)D(v)$ over the simplex: the maximum is attained at a single group. For the F1 of B against A, let $a$ be the score of A on $w$ and $b=a+\Delta(w)$. The blends with $N_A(v)=aD_A(v)$ and $\sum_gv_g=1$ form a polytope that contains $w$. Its corners have at most two positive weights, and on one of them the linear function $N_B(v)-bD_B(v)$ is at least its value at $w$, which is $0$.
+\end{proof}
+
+The AUROC is different. It is the chance that a random person with the outcome gets a higher score than a random person without it, so it compares people of \emph{different} groups. On a blend it is a ratio of double sums $\sum_{g,h}w_gw_hU_{gh}$, and the corner argument fails. This paper is about what replaces it.
+
+\section{The law}
+
+A score $S$ is \emph{calibrated} in a group if, among the people of the group with score $s$, a share $s$ has the outcome, for every $s$. The \emph{expected calibration error} of the group is $\E\abs{\Pr(Y=1\mid S)-S}$.
+
+\begin{theorem}[The law for the AUROC \cite{full}]\label{thm:law}
+Let $\cS_k$ be the supremum of $\max_w\Delta(w)-\max_{\abs{\operatorname{supp}v}\le k}\Delta(v)$ for the AUROC, over all problems with any number of groups.
+\begin{enumerate}[label=(\alph*)]
+\item For arbitrary scores, $\cS_k$ is of order $k^{-1}$.
+\item If both scores are calibrated in every group, $\cS_k\le\min\big(\frac1{2k^2},\frac1{3(k-1)^2}\big)$, at any outcome rates, and $\cS_k\ge\frac{1-o(1)}{6k^2}$.
+\item If the expected calibration errors are at most $\eps$ in every group and the outcome rates lie in $[\rho,1-\rho]$, then $\cS_k$ is of order $k^{-2}+\min(1,\eps/\rho)\,k^{-1}$, with absolute constants.
+\end{enumerate}
+\end{theorem}
+
+If B wins on no blend of at most $k$ groups, then $\Delta\le\cS_k$ on every blend. For calibrated scores even $\Delta\le\frac1{3k^2}$ holds then \cite{full}; (b) also covers problems in which B loses on all those blends. The orders in all three parts are attained by true reversals, in which B wins on no blend of at most $k$ groups and still wins on a larger one (Proposition~\ref{prop:err} and Theorem~\ref{thm:rev}). The constant $\frac16$ in (b) is a statement about the gap $\cS_k$ alone: in the problems behind it B never wins. The reversals of Theorem~\ref{thm:rev} have the smaller constant $\frac1{512}$.
+
+So calibration, which is usually asked for because we want to read scores as probabilities, also makes audits by groups far more reliable: ten groups leave at most $\frac1{300}$ in AUROC. A small calibration error costs nothing in order until $k$ reaches $\rho/\eps$. The rest of this section explains where the second power comes from.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=56mm,xmode=log,ymode=log,xmin=2,xmax=400,ymin=2e-6,ymax=0.6,xlabel={$k$, largest number of groups in a blend that was checked},ylabel={hidden win, order},
+ tick label style={font=\small},label style={font=\small},axis line style={ink},grid=major,grid style={gray!18},clip=false]
+\addplot[ink,very thick,domain=2:400,samples=60] {1/x^2};
+\addplot[acc,very thick,domain=2:400,samples=60] {1/x^2+0.02/x};
+\addplot[gray,very thick,dashed,domain=2:400,samples=60] {1/x};
+\node[font=\small,gray!60!black,anchor=south west] at (axis cs:30,0.036) {not calibrated: $k^{-1}$};
+\node[font=\small,acc,anchor=south west] at (axis cs:90,0.0005) {$\eps/\rho=0.02$};
+\node[font=\small,ink,anchor=north east] at (axis cs:60,0.00026) {calibrated: $k^{-2}$};
+\addplot[only marks,mark=*,mark size=1.6pt,acc] coordinates {(50,0.0008)};
+\end{axis}
+\end{tikzpicture}
+\caption{The law for the AUROC, without constants. The dot marks $k=\rho/\eps$. Up to there a small calibration error costs nothing in order, and beyond it one power is lost. A distance to calibration of any size gives the dashed line.}\label{fig:law}
+\end{figure}
+
+\paragraph{An identity} Let $F$ be the distribution function of a calibrated score on a blend with outcome rate $p$. Then
+\begin{equation}\label{eq:id}
+p(1-p)\,\big(2\,\AUC-1\big)=\int_0^1F(s)\big(1-F(s)\big)\dd s .
+\end{equation}
+Indeed, for two independent people with scores $S,S'$ and outcomes $Y,Y'$, the left side is $\E[Y(1-Y')\sgn(S-S')]=\E[Y\sgn(S-S')]$, because $\E[YY'\sgn(S-S')]=0$ by symmetry. By calibration $Y$ may be replaced by $S$, and $\E[S\sgn(S-S')]=\frac12\E\abs{S-S'}=\int F(1-F)$. So a calibrated model has a large AUROC exactly when its scores are spread out, and on a blend everything is contained in the curve $F_w=\sum_gw_gF_g$, which is linear in $w$. The AUROC of a calibrated score is a quadratic functional of a linear function of the blend.
+
+\paragraph{The quantisation identity} Write $a_v$ and $b_v$ for $F_v-(1-p_v)$ when the score is A and B, which have mean zero on $[0,1]$. By \eqref{eq:id}, $2p_v(1-p_v)\Delta(v)=\nrm{a_v}^2-\nrm{b_v}^2$ in $L^2[0,1]$.
+
+\begin{theorem}[\cite{full}]\label{thm:quant}
+Let $w$ maximise $\Delta$ with value $t$. For every blend $v$ of groups that $w$ uses,
+\[
+2p_v(1-p_v)\big(\Delta(w)-\Delta(v)\big)=\nrm{b_v-b_w}^2-\nrm{a_v-a_w}^2-2t\,(p_v-p_w)^2 .
+\]
+\end{theorem}
+\begin{proof}
+$Q(v)=\nrm{a_v}^2-\nrm{b_v}^2-2t\,p_v(1-p_v)$ is a quadratic polynomial on blends, never positive, and $Q(w)=0$. The segment from $v$ to $w$ can be continued beyond $w$, because $v$ uses only groups of $w$. So $w$ is an interior maximum on this line, the linear term of $Q$ at $w$ vanishes, and what is left is the quadratic part.
+\end{proof}
+
+If B wins at $w$, then $t\ge0$ and the loss at $v$ is at most $\nrm{b_v-b_w}^2/(2p_v(1-p_v))$. The losing score has dropped out. The question ``how much can $k$ groups hide?'' has become ``how well can $k$ groups imitate the distribution function of the winning score on the whole population?''. That is a quantisation problem (Figure~\ref{fig:stairs}). If B gives each group a single value, $F_v$ is a staircase with $k$ steps, and it follows a rising curve within $\frac1{2k}$, so the squared $L^2$ distance is of order $k^{-2}$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=50mm,xlabel={score $s$},ylabel={distribution function},xmin=0,xmax=1,ymin=0,ymax=1,tick label style={font=\small},label style={font=\small},axis line style={ink},grid=major,grid style={gray!18},clip=false]
+\addplot[ink,very thick] coordinates {(0,0) (1,1)};
+\addplot[acc,very thick,const plot] coordinates {(0,0) (0.1,0.2) (0.3,0.4) (0.5,0.6) (0.7,0.8) (0.9,1) (1,1)};
+\node[font=\small,ink,anchor=west] at (axis cs:1.02,0.93) {$F_w$, all groups};
+\node[font=\small,acc,anchor=west] at (axis cs:1.02,0.78) {$F_v$, five groups};
+\end{axis}
+\end{tikzpicture}
+\caption{The picture behind the law. The hidden win is at most a constant times the squared $L^2$ distance between the staircase and the curve, which is of order $k^{-2}$.}\label{fig:stairs}
+\end{figure}
+
+\paragraph{Proof of the bound $\frac1{2k^2}$} Two more tools are needed. The first removes the outcome rate. In every group multiply the mass of the people with the outcome by $c>0$, divide by the new total, and replace every score $s$ by $cs/(1-s+cs)$. Both scores stay calibrated in every group, the AUROC does not change on any blend, and blends correspond to blends that use the same groups. With $c=(1-p_w)/p_w$ the blend $w$ gets outcome rate $\frac12$. The second turns equations into sparse blends: if $\ell_1,\dots,\ell_r$ are linear functionals with $\ell_1(v)=\sum_gv_g$, the polytope $\{v\ge0:\ell_j(v)=\ell_j(w)\}$ contains $w$, and its corners have at most $r$ positive weights.
+
+Suppose that $\Delta(v)\le D$ on every blend $v$ of at most $k$ groups, with $D\ge-\frac12$, and fix any blend $w$ with outcome rate $\frac12$. For $1\le j<k$ choose a value $t_j$ and a share $\theta_j$ such that the mass of B below $t_j$ on $w$, plus $\theta_j$ times its mass at $t_j$, is $j/k$. These are $k-1$ linear equations in the blend. On every blend $v$ that satisfies them, $F_v(s)$ and $F_w(s)$ lie in the same cell $[c(s),d(s)]$ between two neighbouring levels $j/k$, at every place $s$. Put
+\[
+G(v)=2p_v(1-p_v)\Delta(v)-\int_0^1\big(F_v-c\big)\big(d-F_v\big)\dd s .
+\]
+By \eqref{eq:id} the squares of $F_v$ cancel, so $G$ is a linear function plus $\int H_v^2$, where $H_v$ is the distribution function of A. Since $\int H_v=1-p_v$, the function $G(v)-2Dp_v(1-p_v)$ is a linear function plus $\int H_v^2-(\int H_v)^2+(1+2D)(\int H_v)^2$, which is convex because $2D\ge-1$. A convex function on the polytope is largest at a corner, so some $v$ on at most $k$ groups satisfies the equations and has $G(v)-2Dp_v(1-p_v)\ge G(w)-\frac D2$. On this $v$ the integral in $G$ is nonnegative, and on $w$ it is at most $\frac1{4k^2}$, because $(F-c)(d-F)\le\frac1{4k^2}$ in a cell of width $\frac1k$. Hence
+\[
+2p_v(1-p_v)\big(\Delta(v)-D\big)\ \ge\ \tfrac12\big(\Delta(w)-D\big)-\tfrac1{4k^2},
+\]
+and since the left side is at most $0$, $\Delta(w)\le D+\frac1{2k^2}$. Note that the outcome rate of $v$ was not matched: the convexity takes care of it. Shifted levels $(\vartheta+j)/(k-1)$ with a good shift $\vartheta$ give the constant $\frac1{3(k-1)^2}$.
+
+\section{What a calibration error costs}
+
+Without calibration \eqref{eq:id} has a second term. Let $e_w$ be the measure of calibration errors, the mass of people with the outcome at a value $x$ minus $x$ times the mass of all people there, and let $J(x)$ be twice the mid-distribution function minus one. Then
+\begin{equation}\label{eq:errid}
+p(1-p)\big(2\,\AUC-1\big)=\int_0^1F(1-F)\dd s+\sum_xe_w(x)\,J(x).
+\end{equation}
+The first term is the smooth one. The second has a kernel that jumps, but its weight is the calibration error, and $\sum_x\abs{e_w(x)}\le\eps$ if every group has expected calibration error at most $\eps$, because errors are linear in the blend. In the proof above, the equations for $m$ quantiles keep $J$ within $\frac1m$ of a fixed function on all blends that satisfy them. Replacing $J$ by that function makes the second term linear in the blend, at a cost of $\eps/m$. This gives a blend of at most $4m-2$ groups that loses at most
+\[
+\frac1{8p_w(1-p_w)m^2}+\frac{\eps_A+\eps_B}{p_w(1-p_w)\,m}
+\]
+against $w$ \cite{full}. The second term is real.
+
+\begin{proposition}[\cite{full}]\label{prop:err}
+For every $k\ge1$, $p\in(0,1)$ and $\eps\in(0,1]$ there are $2k$ groups, all with outcome rate $p$, and two scores with expected calibration error at most $\eps$ in every group, such that on every blend
+\[
+\Delta(w)=\frac12\min\Big(1,\frac\eps{2p}\Big)\Big(\frac1k-\sum_iw_i^2\Big).
+\]
+\end{proposition}
+In group $i$ score A gives the people without the outcome a value $u_i$ and a share $\alpha=\min(1,\frac\eps{2p})$ of the others a value $v_i$, where $u_1<v_1<u_2<\dots<v_{2k}<\frac\eps2$, and the rest the value $1$. A low person with the outcome of group $i$ then loses only to people without it from later groups, so $\AUC_A=1-\frac\alpha2(1-\sum_iw_i^2)$. Score B gives a constant share of the people with the outcome the value $0$. Both errors are at most $\eps$. With the reversal of the next section this proves Theorem~\ref{thm:law}(c).
+
+\paragraph{One derivative} In general, calibration replaces the kernel of the metric by one that is one derivative smoother, from $\sgn(s-s')$ to $\abs{s-s'}$, and the smoothness of the kernel decides the power of $k$. The same happens for every concordance with kernel $\abs{s-s'}^\gamma\sgn(s-s')$, $0\le\gamma<1$, where the order moves from $k^{-(1+\gamma)}$ to $k^{-(2+\gamma)}$, and for metrics that are not quadratic at all \cite{full}. Table~\ref{tab:metrics} collects the results.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{Ll}
+\toprule
+Difference of two models in & Largest win hidden from $k$ groups\\
+\midrule
+Expected loss, accuracy, sensitivity, net benefit & $0$ from $k=1$\\
+Precision, F1, balanced accuracy & $0$ from $k=2$\\
+AUROC, $L$ score values, calibrated & $0$ from $k=L$\\
+AUROC, any scores & order $k^{-1}$\\
+AUROC, distance to calibration or smooth error at most $\delta>0$ & order $k^{-1}$\\
+AUROC, expected calibration error $\eps$, rates in $[\rho,1-\rho]$ & order $k^{-2}+\min(1,\eps/\rho)\,k^{-1}$\\
+AUROC, calibrated & order $k^{-2}$, at most $\frac1{3(k-1)^2}$\\
+AUROC, calibrated, weights in ranges of total length $W\le2$ & order $W^2k^{-2}$\\
+AUROC, calibrated, blends of $k$ equal parts & order $k^{-2}\log k$\\
+Concordance with kernel $\abs{t}^\gamma\sgn t$, calibrated & order $k^{-(2+\gamma)}$\\
+Average precision, calibrated, ties broken at random & order $k^{-2}$\\
+Average precision, calibrated, ties flagged together & order $k^{-1}$\\
+Forecasts of $d$ outcomes, squared norm of order $-\sigma$, calibrated & order $k^{-2\sigma/d}$\\
+\bottomrule
+\end{tabularx}
+\caption{Audit complexity of common metrics, from \cite{full} and Theorem~\ref{thm:cont}. Orders are tight in the worst case over all problems with any number of groups. The two rows on average precision show that the rule for tied scores can undo the gain of calibration.}\label{tab:metrics}
+\end{table}
+
+\section{The order is real}
+
+The bound is not an artefact of the proof. There are calibrated reversals with an exact formula.
+
+\begin{theorem}[An invisible reversal \cite{full}]\label{thm:rev}
+For every $k\ge1$ there are two scores on $2k$ groups, both calibrated in every group and with outcome rate $\frac12$ everywhere, such that on every blend
+\[
+\AUC_B(w)-\AUC_A(w)=\frac1{256\,k}\Big(\frac1k-\sum_iw_i^2\Big).
+\]
+\end{theorem}
+\begin{proof}
+Put $a=\frac1{16k}$, $x_i=(2i-1)a$ and $\tau=\frac a{4k}$. In group $i$ a quarter of the people get a low score, half a middle one and a quarter a high one. For both models the high score is $1-x_i$. The low score is $x_i$ for B, and $x_i\pm a$ with equal chances for A. The middle score is $\frac12$ for A, and $\frac12\pm\tau$ with equal chances for B. Every group has mean score $\frac12$, and by \eqref{eq:id} the AUROC on a blend is $\frac12+\E\abs{S-S'}$. Splitting a value symmetrically into two changes $\E\abs{S-S'}$ only through pairs that it can reorder. For A these are pairs of low scores of the same group, which add $a\sum_i(\frac{w_i}4)^2$. For B they are all pairs of middle scores, which add $\frac\tau4=\frac a{16k}$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth,height=48mm,xmin=2,xmax=10,ymin=-0.24,ymax=0.14,xlabel={effective number of groups $1/\sum_iw_i^2$},ylabel={$256k\,\Delta(w)$},
+ tick label style={font=\small},label style={font=\small},axis line style={ink},grid=major,grid style={gray!18}]
+\addplot[gray,thin] coordinates {(2,0) (10,0)};
+\addplot[ink,very thick,domain=2.3:10,samples=80] {(1/5-1/x)};
+\addplot[acc,only marks,mark=*,mark size=1.8pt] coordinates {(5,0)};
+\node[font=\small,acc,anchor=south east] at (axis cs:5,0.005) {$k=5$};
+\node[font=\small,ink,anchor=west] at (axis cs:7.6,0.03) {B ahead};
+\node[font=\small,ink,anchor=west] at (axis cs:3.6,-0.12) {A ahead};
+\end{axis}
+\end{tikzpicture}
+\caption{The invisible reversal for $k=5$, scaled. The advantage of B depends on the blend only through its effective number of groups, and it changes sign at $k$. The family has $2k=10$ groups, so this number is at most $10$. Every blend of at most $k$ groups lies to the left of the dot.}\label{fig:rev}
+\end{figure}
+
+A is good at telling apart people of the same group, B at a task that all groups share. The first skill fades when many groups are mixed, because two random people are then rarely from the same group. B wins exactly on the blends whose effective number of groups $1/\sum_iw_i^2$ exceeds $k$. It wins on no blend of at most $k$ groups, by Cauchy--Schwarz, and by $\frac1{512k^2}$ on the uniform blend.
+
+\section{The constant}
+
+For large $k$ the best constant in $\cS_k\le C/k^2$ lies between $\frac16$ and a number strictly smaller than $\frac13$ \cite{full}. The lower bound uses groups in which B is a constant and A is B plus the information in a short Brownian motion. There B never wins, so $\frac16$ measures how much worse B can look to the auditor than it is, and not the size of a reversal. The upper bound below $\frac13$ needs an idea of its own: no choice of levels made in advance can do better than $\frac13$, and neither can averages around the levels, but a second cut whose levels are chosen after looking at a first sparse blend can. If the groups can be ordered by their risk, the constant is exactly $\frac16$, by an argument short enough to give here.
+
+\begin{theorem}[Ordered groups \cite{full}]\label{thm:ordered}
+Let both scores be calibrated, let all outcome rates lie strictly between $0$ and $1$, and let the laws of B increase along a list of the groups in the likelihood ratio order. If $\Delta\le D$ on every blend of at most $k$ groups, then $\Delta\le D+\frac1{6(k-1)^2}$ on every blend, and the constant $\frac16$ is the best possible for large $k$.
+\end{theorem}
+\begin{proof}
+It is enough to bound $\Delta(w)$ for a blend $w$ that maximises $\Delta$. By the change of the prior assume $p_w=\frac12$. Let $W_g=w_1+\dots+w_g$ and $m=k-1$. For $\vartheta\in(0,1)$ let $R$ send a number of $[0,1]$ to the nearest point of $\{0,1\}\cup\{\frac{\vartheta+j}m\}$. Then $v_g=R(W_g)-R(W_{g-1})$ is a blend of at most $k$ groups. With $e_g=R(W_g)-W_g$, summation by parts gives $F_v-F_w=\sum_ge_g(F_g-F_{g+1})$. The order makes $F_g(s)$ decrease in $g$, so the total variation $\sum_g\abs{F_{g+1}(s)-F_g(s)}$ is at most $1$, and by Cauchy--Schwarz $\abs{F_v(s)-F_w(s)}^2\le\sum_ge_g^2\abs{F_{g+1}(s)-F_g(s)}$. For uniform $\vartheta$ the mean of $e_g^2$ is at most $\frac1{12m^2}$, so some $\vartheta$ gives $\nrm{F_v-F_w}^2\le\frac1{12m^2}$. At $p_w=\frac12$ the quantisation identity gives $\frac12(\Delta(w)-\Delta(v))\le\nrm{F_v-F_w}^2$ for every $v$ that uses only groups of $w$, because $\Delta(v)\ge-\frac12$ for calibrated scores (Appendix~\ref{app:proofs}). With $\Delta(v)\le D$ this finishes the proof.
+\end{proof}
+
+The general case is open, and it reduces to a question about distribution functions alone: how far can a mixture of given distribution functions be from the nearest mixture of $k$ of them, in $L^2$? If every group is a point mass, this is a game between a law and $k-1$ levels whose value lies between $\frac1{12k^2}$ and $\frac1{12(k-1)^2}$. Groups with one point each are not the worst case for fixed $k$. A family of ten groups, one of them with two values, does better for $k=3$, and this is checked in Lean in exact arithmetic. That excess comes from the two ends of $[0,1]$. If distribution functions are compared only up to a constant, one gets the bound $\Delta\le D+\frac1{3k^2}$ for every $k\ge1$ and $D\ge0$, and for groups that are ordered as in Theorem~\ref{thm:ordered} even $\Delta\le D+\frac1{6k^2}$. In the limit the last bound also holds for families that split into few suitable lists. No exception is known \cite{full}.
+
+\section{Which calibration?}
+
+The error $\eps$ in Theorem~\ref{thm:law}(c) is the expected calibration error. It jumps when a score changes a little, and for that reason measures that change continuously have been proposed in its place: the \emph{distance to calibration}, the least mean distance $\E\abs{S-S'}$ to a calibrated score, and the \emph{smooth calibration error}, the largest $\E[(Y-S)f(S)]$ over test functions with $\abs f\le1$ and $\abs{f(u)-f(v)}\le\abs{u-v}$ \cite{kf,bghn}. For audits they are useless.
+
+\begin{theorem}[Continuous measures buy nothing]\label{thm:cont}
+For every $k\ge1$ and $\delta\in(0,\frac12]$ there are $2k$ groups with outcome rate $\frac12$ and two scores whose distance to calibration is at most $\delta$ and whose smooth calibration error is at most $2\delta$ in every group, such that B wins on no blend of at most $k$ groups and by $\frac1{4k}$ on the uniform blend.
+\end{theorem}
+\begin{proof}
+Start from a reversal for uncalibrated scores with $\Delta(w)=\frac12(\frac1k-\sum_iw_i^2)$ \cite{full}: in group $i$ score A puts the people without the outcome at $u_i$ and those with it at $v_i$, where $u_1<v_1<u_2<\dots<v_{2k}$, and score B puts all people without the outcome and a share $1-\frac1k$ of those with it at $0$, the rest at $1$. Now map every value $s$ to $\frac12-\delta+2\delta s$. The map is increasing, so no order of two people changes and the AUROC is the same on every blend. Every score is now within $\delta$ of $\frac12$, which is calibrated in every group. For a test function $f$ split the error at a value $y$ as $(P(y)-\frac12\beta(y))+(\frac12-y)\beta(y)$, where $P$ and $\beta$ are the masses of people with the outcome and of all people at $y$. The first part sums to zero over the values and has absolute value at most $\beta(y)$, so against $f(y)-f(\frac12)$, which is at most $\delta$, it gives at most $\delta$. The second part gives at most $\delta$.
+\end{proof}
+
+So the jump of the expected calibration error is not a defect for this purpose. It is necessary, because the AUROC itself jumps when two nearly equal scores change their order. For multicalibration \cite{hkrr} this has a clear meaning. Calibration on every blend of the groups is the same as calibration in every group, since errors are linear in the blend, so Theorem~\ref{thm:law} is a statement about multicalibration for the class of all blends. But the class of test functions matters: Lipschitz tests, as in smooth notions of multicalibration, buy nothing for this audit.
+
+\section{Populations move only a little}
+
+So far the unknown population could be any blend, even a single hospital. Real populations move less. Suppose that the weight of every group can only move within a range, and that the ranges have total length $W$. If every weight may change by a share $\delta$ of its present value, then $W=2\delta$.
+
+\begin{theorem}[Small shifts \cite{full}]\label{thm:shifts}
+Let both scores be calibrated in every group, and compare the allowed blends with those in which at most $k$ groups are strictly inside their ranges. At outcome rate $\frac12$ the hidden win is at most $\min\big(\frac1{3(k-1)^2},\frac{W^2}{6(k-1)^2}\big)$, and there are reversals of size $\frac{W^2}{13824\,k^2}$ for every $k$ and $W\le2$.
+\end{theorem}
+
+The proof is the one of Section~2 with a different ruler. Let $\omega_g$ be the length of the range of group $g$ and $\Phi=\sum_g\omega_gF_g$, which rises from $0$ to $W$. Put the $k-1$ levels at equal distances $\frac W{k-1}$ on the scale of $\Phi$ instead of $F$. Between two levels the change $F_v-F_w$ of an allowed blend is at most the distance of $\Phi$ to the nearer level, so its mean square is at most $\frac{W^2}{12(k-1)^2}$ for a good shift of the levels. If the population moves half as much, the danger falls to a quarter. For a question about next year, small shifts are the case of interest, and not a population that consists of one hospital.
+
+\paragraph{Certificates} For data at hand there is a better tool than counting groups. On a blend the AUROC difference is $w^\top Uw/w^\top Pw$ for two matrices that are computed once from the data, with $P_{gh}=p_g(1-p_h)$ for the outcome rates. So the question ``can B win on some blend?'' is the question whether $w^\top(U-tP)w\le0$ on the simplex, a copositivity problem. It is hard: deciding whether B wins on no blend is coNP-hard even when both scores are perfectly calibrated in every group, by a reduction from the largest clique \cite{full}. But good certificates exist. If $N$ is a symmetric matrix with nonnegative entries, $s$ a number and $e$ the largest eigenvalue of the symmetric part of $U-tP+N-s\mathbf 1\mathbf 1^\top$, then
+\[
+\Delta(w)\le t+\frac{\max\big(s+\max(e,0),0\big)}{\min_{gh}P_{gh}}\qquad\text{on every blend.}
+\]
+A program finds the best blend it can and a matrix $N$ that proves that no blend is better by more than a stated amount. It solves problems with $400$ groups to within $10^{-3}$. A second program, much shorter and written separately, checks the certificate in exact rational arithmetic, and the soundness of the check is proved in Lean. The same works for weights in ranges.
+
+\paragraph{Samples} Finally, auditing all blends needs no more data than auditing the groups. If $n$ labelled people are drawn from each of $K$ groups, then with probability at least $1-\delta$ the plug-in AUROC difference is within $\frac3{p_w(1-p_w)}\sqrt{\log(4K^2/\delta)/n}$ of the true one on all blends at once, because the numerator is an average of the $K^2$ pair statistics $U_{gh}$. Already a single bad group among $K$ needs $n$ of order $\log K$, so this is the right order \cite{full}.
+
+\section{Evidence}
+
+The theory is about the worst case. Do reversals happen in data, and do certificates bound them? In every study the predictions were written down, and plan and code were locked by checksums before the analysis was run, once, on the test data. Where there are several years, the models were fitted on the early ones. From 2019 on an outside service time-stamped the locks. Nothing was entered in a public registry. Table~\ref{tab:fields} lists all studies that compare models on blends, with the failures.
+
+The locks are not all equally strong, and the last column says what had happened to the data before. The studies on loans, roads and New York follow one protocol, and no later year was downloaded before the lock. The files for the first tests on income were already on disk, but only column names, and for 2019 the size, had been looked at. Two studies on income use a file a second time, for another question. In the stroke trial there are no later years. There six of the seven models are scored on patients they were not fitted on. The studies on income also contain significant reversals between two scores that are both calibrated in every group on the test data, as in the theory: three pairs of ways to cut one score into categories, on two age groups together (2019, $p\le0.0015$).
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{17mm}L>{\raggedright\arraybackslash}p{26mm}@{}}
+\toprule
+Field and groups & Test data & Locked predictions & Data at the lock\\
+\midrule
+Income, US \cite{ding}: states & 2018 & 1 of 3 held; blends beat each of their states, no order reversed & not downloaded; checksum only\\\addlinespace
+Income: states & 2019 & 4 of 6 held; two of five proposed reversals significant ($p=0.002$, $0.039$) & on disk, unread\\\addlinespace
+Income: age, occupation, employer and others & 2019 & 2 of 3 held; eight of twelve proposed reversals significant & used once, by state\\\addlinespace
+Income: states & 2022, 2023 & 2 of 2 held; three reversals on unions of whole states & on disk, unread\\\addlinespace
+Income: five groupings of the same people & 2024 & 6 of 6 held; pairs fail more often where groups differ more & used for other questions\\\addlinespace
+Stroke trial \cite{ist}: hospitals, countries & 1990s & 5 of 5 held; pairs lose more than $10^{-3}$ in 2 of 336 comparisons & not downloaded\\\addlinespace
+Health survey \cite{brfss}: states & 2024 & 3 of 4 held; pairs lose more than $2\times10^{-4}$ in 5 of 224 comparisons & not downloaded\\\addlinespace
+Loans, US \cite{sba}: states, lenders & 2010 to 2014 & 14 of 27 held; models from before the recession hardly work in it (AUROC $0.52$ to $0.59$) & not downloaded\\\addlinespace
+Road casualties, Great Britain \cite{dft} and US \cite{nhtsa}: police forces, states & 2023, 2024 & 25 of 25 held & not downloaded\\\addlinespace
+Death in hospital, New York State \cite{sparcs}: hospitals, areas, diagnostic categories & 2023, 2024 & 37 of 42 held; the claim of reversals between hospitals in new years dropped by the locked rule & not downloaded\\
+\bottomrule
+\end{tabularx}
+\caption{All locked studies that compare models on blends: $99$ of $123$ predictions held. Details, rehearsals and all numbers are in \cite{full} and in the locked plans.}\label{tab:fields}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrcccc}
+\toprule
+Groups, calibration & Groups & \multicolumn{2}{c}{Ahead in every group,} & Pair loses & Order certified\\
+ & & \multicolumn{2}{c}{behind on a blend} & more than & within factor $1.5$\\
+ & & rehearsal & locked run & $2\times10^{-4}$ & (of $28$)\\
+\midrule
+hospitals, for the state & $94$ & $4$ & $0$ & $2$ of $56$ & $24$\\
+hospitals, in each hospital & $94$ & $17$ & $2$ & $12$ of $56$ & $24$\\
+service areas, for the state & $8$ & $0$ & $0$ & $0$ of $56$ & $26$\\
+service areas, in each area & $8$ & $0$ & $1$ & $6$ of $56$ & $27$\\
+diagnostic categories, for the state & $18$ & $3$ & $3$ & $1$ of $56$ & $25$\\
+diagnostic categories, in each & $18$ & $6$ & $8$ & $14$ of $56$ & $25$\\
+\bottomrule
+\end{tabular}
+\caption{Death in hospital, New York State. Rehearsal: fitted on 2019, compared on 2021 and 2022. Locked run: fitted on 2019, 2021 and 2022, compared on 2023 and 2024. ``Pair loses'' compares the best blend of two groups with a certified bound over all blends. The number of groups is that of the locked run; in the rehearsal there were $102$ hospitals.}\label{tab:ny}
+\end{table}
+
+The newest study shows both sides. For death in hospital in New York State, with open records of every discharge, eight models were fitted on 2019, 2021 and 2022 and compared on $1.6$ million discharges of 2023 and 2024 in $94$ hospitals with at least $200$ deaths each. In the rehearsal, on 2021 and 2022, $17$ pairs of models calibrated in each hospital were ahead in every hospital and behind on a blend. Two years later only $2$ were, among them boosting against logistic-3 as predicted, but at least $5$ had been predicted, and by the locked rule the claim that such reversals occur in new years was dropped. The question that matters in practice held: the best model, boosting, stays ahead of all others if every hospital, area or diagnostic category keeps its weight up to a factor $1.5$, and the certificate proves it in all six parts with a margin of at least $0.0006$. 
+
+Across the fields the picture is similar. A model that is ahead in every single group can be behind on a blend, by between less than $0.001$ and $0.028$ in AUROC. What the best pair of groups loses against the best blend of all is smaller, at most $0.0066$ in every study that measured it. If every weight may move by a factor $1.5$, the order of two models is certified for $71$ of $112$ pairs on the loans, $109$ of $112$ on the roads and $151$ of $168$ in New York.
+
+\section{A guide for audits}
+
+The results suggest a simple procedure for anyone who compares two risk models across groups.
+\begin{enumerate}
+\item For metrics that are averages or ratios of averages, check all single groups and all pairs. This settles all blends.
+\item For the AUROC and other rank metrics, first calibrate both scores inside each group, for instance with isotonic regression on held-out data, and report the expected calibration error, not a smooth one. An increasing recalibration keeps the order of the people inside a group, apart from new ties, so it costs little discrimination there.
+\item Check all pairs of groups. If B wins on no pair, calibrated scores can still hide a win of up to $\frac1{12}$ as far as the theory says, so this alone proves little. With $k$ groups the bound is $\frac1{3k^2}$.
+\item Better, decide how far the population can move, for instance every weight within a factor $1.5$, and compute a certificate for the allowed blends. On loans, roads and hospitals such certificates proved the order of most pairs of models, $24$ to $27$ of $28$ in every part of the hospital study.
+\item Report what is not covered. All of this is about the people of the groups that were seen and about blends of them. Nothing is said about a group that is missing.
+\end{enumerate}
+
+\section{Related work}
+
+The closest work is \cite{mov}, which constructs AUROC reversals that every check of $m$ groups misses, proves hardness for general scores, and gives a grid certificate of order $1/m$. Its calibration aligns the ranks of a score across groups. We study probability calibration, which is what changes the power of $k$, and which those results do not cover. Approximating a law by $N$ points in an energy distance is studied in \cite{fh,mak}. Our upper bound contains the case in which every group is a point, but the audit asks for more: the approximants must be blends of the given groups and the objective is indefinite. Dimension-free Carath\'eodory theorems \cite{mir} give $1/k$ for squared Hilbert distance, the rate without calibration. Worst-case subpopulations for losses \cite{li} are single groups by Theorem~\ref{thm:pairs}. Multicalibration \cite{hkrr} gives algorithms that calibrate within groups, and the law gives a new reason to use them. Smooth calibration \cite{kf} and the distance to calibration \cite{bghn} were proposed because the expected calibration error jumps. Theorem~\ref{thm:cont} shows that for audits of rank metrics the jump is necessary.
+
+\section{What is machine-checked}
+
+For scores with finitely many values the following are verified in Lean 4 with Mathlib, with no axioms beyond the standard ones: the calibration identity, the quantisation identity, the bound of Theorem~\ref{thm:law}(b), the bound $\frac1{3k^2}$ for a win that no blend of $k$ groups shows, the bound below $\frac13$, the constant $\frac16$ from below, the law for every smoothness $\gamma\in[0,1)$ in both directions, the bound $D+\frac1{6k^2}$ for ordered groups and $D\ge0$, the same bound for groups that follow two unrelated orders at low and at high scores, the law with calibration error, the reversals of Theorems~\ref{thm:rev} and~\ref{thm:cont}, the law for small shifts, the corresponding laws for average precision and discounted gain, and the soundness of the certificate checker. The library has $317$ named statements. The full account lists them and says which parts of its results are proved on paper only.
+
+\section{Open problems}
+
+\begin{problem}
+Is the best constant in Theorem~\ref{thm:law}(b) equal to $\frac16$ for large $k$, as it is for ordered groups?
+\end{problem}
+\begin{problem}
+Does a continuous calibration measure buy a decay in $k$ for metrics with a continuous kernel, such as the concordances with $\gamma>0$, and at what rate?
+\end{problem}
+\begin{problem}
+For risk scores updated at $J$ visits, with event rates in a fixed range, the hidden win is of order $\min\big(J/k^2,\frac1k\big)$. If blends must consist of $k$ equal parts, the upper bound has the extra factor $\log(2+k/J)$ in its first term \cite{full}. For one visit this logarithm is needed. Is it needed for $J$ visits?
+\end{problem}
+
+\appendix
+\section{Proofs of the tools}\label{app:proofs}
+
+\paragraph{Change of the prior} Let $c>0$. In every group multiply the mass of the people with the outcome by $c$ and divide by the new total, and replace every score $s$ by $m(s)=\frac{cs}{1-s+cs}$. At score $s$ a share $s$ had the outcome, and after the change the share is $m(s)$, so both scores stay calibrated in every group. If group $g$ had outcome rate $p_g$, its new total is $z_g=1-p_g+cp_g$. Take $w'_g$ proportional to $w_gz_g$. The new blend has the people with the outcome of the old one times $c$ and the same people without it, up to one common factor. The AUROC does not change when one class is rescaled, nor under the increasing map $m$. The outcome rate of $w'$ is $cp_w/(1-p_w+cp_w)$, which is $\frac12$ for $c=\frac{1-p_w}{p_w}$. If the scores are calibrated only up to $\eps$ and $p_w\le\frac12$, the same map turns $\eps$ into at most $\eps/(2p_w)$ on the blend, which is why $\eps/\rho$ appears in the law.
+
+\paragraph{All outcome rates} Assume $p_w=\frac12$, put $\delta=p_v-\frac12$ and $L=\Delta(w)-\Delta(v)$. Since $\int(F_v-F_w)=-\delta$, $\nrm{b_v-b_w}^2=\nrm{F_v-F_w}^2-\delta^2$, and $2p_v(1-p_v)=\frac12-2\delta^2$. Theorem~\ref{thm:quant} gives
+\[
+\tfrac12L\le\nrm{F_v-F_w}^2-\big(1+2\Delta(v)\big)\delta^2\le\nrm{F_v-F_w}^2 ,
+\]
+because $\Delta(v)\ge-\frac12$: by \eqref{eq:id} a calibrated score has AUROC at least $\frac12$, and no AUROC exceeds $1$. This is the form used for ordered groups.
+
+\paragraph{A calibration error} Fix the masses below and up to the $j/m$ quantiles of A and of B, $1\le j<m$, the outcome rate and the total weight: $4m-2$ equations. On every blend $v$ that satisfies them the masses below and up to any value stay within $\frac1{2m}$ of step functions that depend on $w$ only, so $J$ in \eqref{eq:errid} stays within $\frac1m$ of a fixed function $C$. Replace $J$ by $C$. The sum becomes linear in the blend and moves by at most $\eps/m$ for each score and each of $v,w$. If $c$ is the step function of $F^B$, then $\int F^B(1-F^B)+(F^B-c)^2-\int F^A(1-F^A)$ is convex in the blend and the added square lies in $[0,\frac1{4m^2}]$. A corner $v$ of the polytope of the equations has at most $4m-2$ groups and does not lower the convex function, so $2p_w(1-p_w)\Delta$ falls by at most $\frac1{4m^2}+\frac{2(\eps_A+\eps_B)}m$. For Proposition~\ref{prop:err} take $0\le u_1<v_1<\dots<v_{2k}<\frac\eps2$ and $\alpha=\min(1,\frac\eps{2p})$. Score A gives the people without the outcome of group $i$ the value $u_i$, and those with it the value $v_i$ with chance $\alpha$ and $1$ otherwise. Its error is at most $p\alpha+\frac\eps2\le\eps$. Score B gives the people without the outcome the value $0$, and those with it the value $0$ with chance $\eta=\alpha(1-\frac1k)$ and $1$ otherwise, so its error is $p\eta\le\frac\eps2$ and $\AUC_B=1-\frac\eta2$. Subtract.
+
+\paragraph{Certificates} For a blend, $w^\top(U-tP)w\le w^\top(U-tP+N)w\le s+e\nrm w^2\le s+\max(e,0)$, since $N\ge0$ entrywise, $\mathbf 1^\top w=1$ and $\nrm w\le1$. Divide by $w^\top Pw\ge\min_{gh}P_{gh}$. Any $N$ gives a valid bound, so a solver can be stopped at any time. With at most four groups the best $N$ and $s$ are exact, by Diananda's theorem on copositive matrices of order at most four.
+
+\paragraph{Hardness} Start in every group from the staircase with the value $\frac{2j+1}{8K}$ on $[\frac j{4K},\frac{j+1}{4K})$. For a matrix $M$ with entries in $[-1,1]$ add in group $g$ the pattern $(+,-,-,+)$ to the $i$-th block of four cells, scaled by $\theta(M_{gi}+\mathbf 1\{g=i\})$ for A and by $\theta(M_{gi}-\mathbf 1\{g=i\})$ for B, with $\theta=\frac1{16K}$. The functions stay monotone, the mean score stays $\frac12$, and with outcome rate equal to the score both scores are calibrated. The patterns are orthogonal to each other, to constants and to the staircase, so by \eqref{eq:id} $\frac12\Delta(w)=\frac{4\theta^2}Kw^\top Mw$. For a graph take $M$ equal to the adjacency matrix minus $\frac{2k-3}{2k-1}$. By the theorem of Motzkin and Straus the largest value of $\sum w_iw_j$ over all ordered pairs $(i,j)$ of joined vertices is $1-\frac1r$ for the largest clique size $r$, so B wins somewhere if and only if the graph has a clique of $k$ vertices.
+
+\paragraph{Samples} For people $u,v$ let $f(u,v)$ be the credit of B minus that of A if $u$ has the outcome and $v$ not, and $0$ otherwise, and let $U_{gh}$ be its mean over $u$ from $g$ and $v$ from $h$. Then $p_w(1-p_w)\Delta(w)=\sum_{g,h}w_gw_hU_{gh}$. In the sample, changing one person moves the plug-in $V_{gh}$ by at most $\frac2n$, so by McDiarmid's inequality every $V_{gh}$ and every sample rate is within $O(\sqrt{\log(4K^2/\delta)/n})$ of its mean, together with probability $1-\delta$. These bounds pass to every blend because the weights $w_gw_h$ sum to one, and the quotient costs a factor $1/(p_w(1-p_w))$. For the lower bound let one unknown group among $K$ have a calibrated score with a slightly larger spread: the $\chi^2$ divergence of the mixture is too small unless $n$ is of order $\log K/\eta^2$.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{full} Bayrakci. Calibration Buys a Derivative: How Many Groups Must an Audit Blend? Full account with proofs, formal library and locked studies, 2026.
+\bibitem{mov} Movahhedrad, Hasani Balyani, Mousavi Davoudi. When Does an AUROC Comparison Survive a Change in Population Mix? arXiv:2611.19762, 2026.
+\bibitem{fh} Fornasier, H\"utter. Consistency of Probability Measure Quantization by Means of Power Repulsion-Attraction Potentials. arXiv:1310.1120.
+\bibitem{mak} Mak, Joseph. Support Points. Annals of Statistics 46(6A), 2018.
+\bibitem{mir} Mirrokni, Paes Leme, Vladu, Wong. Tight Bounds for Approximate Carath\'eodory and Beyond. arXiv:1512.08602.
+\bibitem{li} Li, Mittal, Namkoong, Xia. Evaluating Model Performance Under Worst-case Subpopulations. arXiv:2407.01316.
+\bibitem{kf} Kakade, Foster. Deterministic Calibration and Nash Equilibrium. Journal of Computer and System Sciences 74(1), 2008.
+\bibitem{bghn} B{\l}asiok, Gopalan, Hu, Nakkiran. A Unifying Theory of Distance from Calibration. STOC, 2023.
+\bibitem{hkrr} H\'ebert-Johnson, Kim, Reingold, Rothblum. Multicalibration: Calibration for the (Computationally-Identifiable) Masses. ICML, 2018.
+\bibitem{ding} Ding, Hardt, Miller, Schmidt. Retiring Adult: New Datasets for Fair Machine Learning. arXiv:2108.04884, 2021. Data: US Census Bureau, American Community Survey.
+\bibitem{ist} Sandercock, Niewada, Cz\l onkowska. The International Stroke Trial Database. Trials 12:101, 2011.
+\bibitem{brfss} Centers for Disease Control and Prevention. Behavioral Risk Factor Surveillance System, survey data of 2023 and 2024.
+\bibitem{sba} US Small Business Administration. 7(a) and 504 FOIA data, state of 30 September 2026.
+\bibitem{dft} Department for Transport. Road Safety Data, reported casualties of 2021 to 2024.
+\bibitem{nhtsa} National Highway Traffic Safety Administration. Fatality Analysis Reporting System, 2018, 2019 and 2021 to 2024.
+\bibitem{sparcs} New York State Department of Health. Statewide Planning and Research Cooperative System, hospital inpatient discharges, de-identified, 2019 to 2024.
+\end{thebibliography}
+\end{document}

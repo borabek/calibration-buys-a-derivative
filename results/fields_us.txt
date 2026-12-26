@@ -1,0 +1,8 @@
+us: fitted on 355270, compared on 178288, rate 0.450, 21 s
+us state global: 45 groups, 176521 records, rates 0.413 to 0.531; AUROC 0.7360 to 0.9119; calibration error 0.0297
+  all blends: more than 0.0002 above the best pair 0 of 56, largest 0.000019; ahead in every group and behind on a blend 0 []
+  weights within a factor 1.5: order today changes in 1 of 28 ['tree-10 > logistic'], certified not to change in 27; largest movement 0.00646, largest gap of the bound 0.000135, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+us state local: 45 groups, 176521 records, rates 0.413 to 0.531; AUROC 0.7401 to 0.9120; calibration error 0.0256
+  all blends: more than 0.0002 above the best pair 0 of 56, largest 0.000025; ahead in every group and behind on a blend 0 []
+  weights within a factor 1.5: order today changes in 1 of 28 ['tree-10 > logistic'], certified not to change in 27; largest movement 0.00612, largest gap of the bound 0.000121, free groups at most 2; best today boosting (can lose 0.00000), safest boosting (0.00000)
+32 s

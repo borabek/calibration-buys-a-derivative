@@ -1,0 +1,5 @@
+ok     points: mean over the shift 12k^2 times the mean differs from 1 by at most 6.2e-08
+ok     groups in order: mean over the shift 12k^2 times the mean is at most 0.6839; at most k groups used
+ok     any laws: distance of the best blend 12k^2 times it is at most 0.7953 in 1100 families; proved: 2, conjectured: 1
+ok     ten groups 108 times the distance is 1.6412, and 0.0973 up to a constant
+ok     calibrated problems gain over k groups at most 0.065 of 1/(3k^2); B wins somewhere in 697 of 700

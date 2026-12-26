@@ -1,0 +1,54 @@
+ 1 HOLDS  uk force global: a win more than 0.0002 above the best pair in at most 5 of 56: 0
+ 2 HOLDS  uk force global: no win more than 0.002 above the best pair: 0.000068
+ 3 HOLDS  uk force global: factor 1.5 changes the order of 0 to 1 of 28 pairs of models: 0
+ 4 HOLDS  uk force global: factor 1.5 is certified harmless for at least 26 of 28: 28
+ 5 HOLDS  uk force global: the best model today is boosting: boosting
+ 6 HOLDS  uk force global: the best model today loses at most 0.001 within the factor 1.5: 0.000000
+ 7 HOLDS  uk force local: a win more than 0.0002 above the best pair in at most 14 of 56: 9
+ 8 HOLDS  uk force local: no win more than 0.005 above the best pair: 0.001278
+ 9 HOLDS  uk force local: factor 1.5 changes the order of 0 to 1 of 28 pairs of models: 1
+10 HOLDS  uk force local: factor 1.5 is certified harmless for at least 25 of 28: 27
+11 HOLDS  uk force local: the best model today is boosting: boosting
+12 HOLDS  uk force local: the best model today loses at most 0.001 within the factor 1.5: 0.000000
+13 HOLDS  loans state global: a win more than 0.0002 above the best pair in at most 3 of 56: 0
+14 HOLDS  loans state global: no win more than 0.001 above the best pair: 0.000072
+15 FAILS  loans state global: factor 1.5 changes the order of 0 to 5 of 28 pairs of models: 8
+16 FAILS  loans state global: factor 1.5 is certified harmless for at least 21 of 28: 20
+17 FAILS  loans state global: the best model today is boosting: forest
+18 FAILS  loans state global: the best model today loses at most 0.002 within the factor 1.5: 0.002796
+19 HOLDS  loans state local: a win more than 0.0002 above the best pair in at most 8 of 56: 5
+20 FAILS  loans state local: no win more than 0.002 above the best pair: 0.002114
+21 HOLDS  loans state local: factor 1.5 changes the order of 1 to 8 of 28 pairs of models: 8
+22 HOLDS  loans state local: factor 1.5 is certified harmless for at least 18 of 28: 20
+23 FAILS  loans state local: the best model today is boosting: logistic-3
+24 FAILS  loans state local: the best model today loses at most 0.002 within the factor 1.5: 0.008741
+25 HOLDS  loans lender global: a win more than 0.0002 above the best pair in at most 3 of 56: 1
+26 HOLDS  loans lender global: no win more than 0.001 above the best pair: 0.000370
+27 HOLDS  loans lender global: factor 1.5 changes the order of 3 to 14 of 28 pairs of models: 11
+28 HOLDS  loans lender global: factor 1.5 is certified harmless for at least 13 of 28: 17
+29 FAILS  loans lender global: the best model today is boosting: logistic-3
+30 FAILS  loans lender global: the best model today loses at most 0.003 within the factor 1.5: 0.011116
+31 HOLDS  loans lender local: a win more than 0.0002 above the best pair in at most 14 of 56: 3
+32 HOLDS  loans lender local: no win more than 0.03 above the best pair: 0.003296
+33 HOLDS  loans lender local: factor 1.5 changes the order of 4 to 16 of 28 pairs of models: 12
+34 HOLDS  loans lender local: factor 1.5 is certified harmless for at least 10 of 28: 14
+35 FAILS  loans lender local: the best model today is boosting: forest
+36 FAILS  loans lender local: the best model today loses at most 0.003 within the factor 1.5: 0.007620
+37 HOLDS  us state global: a win more than 0.0002 above the best pair in at most 2 of 56: 0
+38 HOLDS  us state global: no win more than 0.0002 above the best pair: 0.000019
+39 HOLDS  us state global: factor 1.5 changes the order of 0 to 1 of 28 pairs of models: 1
+40 HOLDS  us state global: factor 1.5 is certified harmless for at least 26 of 28: 27
+41 HOLDS  us state global: the best model today is boosting: boosting
+42 HOLDS  us state global: the best model today loses at most 0.001 within the factor 1.5: 0.000000
+43 HOLDS  us state local: a win more than 0.0002 above the best pair in at most 2 of 56: 0
+44 HOLDS  us state local: no win more than 0.0003 above the best pair: 0.000025
+45 HOLDS  us state local: factor 1.5 changes the order of 0 to 1 of 28 pairs of models: 1
+46 HOLDS  us state local: factor 1.5 is certified harmless for at least 26 of 28: 27
+47 HOLDS  us state local: the best model today is boosting: boosting
+48 HOLDS  us state local: the best model today loses at most 0.001 within the factor 1.5: 0.000000
+49 HOLDS  loans, states, local calibration: some model is ahead in every group and behind on a blend: 1
+50 FAILS  loans, lenders, local calibration: some model is ahead in every group and behind on a blend: 0
+51 FAILS  loans, lenders, local calibration: boosting is ahead of logistic-3 in every lender and behind on a blend: []
+52 HOLDS  roads, all four parts: at most 5 such pairs together: 3
+39 of 52 predictions hold
+claim of reversals on new years: stays

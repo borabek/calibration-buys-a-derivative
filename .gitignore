@@ -1,0 +1,7 @@
+data/
+toolchain/
+rebuild_log/
+lean/.lake/
+__pycache__/
+*_sample.txt
+.DS_Store

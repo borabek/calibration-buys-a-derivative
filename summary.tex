@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=18mm,bottom=14mm,left=20mm,right=20mm]{geometry}
+\usepackage{amsmath,amssymb,libertinus,microtype,enumitem,xcolor,titlesec,pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink,pdftitle={Calibration Buys a Derivative: summary},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\titleformat{\section}{\normalsize\bfseries\color{ink}}{}{0pt}{}\titlespacing*{\section}{0pt}{7pt}{2pt}
+\setlist{itemsep=1.5pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}
+{\color{ink}\LARGE\bfseries Calibration Buys a Derivative}\\[1mm]
+{\large How many groups must an audit blend?}\hfill Bora Ilban Bayrakci, December 2026
+
+\section{The question}
+Two models predict who will fall ill. Model A is at least as good as model B in every hospital, and in every mixture of at most $k$ hospitals. Can B still win on some larger mixture? For the mean error the answer is no already for $k=1$, and for F1 for $k=2$. For the AUROC, the usual measure of a risk score, no finite $k$ is enough. How large a win can stay hidden?
+
+\section{The answer}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+A hidden win is of order $1/k$ in general. It is of order $1/k^2$ if both scores are \emph{calibrated} in every group, which means that among the people with score $s$ a share $s$ falls ill. Then it is at most
+\[\frac1{3k^2}\qquad\text{for every }k\ge1 ,\]
+for any number of groups and any outcome rates. After all mixtures of ten groups, at most $\frac1{300}$ is left.
+
+\smallskip
+\textbf{Why.} For a calibrated score with distribution function $F$ and outcome rate $p$,
+\[ p(1-p)\,(2\,\mathrm{AUROC}-1)=\int_0^1F(1-F)\,\mathrm ds .\]
+The jump kernel $\operatorname{sgn}(s-s')$ of the AUROC becomes $|s-s'|$, which is one derivative smoother. Hiding a win becomes a quantisation problem: how well can mixtures of $k$ groups imitate one distribution function?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{0pt}\raggedleft
+\begin{tikzpicture}
+\begin{axis}[width=0.97\linewidth,height=68mm,xmode=log,ymode=log,xmin=2,xmax=100,ymin=2e-5,ymax=0.3,xtick={2,5,10,20,50,100},xticklabels={2,5,10,20,50,100},xlabel={$k$, groups per mixture checked},ylabel={hidden win in AUROC},tick label style={font=\footnotesize},label style={font=\footnotesize},axis line style={ink},grid=major,grid style={gray!18}]
+\addplot[acc,very thick,domain=2:100] {1/(4*x)};
+\addplot[ink,very thick,domain=2:100] {1/(3*x^2)};
+\node[font=\footnotesize,anchor=south west,align=left] at (axis cs:9,0.03) {not calibrated:\\$\frac1{4k}$ can stay hidden};
+\node[font=\footnotesize,anchor=north west,align=left] at (axis cs:2.3,0.003) {calibrated:\\at most $\frac1{3k^2}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\section{What else is proved}
+\begin{itemize}
+\item \textbf{The order is real.} For every $k$ there are calibrated scores on $2k$ groups on which B leads by exactly $(1/k-\sum_iw_i^2)/(256k)$ on every mixture $w$. So B wins exactly if the effective number of groups exceeds $k$.
+\item \textbf{Errors have a price.} If the expected calibration error is $\varepsilon$ and the outcome rates lie in $[\rho,1-\rho]$, the order becomes $k^{-2}+\min(1,\varepsilon/\rho)\,k^{-1}$. The distance to calibration and the smooth calibration error, which change continuously with the score, buy nothing at any positive value.
+\item \textbf{One law for many measures.} With the kernel $|s-s'|^\gamma\operatorname{sgn}(s-s')$, $0\le\gamma<1$, calibration moves the order from $k^{-(1+\gamma)}$ to $k^{-(2+\gamma)}$. Mixtures of $k$ equal parts lose one logarithm.
+\item \textbf{Certificates.} Deciding whether B wins on some mixture is hard in general, but a program finds bounds for given data, and a second one checks them in exact arithmetic.
+\end{itemize}
+
+\section{How it is checked}
+\begin{itemize}
+\item \textbf{Formal proofs.} $317$ named statements are verified in Lean~4 with Mathlib, among them the bound $1/(3k^2)$, the reversals and the laws for errors and other kernels. Some further theorems, for example on forecasts of several outcomes, are proved on paper only.
+\item \textbf{Data.} Ten studies compare models on public data on income, stroke, health, loans, road casualties and hospital deaths. Predictions and code were locked by checksums before each test. $99$ of $123$ predictions held, and the failures are reported. A model that is ahead in every group can fall behind on a mixture, by up to $0.028$ in AUROC.
+\end{itemize}
+
+\section{What is open}
+The best constant for large $k$ lies between $\frac16$ and a number slightly below $\frac13$, and is conjectured to be $\frac16$. If the groups can be ordered by risk, it is $\frac16$. Nothing is peer reviewed yet.
+\end{document}

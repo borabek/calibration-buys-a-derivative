@@ -1,0 +1,15 @@
+2022 residents: {11: 671803, 46: 909824, 5: 3045637, 28: 2940057, 34: 9261699} United States 333287562
+2023 residents: {11: 678972, 46: 919318, 5: 3067732, 28: 2939690, 34: 9290841} United States 334914896
+difference from the test: win 0.0e+00, smallest lead -1.1e-16 (scores rounded to single precision, as in the test)
+logit:3+mar|global vs logit:edu-hours|local (11, 46) win 0.0222 and smallest lead 0.0128 agree; bootstrap (800) 95% of win [0.0151, 0.0301], B ahead on the union in 1.000, A ahead in each of these states in 1.000
+   state 11: rate 0.623, mean of A 0.424, mean of B 0.590, lead of A 0.0128
+   state 46: rate 0.308, mean of A 0.368, mean of B 0.252, lead of A 0.0376
+difference from the test: win -1.1e-16, smallest lead 0.0e+00 (scores rounded to single precision, as in the test)
+logit:3+mar|global vs boost:age-edu|local (11, 46) win 0.0198 and smallest lead 0.0136 agree; bootstrap (800) 95% of win [0.0118, 0.0282], B ahead on the union in 1.000, A ahead in each of these states in 0.998
+   state 11: rate 0.623, mean of A 0.424, mean of B 0.601, lead of A 0.0136
+   state 46: rate 0.308, mean of A 0.368, mean of B 0.276, lead of A 0.0513
+difference from the test: win 1.1e-16, smallest lead 0.0e+00 (scores rounded to single precision, as in the test)
+boost:edu-hours|global vs logit:edu-hours|local (5, 28, 34) win 0.0046 and smallest lead 0.0091 agree; bootstrap (200) 95% of win [0.0032, 0.0061], B ahead on the union in 1.000, A ahead in each of these states in 1.000
+   state 5: rate 0.275, mean of A 0.337, mean of B 0.272, lead of A 0.0142
+   state 28: rate 0.258, mean of A 0.337, mean of B 0.258, lead of A 0.0115
+   state 34: rate 0.465, mean of A 0.382, mean of B 0.457, lead of A 0.0105
