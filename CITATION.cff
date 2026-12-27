@@ -5,6 +5,18 @@ type: software
 authors:
   - given-names: Bora Ilban
     family-names: Bayrakci
-version: 1.0.0
-date-released: 2026-12-26
+    affiliation: University of Essex
+    orcid: "https://orcid.org/0009-0006-1059-4019"
+version: 1.0.1
+date-released: 2026-12-27
 license: Apache-2.0
+repository-code: "https://github.com/borabek/calibration-buys-a-derivative"
+url: "https://borabek.github.io/calibration-buys-a-derivative/"
+keywords:
+  - calibration
+  - AUROC
+  - model audit
+  - population shift
+  - quantisation
+  - formal proof
+  - Lean 4
