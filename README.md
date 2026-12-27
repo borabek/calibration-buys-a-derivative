@@ -4,7 +4,19 @@
 
 **How many groups must an audit blend?** Bora Ilban Bayrakci, 2026. Not peer reviewed yet.
 
-Model A is at least as good as model B in every hospital, and in every mixture of at most *k* hospitals. Can B still win on a larger mixture? For the mean error it cannot, already with *k* = 1. For F1 it cannot with *k* = 2. For the AUROC no finite *k* is enough. This project determines how large a win can stay hidden.
+**In one sentence:** a risk model can be the better one in every hospital, and in every small mix of hospitals, and still be the worse one for all patients together. This project proves how large that hidden loss can be, and that it shrinks fast if the models give honest probabilities.
+
+*Honest* means calibrated: of 100 patients with a predicted risk of 30%, 30 fall ill. *Better* is measured by the AUROC, the chance that a patient who falls ill had a higher score than one who does not.
+
+Suppose model B is ahead in no mix of at most *k* hospitals. How far can it still be ahead for all patients together?
+
+| Mixes checked, up to | Calibrated models: at most | Other models: can be |
+|---|---|---|
+| 5 hospitals | 0.0133 | 0.05 |
+| 10 hospitals | 0.0033 | 0.025 |
+| 20 hospitals | 0.0008 | 0.0125 |
+
+Twice as many hospitals in a mix cut the danger to a quarter with calibration, and only to a half without. For the mean error one hospital at a time is enough, and for F1 pairs are.
 
 **Try it:** in the [demo](https://borabek.github.io/calibration-buys-a-derivative/) you mix ten hospitals and watch the lead change hands. It is one page without a server, in [`docs/`](docs).
 
@@ -17,6 +29,8 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 | **Formal proofs** | 340 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
 | **Data** | Ten studies on income, stroke, health, loans, roads and hospitals, with plans locked before each test. 99 of 123 predictions held. The failures are reported in the papers |
 | **Open** | The best constant for large *k*: between 1/6 and slightly below 1/3, conjectured to be 1/6 |
+
+**Is this new?** [`whats_new.md`](whats_new.md) puts each claim next to the closest earlier work, and says how to check the project in 1 minute, 10 minutes or 30.
 
 **Start with** the [one-page summary](summary.pdf), then the [main paper](main.pdf) (12 pages). The [full account](paper.pdf) has all proofs.
 
@@ -38,6 +52,7 @@ Model A is at least as good as model B in every hospital, and in every mixture o
 | [`checks/`](checks) | Numerical and exact tests. The first lines of a script say what it tests. Two long ones, `few_directions` and `variance_ratio`, only measure: they print numbers and cannot fail |
 | [`study/`](study) | Studies on real data, with the plans that were locked before the data was read (`prereg_*.md`) |
 | [`results/`](results) | Stored output |
+| [`whats_new.md`](whats_new.md) | What was known, what is new, and how to check it. The searches are in [`search_log.md`](search_log.md) |
 | [`ledger.md`](ledger.md) | Which file and script each number comes from. Tested by `checks/ledger.py` |
 
 ## Three statements in Lean

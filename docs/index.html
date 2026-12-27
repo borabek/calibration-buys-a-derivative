@@ -27,7 +27,8 @@ button,select{font:inherit;min-height:44px;padding:.45rem 1rem;border:1px solid 
 <body>
 <section class="band"><div class="in">
 <h1>A model that never loses in small mixes, and loses in the big one</h1>
-<p>Two risk models, A and B, are used in <span id="n1">10</span> hospitals. Both are perfectly calibrated in every hospital. Mix the hospitals below and see which model ranks the patients better, measured by AUROC. An auditor who mixes at most <b id="k1">5</b> hospitals never sees B ahead. Mix them all, and B is ahead.</p>
+<p>Which of two risk models is better? You test them in every hospital, and in every small mix of hospitals, and A never loses. For all patients together B can still be the better one.</p>
+<p>Try it with <span id="n1">10</span> hospitals. Both models give honest probabilities: of 100 patients with a predicted risk of 30%, 30 fall ill, in every hospital. Better means a higher AUROC, the chance that a patient who falls ill had a higher score than one who does not. An auditor who mixes at most <b id="k1">5</b> hospitals never sees B ahead. Mix them all, and B is ahead.</p>
 </div></section>
 <section class="band" id="top" aria-live="polite"><div class="in score">
 <div><p class="who" id="who"></p><p class="by" id="by"></p></div>
@@ -46,7 +47,7 @@ button,select{font:inherit;min-height:44px;padding:.45rem 1rem;border:1px solid 
 <div><h2>Lead of model B against the number of hospitals</h2><svg id="plot" role="img" aria-label="Lead of model B against the effective number of hospitals in the mix. The lead crosses zero at the auditor's limit."></svg></div>
 <div><h2>Why this happens</h2>
 <p>AUROC compares patients across hospitals, so it is not an average of the hospital values. Here the lead of B on a mix with shares w is exactly (1/k &minus; &Sigma;w&sup2;) / (256k). The number 1/&Sigma;w&sup2; is the effective number of hospitals, and B is ahead only if it is above k.</p>
-<p>The lead is small, and it has to be. For calibrated models a win that no mix of at most k groups shows is at most 1/(3k&sup2;), which is <b id="cap"></b> here. Without calibration it can be of order 1/k. This bound and the example are verified in Lean 4.</p></div>
+<p>The lead is small, and it has to be. For models with honest probabilities (calibrated models) a win that no mix of at most k groups shows is at most 1/(3k&sup2;), which is <b id="cap"></b> here. Without calibration it can be of order 1/k. This bound and the example are verified in Lean 4.</p></div>
 </div></section>
 <section class="band"><div class="in">
 <h2>With your own data</h2>
