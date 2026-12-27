@@ -7,7 +7,7 @@ authors:
     family-names: Bayrakci
     affiliation: University of Essex
     orcid: "https://orcid.org/0009-0006-1059-4019"
-version: 1.0.1
+version: 1.1.0
 date-released: 2026-12-27
 license: Apache-2.0
 doi: 10.5281/zenodo.25672952

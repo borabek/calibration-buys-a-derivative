@@ -134,7 +134,7 @@ The large files of the stored certificates (1 GB) are not part of the repository
 
 ## Citing
 
-B. I. Bayrakci, *Calibration Buys a Derivative: How Many Groups Must an Audit Blend?*, 2026, [doi:10.5281/zenodo.25672952](https://doi.org/10.5281/zenodo.25672952). This number always leads to the latest version. Version 1.0.1 alone is [10.5281/zenodo.25672953](https://doi.org/10.5281/zenodo.25672953). GitHub's "Cite this repository" button gives the entry from [`CITATION.cff`](CITATION.cff).
+B. I. Bayrakci, *Calibration Buys a Derivative: How Many Groups Must an Audit Blend?*, 2026, [doi:10.5281/zenodo.25672952](https://doi.org/10.5281/zenodo.25672952). This number always leads to the latest version. The page behind it lists the number of each single version. GitHub's "Cite this repository" button gives the entry from [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
