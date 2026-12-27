@@ -220,11 +220,11 @@ c_1(1+\abs\xi)^{-2\sigma}\le\kappa(\xi)\le c_2\abs\xi^{-2\sigma},\qquad\int\min(
 \end{equation}
 Put $K(z)=\int(1-\cos\langle\xi,z\rangle)\,\kappa(\xi)\dd\xi$ and $I_K(\beta)=\iint K(x-y)\beta(\mathrm dx)\beta(\mathrm dy)$. For calibrated forecasts the hidden win of $k$ groups is of order $k^{-2\sigma/d}$. This law is formal in both directions \cite{theory}, and we call it the kernel law.
 
-Let $q>1$ and $2\sigma=d+q$, and let $K$ satisfy \eqref{eq:kappa}. Suppose that $T_K$ is formed like $T_q$ with a gradient field $\Phi=\nabla G$ that belongs to $K$, that is $\langle z,\Phi(z)\rangle=K(z)$, $G(0)=0$. Every field $\Phi(z)=\varphi(\abs z)z$ is of this kind. Let $K$ be smooth away from $0$. Fix an integer $s>d+q$ and suppose that there are polynomial maps $P_\ell$ of degree at most $s$ with
+Let $q>1$ and $2\sigma=d+q$, and let $K$ satisfy \eqref{eq:kappa}. Suppose that $T_K$ is formed like $T_q$ with a gradient field $\Phi=\nabla G$ that belongs to $K$, that is $\langle z,\Phi(z)\rangle=K(z)$, $G(0)=0$. Every field $\Phi(z)=\varphi(\abs z)z$ is of this kind. Let $K$ be smooth away from $0$. Fix an integer $s\ge2d+q$ and suppose that there are polynomial maps $P_\ell$ of degree at most $s$ with
 \begin{equation}\label{eq:phi}
 \abs{\partial^{s+1}\Phi(z)}\le C\abs z^{q-2-s},\qquad\abs{\Phi(z)-P_\ell(z)}\le C\ell^{q-1}\ \text{ for }\abs z\le3\sqrt d\,\ell,\qquad 0<\ell\le1,\ 0<\abs z\le2\sqrt d .
 \end{equation}
-No power singularity is needed. The kernels $\abs z^q$ and $1-e^{-\abs z^q}$ for $1<q<2$ belong here, and one minus the Mat\'ern kernel of smoothness $\frac q2$ for every $q>1$. If $q$ is an even integer, the last one has a logarithm at $0$ and no power singularity. Let $\cS_K(k,\eps)$ be the sparsity gap for calibration error at most $\eps$.
+No power singularity is needed. The kernels $\abs z^q$ and $1-e^{-\abs z^q}$ for $1<q<2$ belong here, and one minus the Mat\'ern kernel of smoothness $\frac q2$ for every $q>1$. They satisfy \eqref{eq:phi} for every such $s$. If $q$ is an even integer, the last one has a logarithm at $0$ and no power singularity. Let $\cS_K(k,\eps)$ be the sparsity gap for calibration error at most $\eps$.
 
 \begin{theorem}[Kernel law with calibration error]\label{thm:kernelerror}
 Up to constants that depend on $K$, $d$, $q$ and the constants in \eqref{eq:kappa} and \eqref{eq:phi}, for all $k\ge2$ and $\eps\in[0,1]$,
@@ -264,12 +264,14 @@ The statements in Table~\ref{tab:formal} are verified in Lean 4 with the library
 Statement & Theorem in Lean & Scope\\
 \midrule
 Theorem~\ref{prop:oneatom} & \texttt{smooth\_families}, \texttt{I\_le\_J} & for every outcome rate $p_w$ and without the bound for $H$; $w$, $q_j$ and the mass at $0$ are Lipschitz on each of finitely many pieces, $x_j$ is monotone with a continuous derivative there, and two inner values of a group agree on a null set only\\
-(a), (b) & \texttt{J\_apart\_one}, \texttt{J\_runs\_one}, \texttt{J\_apart\_half}, \texttt{J\_runs\_half} & the bounds $1$ and $\frac12$ for $J$; that $\frac1{12}$ is attained is not part of them\\
+(a), (b) & \texttt{J\_apart\_one}, \texttt{J\_runs\_one}, \texttt{J\_apart\_half}, \texttt{J\_runs\_half} & the bounds $1$ and $\frac12$ for $J$\\
+(b) & \texttt{smooth\_attained} & a family with one inner value per group and all prevalences $\frac12$ for which the limit is $\frac1{12}$\\
 Theorem~\ref{thm:limit} (a) & \texttt{few\_limit}, \texttt{all\_limit} & complete\\
 (b) & \texttt{fewest\_limit} & complete\\
 (c), (d) & \texttt{limit\_one}, \texttt{limit\_equal}, \texttt{limit\_exact}, \texttt{limit\_small} & complete; the bound by equal parts holds for all $r>0$\\
 Theorem~\ref{thm:dim} & \texttt{dimension\_error\_upper}, \texttt{dimension\_error\_lower} & complete, for forecasts with finitely many values; the upper bound for all $q>1$. The lower bound gives true reversals\\
-Theorem~\ref{thm:kernelerror} & \texttt{field\_error\_upper}, \texttt{kernel\_error\_lower} & for odd fields $\Phi$ whose coordinates are close to polynomials on small cubes, with an error that decays with the distance, and, in the lower bound, kernels $\langle z,\Phi(z)\rangle$ with a density as in \eqref{eq:kappa}. That \eqref{eq:phi} implies the condition is formal for $\abs z^q$ and on paper for the other kernels\\
+Theorem~\ref{thm:kernelerror} & \texttt{printed\_error\_upper}, \texttt{printed\_error\_lower} & under \eqref{eq:phi} for a gradient field $\Phi$ and an even kernel $\langle z,\Phi(z)\rangle$, and, in the lower bound, with a density as in \eqref{eq:kappa}; for forecasts with finitely many values. The norms are maximum norms, which changes constants only\\
+its condition & \texttt{SmoothField.isField}, \texttt{exp\_field} & \eqref{eq:phi} implies the condition on small cubes that the proofs use. That condition is also shown directly for $1-e^{-\abs z^q}$ and every $q>1$. That the density of this kernel satisfies \eqref{eq:kappa} for $q<2$, and that the Mat\'ern kernels satisfy both conditions, is not part of the library\\
 \bottomrule
 \end{tabularx}
 \caption{Statements verified in Lean 4.}\label{tab:formal}

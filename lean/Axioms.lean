@@ -378,3 +378,9 @@ import BlendAudit
 #print axioms BlendAudit.limit_equal
 #print axioms BlendAudit.limit_exact
 #print axioms BlendAudit.limit_small
+#print axioms BlendAudit.steps_far
+#print axioms BlendAudit.smooth_attained
+#print axioms BlendAudit.SmoothField.isField
+#print axioms BlendAudit.printed_error_upper
+#print axioms BlendAudit.printed_error_lower
+#print axioms BlendAudit.exp_field

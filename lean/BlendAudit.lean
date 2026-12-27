@@ -171,3 +171,5 @@ import BlendAudit.Orders
 import BlendAudit.FieldLaw
 import BlendAudit.SmoothShape
 import BlendAudit.RandomLimit
+import BlendAudit.SmoothExact
+import BlendAudit.ExpKernel
