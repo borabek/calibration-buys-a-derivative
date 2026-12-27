@@ -10,6 +10,7 @@ authors:
 version: 1.0.1
 date-released: 2026-12-27
 license: Apache-2.0
+doi: 10.5281/zenodo.25672952
 repository-code: "https://github.com/borabek/calibration-buys-a-derivative"
 url: "https://borabek.github.io/calibration-buys-a-derivative/"
 keywords:

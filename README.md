@@ -1,6 +1,6 @@
 # Calibration Buys a Derivative
 
-[![checks](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml)
+[![checks](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml/badge.svg)](https://github.com/borabek/calibration-buys-a-derivative/actions/workflows/checks.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672952.svg)](https://doi.org/10.5281/zenodo.25672952)
 
 **How many groups must an audit blend?** Bora Ilban Bayrakci, 2026. Not peer reviewed yet.
 
@@ -131,6 +131,10 @@ Four studies use other public files. None of them needs an account or an agreeme
 Five checks need these files, or tables and scores made from them, and are skipped without them. All other checks run without any download. The registered runs in `study/` happen once and refuse to run again, so `rebuild.sh` does not touch them. Their stored results are in `results/`.
 
 The large files of the stored certificates (1 GB) are not part of the repository either. The scripts in `study/` make them again from the public data.
+
+## Citing
+
+B. I. Bayrakci, *Calibration Buys a Derivative: How Many Groups Must an Audit Blend?*, 2026, [doi:10.5281/zenodo.25672952](https://doi.org/10.5281/zenodo.25672952). This number always leads to the latest version. Version 1.0.1 alone is [10.5281/zenodo.25672953](https://doi.org/10.5281/zenodo.25672953). GitHub's "Cite this repository" button gives the entry from [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
