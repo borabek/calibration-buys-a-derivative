@@ -271,13 +271,18 @@ Theorem~\ref{thm:limit} (a) & \texttt{few\_limit}, \texttt{all\_limit} & complet
 (c), (d) & \texttt{limit\_one}, \texttt{limit\_equal}, \texttt{limit\_exact}, \texttt{limit\_small} & complete; the bound by equal parts holds for all $r>0$\\
 Theorem~\ref{thm:dim} & \texttt{dimension\_error\_upper}, \texttt{dimension\_error\_lower} & complete, for forecasts with finitely many values; the upper bound for all $q>1$. The lower bound gives true reversals\\
 Theorem~\ref{thm:kernelerror} & \texttt{printed\_error\_upper}, \texttt{printed\_error\_lower} & under \eqref{eq:phi} for a gradient field $\Phi$ and an even kernel $\langle z,\Phi(z)\rangle$, and, in the lower bound, with a density as in \eqref{eq:kappa}; for forecasts with finitely many values. The norms are maximum norms, which changes constants only\\
-its condition & \texttt{SmoothField.isField}, \texttt{exp\_field} & \eqref{eq:phi} implies the condition on small cubes that the proofs use. That condition is also shown directly for $1-e^{-\abs z^q}$ and every $q>1$. That the density of this kernel satisfies \eqref{eq:kappa} for $q<2$, and that the Mat\'ern kernels satisfy both conditions, is not part of the library\\
+its condition & \texttt{SmoothField.isField}, \texttt{exp\_field} & \eqref{eq:phi} implies the condition on small cubes that the proofs use. That condition is also shown directly for $1-e^{-\abs z^q}$ and every $q>1$. The density is in the next row\\
+both conditions & \texttt{exp\_conditions}, \texttt{matern\_conditions}, \texttt{both\_bounds} & \eqref{eq:kappa} and the condition on small cubes, for $1-e^{-\abs z^q}$ with $1<q<2$ and for one minus the Mat\'ern kernel with every $q>1$, written as a mean of bell curves whose variance has a gamma law. The two conditions give both bounds of Theorem~\ref{thm:kernelerror}\\
+Correlated vectors & \texttt{corr\_win}, \texttt{corr\_limits} & the remark in Section~\ref{sec:limit}, for every $c\in(-1,1)$, with $r'$ written out\\
+Lemmas~\ref{lem:adapt}, \ref{lem:far} & \texttt{adaptive\_cells}, \texttt{far\_cell} & for general laws; distances in the maximum norm\\
+Proposition~\ref{prop:adapt} & \texttt{matched\_energy}, \texttt{matched\_field} & for general laws on $[0,1)^d$; (b) for $1<q<2$ and every $x\in\R^d$\\
+General laws & \texttt{law\_few\_points} & the consequence of Proposition~\ref{prop:adapt}, for every probability law on the cube and all $q\in(0,2)$\\
 \bottomrule
 \end{tabularx}
 \caption{Statements verified in Lean 4.}\label{tab:formal}
 \end{table}
 
-On paper only are the remark on general probability laws after Proposition~\ref{prop:adapt}, the remark on correlated vectors in Section~\ref{sec:limit}, and the lemmas in the form in which they are printed. The formal upper bounds match moments on cells in the same way, with their own version of the lemmas.
+On paper only is the sentence in Section~\ref{sec:kernels} that the kernels named there satisfy \eqref{eq:phi} in the printed form. No theorem in the table needs it for them, since the condition on small cubes is formal directly. The formal upper bounds for forecasts match moments on cells in the same way, with their own version of the lemmas for finitely many values. The formal proof of the remark on general laws is another one: it halves the number of points step by step in a Hilbert space.
 
 \section{Numerical tests}
 

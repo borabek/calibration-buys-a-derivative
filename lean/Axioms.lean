@@ -384,3 +384,13 @@ import BlendAudit
 #print axioms BlendAudit.printed_error_upper
 #print axioms BlendAudit.printed_error_lower
 #print axioms BlendAudit.exp_field
+#print axioms BlendAudit.exp_conditions
+#print axioms BlendAudit.matern_conditions
+#print axioms BlendAudit.both_bounds
+#print axioms BlendAudit.law_few_points
+#print axioms BlendAudit.corr_win
+#print axioms BlendAudit.corr_limits
+#print axioms BlendAudit.adaptive_cells
+#print axioms BlendAudit.far_cell
+#print axioms BlendAudit.matched_energy
+#print axioms BlendAudit.matched_field

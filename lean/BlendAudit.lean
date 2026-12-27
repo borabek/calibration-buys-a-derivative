@@ -173,3 +173,7 @@ import BlendAudit.SmoothShape
 import BlendAudit.RandomLimit
 import BlendAudit.SmoothExact
 import BlendAudit.ExpKernel
+import BlendAudit.StableDensity
+import BlendAudit.GeneralLaw
+import BlendAudit.CorrelatedLimit
+import BlendAudit.AdaptMatch
