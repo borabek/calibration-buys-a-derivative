@@ -25,11 +25,11 @@
 {\color{ink}\LARGE\bfseries Further Results on Audits of Blends\par}\vspace{1.5mm}
 {\large Three results that are proved on paper only\par}\vspace{3mm}
 {Bora Ilban Bayrakci\par}\vspace{1mm}
-{\small 26 December 2026\par}
+{\small 27 December 2026\par}
 \end{center}
 
 \begin{abstract}\noindent
-This note goes with the paper \cite{theory}, in which every theorem has a counterpart that is verified in Lean 4. The three results here do not have one. They are proved on paper, and no independent reader has checked the proofs. The first says that the constant $\frac16$ in the law for the AUROC cannot be exceeded by smooth families of groups. The second gives the limit of the best win when the score laws vary at random. The third adds a calibration error to the law for vector forecasts and for general kernels. The paper does not depend on any of them.
+This note goes with the paper \cite{theory}, in which every theorem has a counterpart that is verified in Lean 4. The three results here do not have one. They are proved on paper, and no independent reader has checked the proofs. The first says that the constant $\frac16$ in the law for the AUROC cannot be exceeded by smooth families of groups in which no two inner values share a place, or in which the masses are constant and the values monotone. The second gives the limit of the best win when the score laws vary at random. The third adds a calibration error to the law for vector forecasts and for general kernels. The paper does not depend on any of them.
 \end{abstract}
 
 \section{Setting}
@@ -43,7 +43,7 @@ so $\Delta$ is a difference of two squared norms. Write $F_v$ for score B. If $w
 \section{Smooth families of groups}
 
 \begin{theorem}[Smooth families]\label{prop:oneatom}
-Let the groups be the points $t\in(0,1)$. In group $t$ let B put masses $q_1(t),\dots,q_L(t)\ge0$ on the values $x_1(t),\dots,x_L(t)$ and the rest on $\{0,1\}$, and let A be any calibrated score whose law depends continuously on $t$. Suppose that a density $w>0$ maximises $\Delta$ and that $p_w=\frac12$, that $w$, $q_j$ and the prevalence are continuous and piecewise continuously differentiable on $[0,1]$, that the $x_j$ are piecewise continuously differentiable and piecewise monotone, that no two of them agree at infinitely many $t$, that $H=\sum_jq_j^2\abs{x_j'}$ is bounded below by a positive constant. Put
+Let the groups be the points $t\in(0,1)$. In group $t$ let B put masses $q_1(t),\dots,q_L(t)\ge0$ on the values $x_1(t),\dots,x_L(t)$ and the rest on $\{0,1\}$, and let A be any calibrated score whose law depends continuously on $t$. Suppose that a density $w>0$ maximises $\Delta$ and that $p_w=\frac12$, that $w$, $q_j$ and the prevalence are continuous and piecewise continuously differentiable on $[0,1]$, that the $x_j$ are piecewise continuously differentiable and piecewise monotone, that no two of them agree at infinitely many $t$, and that $H=\sum_jq_j^2\abs{x_j'}$ is bounded below by a positive constant. Put
 \[
 I=\int_0^1(w^2H)^{1/3}\dd t,\qquad J=\int_0^1\ \sum_{(j,t):\,x_j(t)=s}q_j(t)^2\ \dd s .
 \]
@@ -283,6 +283,8 @@ Law, $-(1+(q-1)/d)$ & $-1.25$ & $-1.75$ & $-1.12$ & $-1.38$ & $-1.08$ & $-1.25$\
 \end{tabular}
 \caption{Local decay exponents of the term with $\eps$ in the family of Section~\ref{sec:dim}, one random layout of points per cell.}\label{tab:slopes}
 \end{table}
+
+The scripts and the formal library are public: \href{https://github.com/borabek/calibration-buys-a-derivative}{repository on GitHub}, \href{https://doi.org/10.5281/zenodo.25672952}{doi:10.5281/zenodo.25672952}.
 
 \begin{thebibliography}{9}\footnotesize
 \bibitem{theory} Bayrakci. Calibration Buys a Derivative: How Many Groups Must an Audit Blend? Manuscript, 2026.

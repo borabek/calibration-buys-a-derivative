@@ -25,7 +25,7 @@
 {\color{ink}\LARGE\bfseries Calibration Buys a Derivative\par}\vspace{1.5mm}
 {\large How many groups must an audit blend?\par}\vspace{3mm}
 {Bora Ilban Bayrakci\par}\vspace{1mm}
-{\small 26 December 2026\par}
+{\small 27 December 2026\par}
 \end{center}
 
 \begin{abstract}\noindent
@@ -34,7 +34,7 @@ A risk model never loses in any hospital of a study, nor in any blend of at most
 
 \section{Introduction}
 
-Model A has a higher AUROC than model B in every hospital of a study. An auditor also checks every blend of two hospitals, then every blend of three, and A always wins. The population that matters is an unknown blend of all the hospitals. The AUROC compares patients across hospitals, so it is not an average of the hospital values, and B may still win there \cite{mov}. We ask how large that hidden win can be when the auditor has checked all blends of at most $k$ groups. As a function of $k$, this is the \emph{audit complexity} of the metric.
+Model A has a higher AUROC than model B in every hospital of a study. An auditor also checks every blend of two hospitals, then every blend of three, and A never loses. The population that matters is an unknown blend of all the hospitals. The AUROC compares patients across hospitals, so it is not an average of the hospital values, and B may still win there \cite{mov}. We ask how large that hidden win can be when the auditor has checked all blends of at most $k$ groups. As a function of $k$, this is the \emph{audit complexity} of the metric.
 
 \paragraph{The idea.} Scores are \emph{calibrated} in a group if, among its patients who receive score $s$, a fraction $s$ has the outcome. The AUROC depends on $\sgn(S-S')$ for a positive and a negative patient. Under calibration the outcome can be averaged out, and the same number becomes an average of $\abs{S-S'}$ over \emph{all} pairs. The new kernel is one derivative smoother. It is also minus a squared distance between laws. So the comparison of two calibrated scores is a difference of two squared norms, and at a maximiser $w$ the first-order terms vanish. What remains is exact (Theorem~\ref{thm:quant}): if B wins somewhere, the win that a sparse blend $v$ misses is at most the squared distance between the laws of score B on $v$ and on $w$, up to the factor $2p_v(1-p_v)$. The score that loses has dropped out. How much $k$ groups can hide is the question how well $k$ groups can quantise one law.
 
@@ -43,7 +43,7 @@ Model A has a higher AUROC than model B in every hospital of a study. An auditor
 \toprule
 Difference of two models in & Largest win hidden from $k$ groups & Source\\
 \midrule
-AUROC, calibrated & order $k^{-2}$, at most $\frac1{3(k-1)^2}$ & Theorems~\ref{thm:hidden}, \ref{thm:reversal}\\
+AUROC, calibrated & order $k^{-2}$, at most $\frac1{3k^2}$ & Theorems~\ref{thm:circle}, \ref{thm:reversal}\\
 AUROC, calibrated, weights in ranges of total length $W\le2$ & order $W^2k^{-2}$ & Theorem~\ref{thm:shifts}\\
 AUROC, calibrated, $k$ equal parts & order $\frac{\log k}{k^2}$ & Theorem~\ref{thm:grid}\\
 Pooled over $J$ visits, calibrated, recurrent events & order $\min\big(\frac J{k^2},\frac1k\big)$ & Theorem~\ref{thm:visits}\\
@@ -686,7 +686,7 @@ Fix $s<c$ and put $Y=\sum_iF_{g_i}(s)$. Its mean is $\sum_{i,g}x_{ig}F_g(s)=kF_w
 \]
 So $Y$ lies in an interval of length $p$, and its variance is at most $\frac{p^2}4$. Hence $\E(F_v(s)-F_w(s))^2\le\frac{p^2}{4k^2}$. For $s>c$ number the choices by the cells of the second list, which does not change their sum. Then the same argument gives $\frac{q^2}{4k^2}$. Integrate over $s$ and take a best result. The last claim is \eqref{eq:allrates}.
 \end{proof}
-The first case is a group with two values, one on each side of $c$, both with mass $\frac12$, where the pairs of values are matched in any way. There $p=q=\frac12$ and the squared distance is at most $\frac1{16k^2}$, three quarters of the conjectured value. No smoothness is needed, no single order, and $k$ need not be large. If all groups have the same two masses, the theorem covers the masses from $0.43$ to $0.57$. For any masses it gives $\frac1{4k^2}$, compared with $\frac1{3k^2}$ for all families. The proof does not extend to three sides, because a table with three sides and sums one need not be a mean of tables with entries $0$ and $1$. The script \texttt{two\_orders.py} follows it with exact fractions.
+The first case is a group with two values, one on each side of $c$, both with mass $\frac12$, where the pairs of values are matched in any way. There $p=q=\frac12$ and the squared distance is at most $\frac1{16k^2}$, three quarters of the conjectured value. No smoothness is needed, no single order, and $k$ need not be large. If all groups have the same two masses, the theorem covers the masses from $0.43$ to $0.57$. For any masses it gives a squared distance of at most $\frac1{4k^2}$. Without the lists, the proof of Theorem~\ref{thm:hidden} gives $\frac1{6(k-1)^2}$. So for large $k$ the theorem is an improvement for every $c$ only if the larger mass is below $\sqrt{2/3}\approx0.82$. The proof does not extend to three sides, because a table with three sides and sums one need not be a mean of tables with entries $0$ and $1$. The script \texttt{two\_orders.py} follows it with exact fractions.
 
 \paragraph{Many unrelated orders.} With three and more lists the table argument is lost. Another argument takes over, and it gets better as the mass of the groups is spread over more places.
 
@@ -2561,7 +2561,7 @@ For health three of four held: at most $10$ of $224$ losses above $2\times10^{-4
 
 The comparisons share models and people, so their number is not a number of independent tests.
 
-\emph{Loans and roads.} A third plan of the same day covers loans of the US Small Business Administration by state and by lender, road casualties in Great Britain by police force, and people in fatal crashes in the United States by state. Eight models were fitted on early years. The code and $52$ predictions were locked before any later year was downloaded, and each field was run once. In the later years $39$ of the $52$ held. All $25$ on the roads held. The $13$ failures are on the loans, where models from the years before the recession hardly work, with AUROC $0.52$ to $0.59$. The question of the plan is whether the better model stays better if every group keeps its weight up to a factor $1.5$. On the roads this is certified for $109$ of $112$ pairs of models, and on the loans for $71$ of $112$. The order can change for $3$ pairs on the roads and for $39$ on the loans. Five times a model is ahead in every single group and behind on a blend of two or three groups. The study is the subject of a second companion paper \cite{shifts}.
+\emph{Loans and roads.} A third plan of the same day covers loans of the US Small Business Administration by state and by lender, road casualties in Great Britain by police force, and people in fatal crashes in the United States by state. Eight models were fitted on early years. The code and $52$ predictions were locked before any later year was downloaded, and each field was run once. In the later years $39$ of the $52$ held. All $25$ on the roads held. The $13$ failures are on the loans, where models fitted on the years 2000 to 2009, before and during the recession, hardly work on the years after it, with AUROC $0.52$ to $0.59$. The question of the plan is whether the better model stays better if every group keeps its weight up to a factor $1.5$. On the roads this is certified for $109$ of $112$ pairs of models, and on the loans for $71$ of $112$. The order can change for $3$ pairs on the roads and for $39$ on the loans. Five times a model is ahead in every single group and behind on a blend of two or three groups. The study is the subject of a second companion paper \cite{shifts}.
 
 \emph{All hospitals of one state.} The stroke trial has many small hospitals. For death in hospital in New York State \cite{sparcs} there are open records of every discharge, so the same protocol could be applied, unchanged, to a field with many large hospitals. The plan of 25 December 2026 (\texttt{prereg\_ny\_hosp.md}) uses the code of the loans and roads without change. Eight models are fitted on 2019, 2021 and 2022 and compared on a fixed half of the adult discharges of 2023 and 2024, $1.6$ million discharges, $3.3\%$ of them deaths. The groups are $94$ hospitals with at least $200$ deaths and $200$ survivors, the $8$ service areas and $18$ diagnostic categories, each with calibration for the whole state and inside each group. The plan, the code and $42$ predictions were locked with an outside time stamp before the later years were downloaded. Three labels and one column name had changed in the later tables. Only their reading was repaired, and this is written down in \texttt{prereg\_ny\_hosp\_changes.md}.
 
@@ -2696,7 +2696,7 @@ A separate checker reads a table of counts and a certificate of Proposition~\ref
 
 \section{Numerical checks}\label{sec:num}
 
-Most theorems were also tested by a separate script. Table~\ref{tab:checks} lists the tests. Theorems~\ref{thm:hidden}, \ref{thm:revgen}, \ref{thm:unequal} and~\ref{thm:approx} have none. They are machine-checked, For Theorems~\ref{thm:univ} and~\ref{thm:ties} only the explicit Propositions~\ref{prop:apexplicit} to~\ref{prop:random} are tested. For Theorem~\ref{thm:rare} there is only a test of an upper bound, in \texttt{rare\_outcome.py}. ``Exact'' means exact fractions. The scripts are in the folder \texttt{checks} of the ancillary files.
+Most theorems were also tested by a separate script. Table~\ref{tab:checks} lists the tests. Theorems~\ref{thm:hidden}, \ref{thm:revgen}, \ref{thm:unequal} and~\ref{thm:approx} have none. They are machine-checked. For Theorems~\ref{thm:univ} and~\ref{thm:ties} only the explicit Propositions~\ref{prop:apexplicit} to~\ref{prop:random} are tested. For Theorem~\ref{thm:rare} there is only a test of an upper bound, in \texttt{rare\_outcome.py}. ``Exact'' means exact fractions. The scripts are in the folder \texttt{checks} of the ancillary files.
 
 \begin{table}[htbp]\centering\footnotesize
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{37mm}>{\raggedright\arraybackslash}p{52mm}L}
@@ -2837,7 +2837,7 @@ Rough & 0.02 & 0.14 & 0.50 & 2.7 & 10.5\\
 
 \section{Code and data}\label{sec:code}
 
-The ancillary files of this paper contain the library in Lean, the scripts of Appendix~\ref{sec:num}, the code of the studies with their locked plans and time stamps, and the programs for other data. The file \texttt{README.md} there says how to run them. The data are public and are not included. The studies on states and age groups use the one-year person files of the American Community Survey of 2018, 2019 and 2022 to 2024 from the US Census Bureau. The others use the International Stroke Trial \cite{ist}, the health survey BRFSS \cite{brfss}, and the hospital discharges of New York State for 2019 and 2021 to 2024 \cite{sparcs}. The sources for loans and roads are in \cite{shifts}.
+The ancillary files of this paper contain the library in Lean, the scripts of Appendix~\ref{sec:num}, the code of the studies with their locked plans and time stamps, and the programs for other data. The file \texttt{README.md} there says how to run them. The same files are public: \href{https://github.com/borabek/calibration-buys-a-derivative}{github.com/borabek/calibration-buys-a-derivative}, \href{https://doi.org/10.5281/zenodo.25672952}{doi:10.5281/zenodo.25672952}. The data are public and are not included. The studies on states and age groups use the one-year person files of the American Community Survey of 2018, 2019 and 2022 to 2024 from the US Census Bureau. The others use the International Stroke Trial \cite{ist}, the health survey BRFSS \cite{brfss}, and the hospital discharges of New York State for 2019 and 2021 to 2024 \cite{sparcs}. The sources for loans and roads are in \cite{shifts}.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{mov} Movahhedrad, Hasani Balyani, Mousavi Davoudi. When Does an AUROC Comparison Survive a Change in Population Mix? \href{https://arxiv.org/abs/2611.19762}{arXiv:2611.19762}, 2026.

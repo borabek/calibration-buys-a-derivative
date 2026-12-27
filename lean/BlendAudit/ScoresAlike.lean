@@ -6,7 +6,7 @@ import BlendAudit.BestSingle
 In every direction the pair of coordinates is a linear image of two independent variables: `a = √r (c x + s y)` and `b = x`, with `c² + s² = 1`.
 One rotation of `(x, y)`, the same for all groups, removes the correlation `c` from the win of every blend. What is left is `p ‖X_v‖² - q ‖Y_v‖²`,
 where `p` and `-q` are the eigenvalues of the covariance times `diag (1, -1)`.
-That a rotation keeps two independent normal variables independent is not formalised here.
+That a rotation keeps two independent normal variables independent is proved in `AlikeNormal.lean`.
 -/
 
 open Finset

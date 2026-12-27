@@ -25,7 +25,7 @@
 {\color{ink}\LARGE\bfseries Certificates for Every Blend of a Survey\par}\vspace{1.5mm}
 {\large Finite-sample guarantees for AUROC and average precision\par}\vspace{3mm}
 {Bora Ilban Bayrakci\par}\vspace{1mm}
-{\small Working draft, 26 December 2026. Not peer reviewed.\par}
+{\small Working draft, 27 December 2026. Not peer reviewed.\par}
 \end{center}
 
 \begin{abstract}\noindent
@@ -576,6 +576,8 @@ For Theorem~\ref{thm:design} we drew 64 surveys without replacement from finite 
 
 For Theorem~\ref{thm:bunch} we listed all samples of 400 small systematic designs with a start for every segment, and the inequality of Definition~\ref{def:loose} held in each. Then we drew 40 systematic surveys from populations with known answers, with bunches of $3$ and of $10$. The lists were the worst ones, in which a bunch holds households of a single type. All 40 gave a certificate and none was below the truth; the least distance was $0.048$. The certificate that ignores the bunches was never below the truth on these samples either, but came as close as $0.013$. So these surveys show that the theorem is safe, not that the factor $D$ is needed. The formal checker accepted both intact certificates that we gave it. It refused all ten changed copies: files that understate the bunches or their square root, use other tunings, claim a bound lower by a hundredth, or do not fit together. Theorem~\ref{thm:guard} held on 4000 random populations with 14 choices of missing people each. Its allowance was $0.35$ of that of Proposition~\ref{prop:coverap} in the median and $0.64$ at most.
 
+\paragraph{Files.} The code, the locked plans and the formal library are public: \href{https://github.com/borabek/calibration-buys-a-derivative}{github.com/borabek/calibration-buys-a-derivative}, \href{https://doi.org/10.5281/zenodo.25672952}{doi:10.5281/zenodo.25672952}.
+
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{mov} Movahhedrad, Hasani Balyani, Mousavi Davoudi. When Does an AUROC Comparison Survive a Change in Population Mix? \href{https://arxiv.org/abs/2611.19762}{arXiv:2611.19762}, 2026.
 \bibitem{peel} Peel, Anthoine, Ralaivola. Empirical Bernstein Inequalities for U-Statistics. NIPS, 2010.
@@ -586,6 +588,6 @@ For Theorem~\ref{thm:bunch} we listed all samples of 400 small systematic design
 \bibitem{janson} Janson. Large Deviations for Sums of Partly Dependent Random Variables. Random Structures \& Algorithms 24(3), 2004.
 \bibitem{wolter} Wolter. An Investigation of Some Estimators of Variance for Systematic Sampling. Research Report 84/02, US Bureau of the Census, 1984.
 \bibitem{acsdm} US Census Bureau. American Community Survey Design and Methodology, Chapter 4: Sample Design and Selection. 2010.
-\bibitem{theory} Bayrakci. Calibration Buys a Derivative. Working draft, 2026.
+\bibitem{theory} Bayrakci. Calibration Buys a Derivative: How Many Groups Must an Audit Blend? Manuscript, 2026.
 \end{thebibliography}
 \end{document}
