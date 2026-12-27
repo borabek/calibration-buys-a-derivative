@@ -34,7 +34,7 @@ There are $K$ groups, such as hospitals, regions or years. A \emph{blend} is a w
 
 A careful auditor cannot check every population, because there are infinitely many. She can check all blends of at most $k$ groups. The \emph{audit complexity} of the metric is the largest win that such an audit can miss: the most by which the advantage of B on some blend can exceed its largest advantage on the blends of at most $k$ groups, over all problems with any number of groups. In particular, if B wins on no blend of at most $k$ groups, this number bounds its win everywhere.
 
-For a metric that is an average over people, such as the mean error, the advantage on a blend is the blend of the advantages, and $k=1$ is enough. Precision, F1 and balanced accuracy are ratios of averages. For them $k=2$ is enough, by a short argument.
+For a metric that is an average over people, such as the mean error, the advantage on a blend is the blend of the advantages, and $k=1$ is enough. Precision and F1 are ratios of averages, and balanced accuracy is a mean of two such ratios. For them $k=2$ is enough, by a short argument.
 
 \begin{theorem}[Ratios need pairs]\label{thm:pairs}
 If $\Delta(w)=N(w)/D(w)$ with $N$ and $D$ linear and $D>0$ on all groups, then every blend $w$ has a blend $v$ of at most two groups with $\Delta(v)\ge\Delta(w)$. For a difference of two such ratios, as for F1, the same holds with two groups, since the score of A can be held fixed by one equation.

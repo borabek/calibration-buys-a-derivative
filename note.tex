@@ -38,7 +38,7 @@ If B beats A in F1 by a margin $m$ on some blend, it beats A by at least $m$ on 
 Look at the blends on which the F1 score of A keeps the value $a$ that it has on the given blend. They satisfy $\sum_gw_g(N_g-aD_g)=0$. Among them we look for a blend with F1 of B at least $a+m=b$, that is, with $\sum_gw_g(N'_g-bD'_g)\ge0$. So we maximise a linear function of $w$ under two linear equations, one of which is $\sum_gw_g=1$. The feasible set is a polytope. The maximum is attained at a corner, and a corner of a polytope given by two equations and $w\ge0$ has at most two positive weights. At this corner the F1 of A is $a$ and that of B is at least $b$.
 \end{proof}
 
-The proof needs only that each score is a ratio of two averages. So it holds for precision and balanced accuracy too. A corner with two positive weights is the place where the number two comes from. One equation is used up by the condition that weights add up to $1$, the other holds the score of A in place. One group is not enough.
+The proof needs only that each score is a ratio of two averages. So it holds for precision too. Balanced accuracy is the mean of two such ratios, with the fractions of ill and of healthy people below the line. If the blends keep the fraction of ill people, both are averages, and the same argument works. A corner with two positive weights is the place where the number two comes from. One equation is used up by the condition that weights add up to $1$, the other holds the score of A in place. One group is not enough.
 
 \begin{example}
 Take two groups in which half of the people are ill. The pairs show the fraction flagged and ill, and the fraction flagged.
