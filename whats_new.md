@@ -31,6 +31,6 @@ The full list of searches, with what was read and what was not, is in [`search_l
 | 5 minutes | Read the one page of [`summary.pdf`](summary.pdf) | The question, the answer and the idea |
 | 10 minutes | Run the audit on `tool/example.csv` as described in the README, then the second program on its certificate | The bound can be computed for given data and tested in whole numbers |
 | 30 minutes | Read the wording of `hidden_win_circle`, `invisible_reversal` and `ranking_law_upper_error` in `lean/BlendAudit`, and compare it with the text of `main.pdf` | The formal statements say what the paper says. This is the part that a computer cannot check |
-| A few hours | Follow [`reading_guide.md`](reading_guide.md) | The three results that are proved on paper only |
+| A few hours | Follow [`reading_guide.md`](reading_guide.md) | Whether the formal statements say what the texts say, and what is on paper only |
 
 Errors, missing references and unclear passages are welcome as an [issue](https://github.com/borabek/calibration-buys-a-derivative/issues).

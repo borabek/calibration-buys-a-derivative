@@ -5,7 +5,7 @@
 \usepackage{libertinus}
 \usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,titlesec}
 \definecolor{ink}{HTML}{17324D}\definecolor{acc}{HTML}{B4511F}\definecolor{soft}{HTML}{EEF3F7}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Further Results on Audits of Blends, Proved on Paper},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Further Results on Audits of Blends},pdfauthor={Bora Ilban Bayrakci}]{hyperref}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
 \setlist{itemsep=2pt,topsep=3pt,parsep=1pt,leftmargin=1.6em}
@@ -23,13 +23,13 @@
 \begin{document}
 \begin{center}
 {\color{ink}\LARGE\bfseries Further Results on Audits of Blends\par}\vspace{1.5mm}
-{\large Three results that are proved on paper only\par}\vspace{3mm}
+{\large Smooth families, a random model, and calibration errors for vectors\par}\vspace{3mm}
 {Bora Ilban Bayrakci\par}\vspace{1mm}
 {\small 27 December 2026\par}
 \end{center}
 
 \begin{abstract}\noindent
-This note goes with the paper \cite{theory}, in which every theorem has a counterpart that is verified in Lean 4. The three results here do not have one. They are proved on paper, and no independent reader has checked the proofs. The first says that the constant $\frac16$ in the law for the AUROC cannot be exceeded by smooth families of groups in which no two inner values share a place, or in which the masses are constant and the values monotone. The second gives the limit of the best win when the score laws vary at random. The third adds a calibration error to the law for vector forecasts and for general kernels. The paper does not depend on any of them.
+This note goes with the paper \cite{theory} and has three further results. Like the theorems of that paper they have counterparts that are verified in Lean 4, and Section~\ref{sec:formal} says how far these go. The first result says that the constant $\frac16$ in the law for the AUROC cannot be exceeded by smooth families of groups in which no two inner values share a place, or in which the masses are constant and the values monotone. The second gives the limit of the best win, and of the number of groups that it needs, when the score laws vary at random. The third adds a calibration error to the law for vector forecasts and for general kernels. The paper does not depend on any of them.
 \end{abstract}
 
 \section{Setting}
@@ -56,7 +56,7 @@ Then
 \item If all prevalences are $\frac12$, then $J\le\frac12$ in both cases, so the limit is at most $\frac1{12}$. This value is attained by a family in \cite{theory} that has one inner value per group.
 \end{enumerate}
 \end{theorem}
-The condition $p_w=\frac12$ is a normalisation. By a change of the outcome rate that keeps the laws given the outcome \cite{theory} every other case reduces to it, with the masses and values after the tilt.
+The formal version needs neither $p_w=\frac12$ nor the bound for $H$: its limit is at most $\frac{I^3}{24\,p_w(1-p_w)}$. The condition $p_w=\frac12$ is a normalisation. By a change of the outcome rate that keeps the laws given the outcome \cite{theory} every other case reduces to it, with the masses and values after the tilt.
 \begin{proof}
 \emph{The blends.} Let $\phi=(w^2H)^{1/3}/I$. Cut $(0,1)$ into finitely many pieces on which all masses, also those at $0$ and $1$, and all $x_j$ are continuously differentiable and all $x_j$ are monotone. Cut the pieces further, so that there are $N$ blocks of $\phi$-mass at most $\delta$ each. Cut each block into cells of $\phi$-mass $\frac1{k-2N}$ by a lattice with a random shift, uniform and independent for different blocks. The cells at the two ends of a block may be shorter. There are at most $k$ cells. Take the group at the $\phi$-median $t_i$ of each cell with the $w$-mass of the cell as its weight. This is a blend $v$ of at most $k$ groups with $p_v\to p_w$.
 
@@ -124,6 +124,8 @@ $4$ & $0.138$ & $0.631$ & $0.753$ & $0.804$ & $0.831$\\
 The solver is local, so these are lower bounds for $W_k$ up to rounding. For $r=\frac14$ the pair reaches $95\%$, $91\%$ and $83\%$ of the value for eight groups at $\lambda=1.5$, $2$ and $3$. So for nine tenths of the best win pairs seem to be enough up to a $\lambda$ close to $2$. For $r=\frac12$ they still reach $91\%$ of the value for eight groups at $\lambda=8$. The best blends are not equal: one group has most of the weight. Convergence is slow. For $\log n=10$ the typical best single win is $63\%$ to $78\%$ of its limit, for $\log n=100$ it is $95\%$ to $97\%$. The shares settle earlier. In simulations with $r=\frac14$ the fewest groups that we found to reach $90\%$ of the best win were $2$, $2$, $4$, $6$ and $10.5$ to $12$ for $\lambda=1,2,4,8,16$, almost the same for $100$, $400$ and $1600$ groups (\texttt{directions\_law.py}).
 
 If the two vectors of a group have correlation $c$ in every direction, a linear map brings the problem to the one above with another ratio $r'$ \cite{theory}, and the theorem holds with $r'$ in place of $r$.
+
+\emph{The formal proof of \textup{(a)}} needs no density of the matrices and no bound near singular ones. Let $S$ be a positive definite matrix for the $2k$ vectors of a tuple of groups. The density of the normal law with covariance $S$ with respect to the standard one is $e^{\frac m2\ell_S(G)}$ with $\ell_S(G)=\operatorname{tr}(1-S^{-1})G-\log\det S$, where $G$ is the empirical covariance matrix. It has mean one under the model, so by Markov's inequality $\ell_S(G)\ge c$ has probability at most $e^{-\frac m2c}$. For the upper bound take $S=G_0+\delta$ on the places in $T$, for a matrix $G_0$ whose price $J_T$ is too high. This excludes a neighbourhood of $G_0$, and finitely many neighbourhoods cover all bounded matrices that are not admissible. For the lower bound count the tuples with $G$ near $S$, each weighted by its density. If two tuples share the places $T$, the product of the two densities has a mean of at most $\exp\frac m2\big(J_T(S)+\zeta\big)$, because the first density seen from the second tuple is that of $S$ on $T$ and of the identity elsewhere. So the second moment is a sum over $T$ of terms $n^{-\abs T}\exp\frac m2(J_T(S)+\zeta)$, and only the term $T=\emptyset$ stays.
 
 \section{Vector forecasts and general kernels with a calibration error}\label{sec:dim}
 
@@ -251,6 +253,29 @@ F(m^*)-F(m)\ge\tfrac14E+c\,\tau h^{q-1}\sum_i\delta_i^2 ,
 \]
 and the count for sparse blends is that of Theorem~\ref{thm:dim}. For the function $\Psi$ there, \eqref{eq:kappa} gives $\int\abs{\hat\Psi}^2/\kappa\le C\int(1+\abs\xi^{2\sigma})\abs{\hat\Psi}^2\le C\abs N\,a^{-q}$, so $E\ge c\,k^{-2\sigma/d}$ by the Cauchy--Schwarz inequality. For small $k$ use monotonicity.
 \end{proof}
+
+\section{What is machine-checked}\label{sec:formal}
+
+The statements in Table~\ref{tab:formal} are verified in Lean 4 with the library Mathlib, with no open step and only the three standard axioms. The formal proofs of Theorem~\ref{thm:limit}\,(a) and of the lower bounds in Theorems~\ref{thm:dim} and~\ref{thm:kernelerror} are other ones than those printed here. In the lower bounds each group carries the same small pattern: finitely many points on a line whose errors have alternating binomial weights, so that they cancel against polynomials of low degree. The even part of the weights drops out by symmetry, and no gradient field is needed. The printed proofs have not been checked by an independent reader.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}p{54mm}L}
+\toprule
+Statement & Theorem in Lean & Scope\\
+\midrule
+Theorem~\ref{prop:oneatom} & \texttt{smooth\_families}, \texttt{I\_le\_J} & for every outcome rate $p_w$ and without the bound for $H$; $w$, $q_j$ and the mass at $0$ are Lipschitz on each of finitely many pieces, $x_j$ is monotone with a continuous derivative there, and two inner values of a group agree on a null set only\\
+(a), (b) & \texttt{J\_apart\_one}, \texttt{J\_runs\_one}, \texttt{J\_apart\_half}, \texttt{J\_runs\_half} & the bounds $1$ and $\frac12$ for $J$; that $\frac1{12}$ is attained is not part of them\\
+Theorem~\ref{thm:limit} (a) & \texttt{few\_limit}, \texttt{all\_limit} & complete\\
+(b) & \texttt{fewest\_limit} & complete\\
+(c), (d) & \texttt{limit\_one}, \texttt{limit\_equal}, \texttt{limit\_exact}, \texttt{limit\_small} & complete; the bound by equal parts holds for all $r>0$\\
+Theorem~\ref{thm:dim} & \texttt{dimension\_error\_upper}, \texttt{dimension\_error\_lower} & complete, for forecasts with finitely many values; the upper bound for all $q>1$. The lower bound gives true reversals\\
+Theorem~\ref{thm:kernelerror} & \texttt{field\_error\_upper}, \texttt{kernel\_error\_lower} & for odd fields $\Phi$ whose coordinates are close to polynomials on small cubes, with an error that decays with the distance, and, in the lower bound, kernels $\langle z,\Phi(z)\rangle$ with a density as in \eqref{eq:kappa}. That \eqref{eq:phi} implies the condition is formal for $\abs z^q$ and on paper for the other kernels\\
+\bottomrule
+\end{tabularx}
+\caption{Statements verified in Lean 4.}\label{tab:formal}
+\end{table}
+
+On paper only are the remark on general probability laws after Proposition~\ref{prop:adapt}, the remark on correlated vectors in Section~\ref{sec:limit}, and the lemmas in the form in which they are printed. The formal upper bounds match moments on cells in the same way, with their own version of the lemmas.
 
 \section{Numerical tests}
 

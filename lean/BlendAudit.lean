@@ -168,3 +168,6 @@ import BlendAudit.AlikeNormal
 import BlendAudit.MonotoneNet
 import BlendAudit.Programs
 import BlendAudit.Orders
+import BlendAudit.FieldLaw
+import BlendAudit.SmoothShape
+import BlendAudit.RandomLimit

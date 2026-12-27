@@ -26,7 +26,7 @@ Twice as many hospitals in a mix cut the danger to a quarter with calibration, a
 |---|---|
 | **Result** | If both scores are calibrated in every group, a hidden win in AUROC is at most 1/(3*k*²), for every *k* and any number of groups. Without calibration it is of order 1/*k*. Both orders are attained |
 | **Reason** | For a calibrated score the AUROC is a quadratic functional of the distribution function. The jump kernel sgn(*s* − *s*′) is replaced by \|*s* − *s*′\|, which is one derivative smoother, and hiding a win becomes a quantisation problem |
-| **Formal proofs** | 340 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart. Three further results are proved on paper only, in [`further.pdf`](further.pdf) |
+| **Formal proofs** | 379 named statements verified in Lean 4 with Mathlib. Every theorem of the full account has a verified counterpart, and so have three further results in [`further.pdf`](further.pdf) |
 | **Data** | Ten studies on income, stroke, health, loans, roads and hospitals, with plans locked before each test. 99 of 123 predictions held. The failures are reported in the papers |
 | **Open** | The best constant for large *k*: between 1/6 and slightly below 1/3, conjectured to be 1/6 |
 
@@ -44,7 +44,7 @@ Twice as many hospitals in a mix cut the danger to a quarter with calibration, a
 | [`shifts.pdf`](shifts.pdf) | Small shifts of a population: a law, a certificate, and a locked test on loans and roads |
 | [`certificates.pdf`](certificates.pdf) | Certificates for the populations behind a survey |
 | [`note.pdf`](note.pdf) | Four pages for readers outside the field: why pairs settle F1 but not the AUROC |
-| [`further.pdf`](further.pdf) | Three further results that are proved on paper only. The papers do not depend on them |
+| [`further.pdf`](further.pdf) | Three further results: smooth families of groups, the limit in a random model, and calibration errors for vectors and general kernels. Verified in the same library. The papers do not depend on them |
 | [`lean/`](lean) | Formal library. `BlendAudit.lean` lists the parts, `Axioms.lean` the named statements |
 | [`docs/`](docs) | The demo, and the page that compares risk scores from a table. `node docs/test_demo.js` tests the demo against the formula of the theorem |
 | [`package/`](package) | Installable program and web page that compares risk scores when the weights of the groups move within limits |
